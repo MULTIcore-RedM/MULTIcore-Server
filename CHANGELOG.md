@@ -2,6 +2,15 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
+## 2026-11-28 (MULTIinventory: premium clothing pieces)
+
+### Changed
+- MULTIinventory accepts story and NPC clothing pieces sold by MULTIp_npcclothing as clothing items (`trustedResources` in `config/clothing.lua`).
+- MULTIstores 0.1.2 (MULTIcore-Resources): new server export `RemoveProduct`.
+
+### Update
+Copy `MULTIinventory/config/clothing.lua` over yours (or add `'MULTIp_npcclothing'` to `trustedResources`), and MULTIstores from MULTIcore-Resources. Restart the server.
+
 ## 2026-11-28 (later: menu fix)
 
 ### Fixed

@@ -9,7 +9,7 @@ Config.Clothing = {
     -- Resources whose CreateClothingItem calls are TRUSTED: their pieces need not be in the multiplayer
     -- catalogue and may use any palette (NPC / story clothing: RINGOnpcclothing delivers NPC pieces as items
     -- with their drawable set, MULTItailor its tailored garments). Everyone else is checked as before.
-    trustedResources = { 'RINGOnpcclothing', 'MULTItailor' },
+    trustedResources = { 'RINGOnpcclothing', 'MULTIp_npcclothing', 'MULTItailor' },
 
     -- Who owns the worn outfit:
     -- 'inventory' = MULTIinventory's equipment container is the source of truth
