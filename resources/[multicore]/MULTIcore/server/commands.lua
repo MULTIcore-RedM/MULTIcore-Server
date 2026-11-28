@@ -159,7 +159,12 @@ end, 'admin')
 
 -- admin noclip
 RSGCore.Commands.Add('noclip', Lang:t("command.noclip.help"), {}, false, function(source)
-    TriggerClientEvent('RSGCore:Command:ToggleNoClip', source)
+    -- MULTIadmin has its own noclip; the txAdmin menu's noclip does not exist on RedM
+    if GetResourceState('MULTIadmin') == 'started' then
+        TriggerClientEvent('MULTIadmin:client:toggleNoclip', source)
+    else
+        TriggerClientEvent('RSGCore:Command:ToggleNoClip', source)
+    end
 end, 'admin')
 
 -- Permissions

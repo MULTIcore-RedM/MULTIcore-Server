@@ -161,6 +161,8 @@ local function toggleNoclip(force)
 end
 
 RegisterCommand(Config.NoclipCommand, function() toggleNoclip() end, false)
+-- MULTIcore's /noclip sends this when MULTIadmin is running (the server still checks the rank)
+RegisterNetEvent('MULTIadmin:client:toggleNoclip', function() toggleNoclip() end)
 Admin.MapKey(Config.NoclipCommand, _L('key_noclip'), Config.NoclipKey)
 
 -- ---------------------------------------------------------------
