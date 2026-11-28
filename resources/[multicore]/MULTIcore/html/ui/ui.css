@@ -24,6 +24,9 @@
 .mu-row .mu-d { display: block; margin-top: 2px; font-family: var(--mc-font-body); font-weight: 400; font-size: var(--mc-size-small); color: var(--mc-ink-dim); white-space: pre-line; }
 .mu-row .mu-more { color: var(--mc-ink-dim); font-size: 0.8em; }
 .mu-row.mu-read { cursor: default; }
+/* the picked row: icon, arrow and description in the picked row's ink (parchment: light ink on the dark stroke) */
+.mu-row.active i.mu-icon, .mu-row.active .mu-more { color: var(--mc-row-active-ink); }
+.mu-row.active .mu-d { color: var(--mc-row-active-ink); opacity: 0.75; }
 .mu-row.disabled .mu-t, .mu-row.disabled i { color: var(--mc-ink-faint); }
 .mu-row.mu-back .mu-t { color: var(--mc-ink-dim); text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--mc-size-small); }
 .mu-bar { grid-column: 1 / -1; height: 3px; background: rgba(var(--mc-fg-r), var(--mc-fg-g), var(--mc-fg-b), 0.15); margin-top: 4px; }

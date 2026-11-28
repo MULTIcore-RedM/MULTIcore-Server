@@ -2,6 +2,15 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
+## 2026-11-28 (later: menu fix)
+
+### Fixed
+- MULTIcore menus in the parchment look: the picked row's icon, arrow and description were dark on the dark brush stroke and could not be seen. They now use the picked row's ink.
+- MULTIstores 0.1.1 (MULTIcore-Resources): new server export `AddProduct` so other scripts can add their own items to a store.
+
+### Update
+Copy `MULTIcore/html/ui/ui.css` over yours, and MULTIstores from MULTIcore-Resources. Restart the server.
+
 ## 2026-11-28 (in-game settings, performance page, switch-over import)
 
 ### New
