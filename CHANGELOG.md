@@ -2,6 +2,15 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
+## 2026-11-29 (hunting fixes, MULTIcore-Resources)
+
+### Fixed
+- MULTIhunting 0.2.0: a whole carried animal can be sold at any butcher or trapper (hold G), and it leaves your shoulder.
+- MULTIstores 0.1.3: every butcher and trapper buys everything a hunt gives, and a store full of sold goods buys again after its restock.
+
+### Update
+Copy `MULTIhunting` and `MULTIstores` from MULTIcore-Resources over yours. Restart the server.
+
 ## 2026-11-28 (MULTIinventory: premium clothing pieces)
 
 ### Changed
