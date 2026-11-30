@@ -139,6 +139,12 @@ Errors: `unknown_item`, `bad_amount`, `too_heavy`, `no_space`, `limit`, `not_all
 }
 ```
 
+`ClearOnDeath(src, opts)` -> `true, { items, weapons }` or `false, err`: what a player loses on a respawn
+(MULTImedic calls it; its `Config.Respawn` decides). `opts.keep` = item names that stay (this resource's
+`Config.Death.keepItems` stay too), `opts.items = false` = ordinary items stay, `opts.weapons` = weapons go
+(satchel and body), `opts.ammo` = the gunbelt and loaded rounds go, `opts.worn` = worn clothing goes.
+Logged as `death_clear`.
+
 Server events: `MULTIinventory:ready`, `MULTIinventory:opened (src, id)`, `MULTIinventory:closed (src, id)`,
 `MULTIinventory:used (src, name, slot)`, `MULTIinventory:itemAdded / itemRemoved (id, name, count, meta, reason, ownerSrc)`,
 `MULTIinventory:clothingChanged`.

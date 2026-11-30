@@ -29,4 +29,14 @@ Locales['hr'] = {
     ['label_gold'] = 'Zlato',
     ['label_bank'] = 'Banka',
     ['label_bloodmoney'] = 'Krv',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Bolest',
+    ['sick_start'] = 'Prehladio si se. Osuši se, ugrij se i uzmi lijek.',
+    ['sick_warn'] = 'Odjeća ti je mokra do kože i smrzavaš se. Osuši se i ugrij prije nego se prehladiš.',
+    ['sick_cured'] = 'Opet se osjećaš dobro.',
+    ['map_no_compass'] = 'Bez kompasa nemaš minikartu.',
+    ['map_back'] = 'Opet imaš kompas: minikarta se vratila.',
+    ['crosshair_hidden'] = 'Točka nišana i oznaka pogotka skrivene (/crosshair ih opet prikazuje)',
+    ['crosshair_shown'] = 'Točka nišana i oznaka pogotka prikazane',
+    ['crosshair_unavailable'] = 'Ovaj poslužitelj nije postavio skrivanje točke nišana.',
 }

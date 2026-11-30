@@ -29,4 +29,14 @@ Locales['fr'] = {
     ['label_gold'] = 'Or',
     ['label_bank'] = 'Banque',
     ['label_bloodmoney'] = 'Prime',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Malade',
+    ['sick_start'] = 'Vous avez attrapé froid. Séchez-vous, réchauffez-vous et prenez un remède.',
+    ['sick_warn'] = 'Vos vêtements sont trempés et vous gelez. Séchez-vous et réchauffez-vous avant d\'attraper froid.',
+    ['sick_cured'] = 'Vous vous sentez de nouveau bien.',
+    ['map_no_compass'] = 'Sans boussole, vous n\'avez pas de mini-carte.',
+    ['map_back'] = 'Vous avez de nouveau une boussole : la mini-carte est revenue.',
+    ['crosshair_hidden'] = 'Point de visée et marqueur d\'impact masqués (/crosshair pour les réafficher)',
+    ['crosshair_shown'] = 'Point de visée et marqueur d\'impact affichés',
+    ['crosshair_unavailable'] = 'Ce serveur n\'a pas configuré le masquage du point de visée.',
 }

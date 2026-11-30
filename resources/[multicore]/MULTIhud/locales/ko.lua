@@ -29,4 +29,14 @@ Locales['ko'] = {
     ['label_gold'] = '금',
     ['label_bank'] = '은행',
     ['label_bloodmoney'] = '피 묻은 돈',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = '질병',
+    ['sick_start'] = '감기에 걸렸습니다. 몸을 말리고 따뜻하게 한 뒤 약을 드세요.',
+    ['sick_warn'] = '옷이 흠뻑 젖어 얼어붙고 있습니다. 감기에 걸리기 전에 몸을 말리고 따뜻하게 하세요.',
+    ['sick_cured'] = '다시 몸이 괜찮아졌습니다.',
+    ['map_no_compass'] = '나침반이 없으면 미니맵이 없습니다.',
+    ['map_back'] = '다시 나침반이 생겼습니다. 미니맵이 돌아왔습니다.',
+    ['crosshair_hidden'] = '조준점과 명중 표시를 숨겼습니다 (/crosshair로 다시 표시)',
+    ['crosshair_shown'] = '조준점과 명중 표시를 표시합니다',
+    ['crosshair_unavailable'] = '이 서버는 조준점 숨기기가 설정되어 있지 않습니다.',
 }

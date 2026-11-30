@@ -50,6 +50,58 @@ function API.ClearContainer(target, keep)
     return ok, removed
 end
 
+---ClearOnDeath(src, opts) -> ok, { items = n, weapons = n } | err
+---What a player loses on a respawn (MULTImedic calls it on the server). opts:
+---  keep    = { 'name', ... } or { name = true } items never taken (Config.Death.keepItems is added)
+---  items   = false: no ordinary item is taken (only what the switches below say); default: all items go
+---  weapons = true: weapons in the satchel and on the body go too (off: they stay)
+---  ammo    = true: the gunbelt and loaded rounds go too
+---  worn    = true: worn clothing goes too
+function API.ClearOnDeath(src, opts)
+    ready()
+    src = tonumber(src)
+    opts = type(opts) == 'table' and opts or {}
+    local st = src and State.get(src)
+    if not st then return false, 'player_not_loaded' end
+    local keep = {}
+    local function add(n) if type(n) == 'string' and n ~= '' then keep[n] = true; keep[n:lower()] = true end end
+    local function addAll(t)
+        if type(t) == 'string' then add(t) return end
+        if type(t) ~= 'table' then return end
+        for k, v in pairs(t) do
+            if type(k) == 'number' then add(v) elseif v then add(k) end
+        end
+    end
+    addAll(opts.keep)
+    addAll(Config.Death and Config.Death.keepItems)
+    local c = 'player:' .. st.charId
+    if opts.items == false then -- only weapons / ammo / worn clothes: every other item stays
+        local cont = Containers.get(c, { create = true })
+        for _, e in pairs(cont and cont.stacks or {}) do
+            if e.kind ~= 'weapon' then add(e.item) end
+        end
+    end
+    local cx = { src = src, reason = 'death', resource = GetInvokingResource() }
+    local ok, removed = Inv.clear(c, { keep = keep, occupants = opts.weapons == true }, cx)
+    if not ok then return false, removed end
+    local items, weapons = 0, 0
+    for _, r in ipairs(removed or {}) do
+        if r.kind == 'weapon' then weapons = weapons + 1 else items = items + 1 end
+    end
+    if #(removed or {}) > 0 then
+        InvLog.write('death_clear', { actorSrc = src, from = c, targetCharId = st.charId, data = { removed = removed } })
+    end
+    if opts.ammo == true and Ammo and Ammo.clear then Ammo.clear(st.charId, cx) end
+    if opts.worn == true then
+        local ok2, removed2 = Inv.clear('equip:' .. st.charId, { keep = keep }, cx)
+        if ok2 and #(removed2 or {}) > 0 then
+            InvLog.write('death_clear', { actorSrc = src, from = 'equip:' .. st.charId, targetCharId = st.charId, data = { removed = removed2 } })
+        end
+    end
+    if RsgInv and RsgInv.pushNow then RsgInv.pushNow(Containers.get(c)) end -- core player data (PlayerData.items) right away
+    return true, { items = items, weapons = weapons }
+end
+
 -- definitions -------------------------------------------------------------------------
 function API.GetItemDef(name)   ready() return Registry.get(name) end
 function API.GetItemGroups()    ready() return Registry.groups() end

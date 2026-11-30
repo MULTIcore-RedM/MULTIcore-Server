@@ -25,6 +25,8 @@ MULTIcore starts from rsg-core 2.4.1 (GPL v3, see CREDITS.md and LICENSE). What 
   - every VORP `Notify*` kind and the old `vorp:TipRight`-style client events go through MULTIcore's own notifications (`exports.MULTIcore:Notify`), so VORP scripts look like the rest;
   - `Core.Callback` (TriggerAsync, TriggerAwait, Register) over MULTIcore's own callback events;
   - heal, revive and respawn (nearest town) for `Core.Player.*`, with VORP's `OnPlayerHeal` / `OnPlayerRevive` / `OnPlayerRespawn` / `OnPlayerSpawned` / `OnPlayerDeath` client events;
+  - a revive or respawn brings the player's own body back (no dead copy is left lying in the world for other players) with full health and cores; client exports `exports.MULTIcore:ResurrectAt(x, y, z, heading)` and `exports.MULTIcore:FillHealth(percent)` do the same for other scripts;
+  - a character that comes into the world (login, new character) gets full health and cores (`MULTIConfig.SpawnHealth`), since a freshly put-on player model starts with only part of its health;
   - `LocalPlayer.state.Character` is set by the server face (CharId, names, job, group, money, gold, rol, age, gender, nickname, description); client `Core.instancePlayers(n)` handled by the server.
 - **Character login API** (`server/multi/login.lua`): list / create / select / delete characters and save looks in MULTIcore's own format; see docs/BASE_SET.md.
 - **Language helper** (`shared/i18n.lua`), shared UI theme (`html/theme/multi.css`), creator game data (`data/`).

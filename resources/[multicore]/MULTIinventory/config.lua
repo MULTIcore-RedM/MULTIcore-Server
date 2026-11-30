@@ -129,11 +129,15 @@ Config.Drop = {
 -- ------------------------------------------------------------
 -- Death
 -- ------------------------------------------------------------
+-- On MULTIcore, what a player loses when they respawn is set in MULTImedic's config.lua
+-- (Config.Respawn: LoseItems, KeepItems, LoseWeapons, LoseAmmo, LoseWorn); MULTImedic asks
+-- MULTIinventory to clear the satchel through the ClearOnDeath export. Leave clearOnForceRespawn
+-- off then, or a server event of that name from another script would clear a second time.
 Config.Death = {
-    -- vorp_core fires vorp:PlayerForceRespawn on a forced respawn. Clear items then?
+    -- a server-side vorp:PlayerForceRespawn (some VORP scripts send it) clears the satchel when true
     clearOnForceRespawn = false,
     clearEquipped = false,         -- also strip worn clothing (only when the above is true)
-    keepItems = {},                -- names never cleared, e.g. { id_card = true }
+    keepItems = {},                -- names never cleared, also on a MULTImedic respawn, e.g. { id_card = true }
 }
 
 -- ------------------------------------------------------------

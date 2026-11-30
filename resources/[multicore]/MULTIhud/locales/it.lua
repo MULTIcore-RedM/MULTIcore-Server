@@ -29,4 +29,14 @@ Locales['it'] = {
     ['label_gold'] = 'Oro',
     ['label_bank'] = 'Banca',
     ['label_bloodmoney'] = 'Sangue',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Malato',
+    ['sick_start'] = 'Hai preso un raffreddore. Asciugati, scaldati e prendi una medicina.',
+    ['sick_warn'] = 'Hai i vestiti fradici e stai gelando. Asciugati e scaldati prima di prendere un raffreddore.',
+    ['sick_cured'] = 'Ti senti di nuovo bene.',
+    ['map_no_compass'] = 'Senza bussola non hai la minimappa.',
+    ['map_back'] = 'Hai di nuovo una bussola: la minimappa è tornata.',
+    ['crosshair_hidden'] = 'Mirino e indicatore di colpo nascosti (/crosshair li mostra di nuovo)',
+    ['crosshair_shown'] = 'Mirino e indicatore di colpo visibili',
+    ['crosshair_unavailable'] = 'Questo server non ha configurato come nascondere il mirino.',
 }

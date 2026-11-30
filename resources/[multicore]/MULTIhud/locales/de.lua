@@ -29,4 +29,14 @@ Locales['de'] = {
     ['label_gold'] = 'Gold',
     ['label_bank'] = 'Bank',
     ['label_bloodmoney'] = 'Blutgeld',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Krank',
+    ['sick_start'] = 'Du hast dich erkältet. Werd trocken und warm und nimm Medizin.',
+    ['sick_warn'] = 'Deine Kleider sind durchnässt und du frierst. Werd trocken und warm, bevor du dich erkältest.',
+    ['sick_cured'] = 'Du fühlst dich wieder gesund.',
+    ['map_no_compass'] = 'Ohne Kompass hast du keine Minikarte.',
+    ['map_back'] = 'Du hast wieder einen Kompass: Die Minikarte ist zurück.',
+    ['crosshair_hidden'] = 'Zielpunkt und Treffermarkierung ausgeblendet (/crosshair blendet sie wieder ein)',
+    ['crosshair_shown'] = 'Zielpunkt und Treffermarkierung eingeblendet',
+    ['crosshair_unavailable'] = 'Das Ausblenden des Zielpunkts ist auf diesem Server nicht eingerichtet.',
 }

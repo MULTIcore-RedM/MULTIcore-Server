@@ -29,4 +29,14 @@ Locales['da'] = {
     ['label_gold'] = 'Guld',
     ['label_bank'] = 'Bank',
     ['label_bloodmoney'] = 'Blod',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Syg',
+    ['sick_start'] = 'Du er blevet forkølet. Bliv tør og varm, og tag noget medicin.',
+    ['sick_warn'] = 'Dit tøj er gennemblødt, og du fryser. Bliv tør og varm, før du bliver forkølet.',
+    ['sick_cured'] = 'Du har det godt igen.',
+    ['map_no_compass'] = 'Uden kompas har du intet minikort.',
+    ['map_back'] = 'Du har et kompas igen: minikortet er tilbage.',
+    ['crosshair_hidden'] = 'Sigtepunkt og træfmarkør skjult (/crosshair viser dem igen)',
+    ['crosshair_shown'] = 'Sigtepunkt og træfmarkør vises',
+    ['crosshair_unavailable'] = 'Denne server har ikke sat skjul af sigtepunktet op.',
 }

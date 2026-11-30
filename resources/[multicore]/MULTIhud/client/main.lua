@@ -277,13 +277,25 @@ CreateThread(function()
             }
 
             if Config.Temperature.Enabled and Config.Hud.Show.temperature then
-                local c = Hud.temp
+                local band = Hud.temp
+                if Hud.FeltTemp then band = Hud.FeltTemp() end            -- client/climate.lua: clothes and wet clothes
+                local c = Config.Temperature.ShowFelt and band or Hud.temp
                 if c then
                     local celsius = useCelsius()
                     d.temp = celsius and math.floor(c + 0.5) or math.floor(c * 9 / 5 + 32 + 0.5)
                     d.tempUnit = celsius and 'C' or 'F'
-                    d.tempBand = (c <= Config.Temperature.Cold and 'cold') or (c >= Config.Temperature.Hot and 'hot') or 'mild'
+                    d.tempBand = (band <= Config.Temperature.Cold and 'cold') or (band >= Config.Temperature.Hot and 'hot') or 'mild'
                 end
+                -- wet clothes: a small drop on the gauge, stronger the wetter (steps of 10)
+                if Config.Wetness and Config.Wetness.Enabled and (Hud.wet or 0) >= (Config.Wetness.WetLine or 40) then
+                    d.wet = math.floor(Hud.wet / 10) * 10
+                end
+            end
+
+            -- sick (server decides; the state bag carries seconds left, -1 = until cured)
+            if Config.Sickness and Config.Sickness.Enabled and Config.Hud.Show.sick then
+                local s = tonumber(st.hudSick) or 0
+                if s ~= 0 then d.sick = s > 0 and math.ceil(s / 60) or 0 end
             end
 
             if Config.Hud.Show.horse and IsPedOnMount(ped) then

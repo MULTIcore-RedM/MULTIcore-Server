@@ -29,4 +29,14 @@ Locales['pl'] = {
     ['label_gold'] = 'Złoto',
     ['label_bank'] = 'Bank',
     ['label_bloodmoney'] = 'Krew',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Chory',
+    ['sick_start'] = 'Przeziębiłeś się. Wysusz się, rozgrzej i weź lekarstwo.',
+    ['sick_warn'] = 'Twoje ubranie jest przemoczone i marzniesz. Wysusz się i rozgrzej, zanim się przeziębisz.',
+    ['sick_cured'] = 'Znowu czujesz się dobrze.',
+    ['map_no_compass'] = 'Bez kompasu nie masz minimapy.',
+    ['map_back'] = 'Znowu masz kompas: minimapa wróciła.',
+    ['crosshair_hidden'] = 'Celownik i znacznik trafienia ukryte (/crosshair pokazuje je znowu)',
+    ['crosshair_shown'] = 'Celownik i znacznik trafienia widoczne',
+    ['crosshair_unavailable'] = 'Ten serwer nie ma ustawionego ukrywania celownika.',
 }

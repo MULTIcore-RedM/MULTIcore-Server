@@ -5,7 +5,7 @@
 -- activity + temperature band, reported only when it changes (at most every Config.ReportMinSeconds)
 ---------------------------------------------------------------------------
 CreateThread(function()
-    local sentMode, sentTemp, sentAt = nil, nil, 0
+    local sentMode, sentTemp, sentWet, sentAt = nil, nil, nil, 0
     while true do
         Wait(Config.Hud.ActivityCheckMs)
         if Hud.loggedIn then
@@ -21,16 +21,21 @@ CreateThread(function()
             -- riding: the horse does the running
             if IsPedOnMount(ped) then mode = 'idle' end
 
+            -- the felt temperature (clothes, wet clothes: client/climate.lua) decides the band
             local temp = 'mild'
-            local c = Hud.temp
+            local c = Hud.FeltTemp and Hud.FeltTemp() or Hud.temp
             if Config.Temperature.Enabled and c then
                 if c <= Config.Temperature.Cold then temp = 'cold' elseif c >= Config.Temperature.Hot then temp = 'hot' end
             end
 
+            -- wetness in steps of 10 (only reported while Config.Wetness is on)
+            local wet = nil
+            if Config.Wetness and Config.Wetness.Enabled then wet = math.floor((Hud.wet or 0) / 10) * 10 end
+
             local now = GetGameTimer()
-            if (mode ~= sentMode or temp ~= sentTemp) and now - sentAt >= Config.ReportMinSeconds * 1000 then
-                sentMode, sentTemp, sentAt = mode, temp, now
-                TriggerServerEvent('MULTIhud:server:activity', mode, temp)
+            if (mode ~= sentMode or temp ~= sentTemp or wet ~= sentWet) and now - sentAt >= Config.ReportMinSeconds * 1000 then
+                sentMode, sentTemp, sentWet, sentAt = mode, temp, wet, now
+                TriggerServerEvent('MULTIhud:server:activity', mode, temp, wet)
             end
         end
     end

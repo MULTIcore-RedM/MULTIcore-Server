@@ -29,4 +29,14 @@ Locales['zh'] = {
     ['label_gold'] = '金条',
     ['label_bank'] = '银行',
     ['label_bloodmoney'] = '血钱',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = '生病',
+    ['sick_start'] = '你着凉了。把身子弄干、暖和起来，再吃点药。',
+    ['sick_warn'] = '你的衣服湿透了，你冻得发抖。趁还没着凉，赶紧弄干身子、暖和起来。',
+    ['sick_cured'] = '你又感觉好了。',
+    ['map_no_compass'] = '没有指南针就没有小地图。',
+    ['map_back'] = '你又有指南针了：小地图回来了。',
+    ['crosshair_hidden'] = '已隐藏准星和命中标记（/crosshair 可重新显示）',
+    ['crosshair_shown'] = '已显示准星和命中标记',
+    ['crosshair_unavailable'] = '本服务器尚未设置隐藏准星。',
 }

@@ -88,6 +88,13 @@ MULTIConfig.Look = {
 -- When no spawn script (MULTIcharacter) runs, RSG's player-loaded events fire this long after a character is selected.
 MULTIConfig.SpawnFallbackMs = 2000
 
+-- Health when a character comes into the world (login, new character). A freshly put-on player model
+-- starts with only part of its health, so MULTIcore fills it; the health and stamina cores are filled too.
+MULTIConfig.SpawnHealth = {
+    Fill = true,                -- false = leave the health as the game gives it
+    Percent = 100,              -- health in percent of max
+}
+
 -- Tables that scripts read and write with SQL directly (server/multi/compat_*.lua, docs/COMPAT_SURVEY.md)
 MULTIConfig.Compat = {
     CharactersTable = true,     -- keep VORP's `characters` table in step with every character (false = leave it alone)

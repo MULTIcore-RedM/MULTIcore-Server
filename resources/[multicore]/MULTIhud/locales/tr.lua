@@ -29,4 +29,14 @@ Locales['tr'] = {
     ['label_gold'] = 'Altın',
     ['label_bank'] = 'Banka',
     ['label_bloodmoney'] = 'Kan',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Hasta',
+    ['sick_start'] = 'Üşüttün. Kurulan, ısın ve biraz ilaç al.',
+    ['sick_warn'] = 'Giysilerin sırılsıklam ve donuyorsun. Üşütmeden önce kurulan ve ısın.',
+    ['sick_cured'] = 'Kendini yeniden iyi hissediyorsun.',
+    ['map_no_compass'] = 'Pusulan olmadan mini haritan yok.',
+    ['map_back'] = 'Yeniden bir pusulan var: mini harita geri geldi.',
+    ['crosshair_hidden'] = 'Nişangah noktası ve isabet işareti gizlendi (/crosshair yeniden gösterir)',
+    ['crosshair_shown'] = 'Nişangah noktası ve isabet işareti gösteriliyor',
+    ['crosshair_unavailable'] = 'Bu sunucuda nişangah noktasını gizleme ayarlanmamış.',
 }

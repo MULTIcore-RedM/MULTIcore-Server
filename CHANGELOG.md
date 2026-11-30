@@ -2,6 +2,28 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
+## 2026-11-30 (community suggestions and bug fixes, needs testing again)
+
+**These changes have not been tested in game yet. Please test them again and report anything that is off in the bug channel or a ticket.**
+
+### Added
+- **MULTIhud 0.2.0:**
+  - Your clothes change how warm you feel (coat, poncho, gloves, hat, scarf ...). A heavy coat in the desert makes you hot, a shirt in the snow makes you cold.
+  - Swimming, wading and rain make your clothes wet. They dry over time, faster in warm weather, indoors and next to a fire. Wet clothes make you colder.
+  - Staying cold in wet clothes can make you sick: health and stamina drain slowly and you gag now and then. Medicine cures it, or it wears off.
+  - Minimap setting `Config.MapItem.Mode`: `'normal'` (as before), `'item'` (the minimap only shows while you carry a compass) or `'off'`.
+  - `/crosshair` hides the aiming dot and hit marker for yourself (server owners set it up once with `/crosshairprobe`, see the README).
+- **MULTIcore 0.1.1:** a `compass` item; client exports `FillHealth(percent)` and `ResurrectAt(x, y, z, heading)`.
+- **MULTIinventory 1.0.1:** server export `ClearOnDeath(src, opts)`.
+
+### Fixed
+- **MULTIcore 0.1.1:** a revive or respawn no longer leaves a dead body lying in the world. Characters start at full health when they come into the world.
+- **MULTIweather 1.0.1:** other scripts can hold the clock for a moment (used by the horse buy menu, which flickered at night).
+- Some item pictures pointed at the wrong file.
+
+### Update
+Copy `MULTIcore`, `MULTIhud`, `MULTIinventory` and `MULTIweather` over yours, plus today's MULTIcore-Resources update. Restart the server.
+
 ## 2026-11-29 (hunting fixes, MULTIcore-Resources)
 
 ### Fixed

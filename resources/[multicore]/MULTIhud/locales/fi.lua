@@ -29,4 +29,14 @@ Locales['fi'] = {
     ['label_gold'] = 'Kulta',
     ['label_bank'] = 'Pankki',
     ['label_bloodmoney'] = 'Veri',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Sairas',
+    ['sick_start'] = 'Vilustuit. Kuivaudu, lämmittele ja ota lääkettä.',
+    ['sick_warn'] = 'Vaatteesi ovat läpimärät ja palelet. Kuivaudu ja lämmittele ennen kuin vilustut.',
+    ['sick_cured'] = 'Voit taas hyvin.',
+    ['map_no_compass'] = 'Ilman kompassia sinulla ei ole minikarttaa.',
+    ['map_back'] = 'Sinulla on taas kompassi: minikartta on palannut.',
+    ['crosshair_hidden'] = 'Tähtäyspiste ja osumamerkki piilotettu (/crosshair näyttää ne taas)',
+    ['crosshair_shown'] = 'Tähtäyspiste ja osumamerkki näkyvissä',
+    ['crosshair_unavailable'] = 'Tällä palvelimella ei ole asetettu tähtäyspisteen piilotusta.',
 }

@@ -29,4 +29,14 @@ Locales['vi'] = {
     ['label_gold'] = 'Vàng',
     ['label_bank'] = 'Ngân hàng',
     ['label_bloodmoney'] = 'Tiền máu',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Ốm',
+    ['sick_start'] = 'Bạn bị cảm lạnh. Hãy lau khô người, sưởi ấm và uống thuốc.',
+    ['sick_warn'] = 'Quần áo bạn ướt sũng và bạn đang lạnh cóng. Hãy lau khô và sưởi ấm trước khi bị cảm lạnh.',
+    ['sick_cured'] = 'Bạn thấy khỏe lại rồi.',
+    ['map_no_compass'] = 'Không có la bàn thì không có bản đồ nhỏ.',
+    ['map_back'] = 'Bạn lại có la bàn: bản đồ nhỏ đã trở lại.',
+    ['crosshair_hidden'] = 'Đã ẩn điểm ngắm và dấu trúng đích (/crosshair để hiện lại)',
+    ['crosshair_shown'] = 'Đang hiện điểm ngắm và dấu trúng đích',
+    ['crosshair_unavailable'] = 'Máy chủ này chưa thiết lập ẩn điểm ngắm.',
 }

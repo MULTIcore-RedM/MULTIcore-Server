@@ -29,4 +29,14 @@ Locales['en'] = {
     ['label_gold'] = 'Gold',
     ['label_bank'] = 'Bank',
     ['label_bloodmoney'] = 'Blood',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Sick',
+    ['sick_start'] = 'You have caught a chill. Get dry and warm, and take some medicine.',
+    ['sick_warn'] = 'Your clothes are soaked and you are freezing. Get dry and warm before you catch a chill.',
+    ['sick_cured'] = 'You feel well again.',
+    ['map_no_compass'] = 'Without a compass you have no minimap.',
+    ['map_back'] = 'You have a compass again: the minimap is back.',
+    ['crosshair_hidden'] = 'Aiming dot and hit marker hidden (/crosshair shows them again)',
+    ['crosshair_shown'] = 'Aiming dot and hit marker shown',
+    ['crosshair_unavailable'] = 'This server has not set up hiding the aiming dot.',
 }

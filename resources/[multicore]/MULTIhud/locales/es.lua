@@ -29,4 +29,14 @@ Locales['es'] = {
     ['label_gold'] = 'Oro',
     ['label_bank'] = 'Banco',
     ['label_bloodmoney'] = 'Sangre',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Enfermo',
+    ['sick_start'] = 'Te has resfriado. Sécate, entra en calor y toma alguna medicina.',
+    ['sick_warn'] = 'Tienes la ropa empapada y te estás congelando. Sécate y entra en calor antes de resfriarte.',
+    ['sick_cured'] = 'Vuelves a sentirte bien.',
+    ['map_no_compass'] = 'Sin brújula no tienes minimapa.',
+    ['map_back'] = 'Vuelves a tener brújula: el minimapa ha vuelto.',
+    ['crosshair_hidden'] = 'Punto de mira y marcador de impacto ocultos (/crosshair los muestra de nuevo)',
+    ['crosshair_shown'] = 'Punto de mira y marcador de impacto visibles',
+    ['crosshair_unavailable'] = 'Este servidor no ha configurado la ocultación del punto de mira.',
 }

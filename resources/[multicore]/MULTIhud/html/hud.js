@@ -3,7 +3,9 @@
 //     locale (_LT()), cyrillic, money }
 //   { action: 'visible', show }
 //   { action: 'update', data: { health, healthCore, stamina, staminaCore, hunger, thirst, stress, cleanliness,
-//                               temp, tempUnit, tempBand, horse: {...}, voice: {...}, money: {...} } }
+//                               temp, tempUnit, tempBand, wet (0-100 in steps of 10, only while wet),
+//                               sick (minutes left, 0 = until cured; missing = healthy),
+//                               horse: {...}, voice: {...}, money: {...} } }
 (function () {
     'use strict';
 
@@ -14,8 +16,8 @@
 
     var cfg = {
         style: 'ring', position: 'bottom-center', offsetX: 2, offsetY: 2.5, scale: 1, layout: null, minScale: 0.5, maxScale: 2, numbers: true, low: 20,
-        order: ['health', 'stamina', 'hunger', 'thirst', 'stress', 'cleanliness', 'temperature'],
-        show: { health: true, stamina: true, hunger: true, thirst: true, stress: true, cleanliness: true, temperature: true, horse: true, voice: true },
+        order: ['health', 'stamina', 'hunger', 'thirst', 'stress', 'cleanliness', 'temperature', 'sick'],
+        show: { health: true, stamina: true, hunger: true, thirst: true, stress: true, cleanliness: true, temperature: true, sick: true, horse: true, voice: true },
         size: 40, gap: 5, colors: {}, cyrillic: false,
         money: { gold: true, bank: true, bloodmoney: false }
     };
@@ -43,7 +45,7 @@
         var lab = el('div', 'mh-label', label);
         item.appendChild(g);
         item.appendChild(lab);
-        items[key] = { el: item, num: num, label: lab };
+        items[key] = { el: item, num: num, label: lab, g: g };
         return item;
     }
 
@@ -54,6 +56,14 @@
         cfg.order.forEach(function (k) {
             if (cfg.show[k]) rowPlayer.appendChild(makeGauge(k, T(k)));
         });
+        // wet clothes: a small drop on the temperature gauge (hidden until wet)
+        if (items.temperature) {
+            var drop = el('div', 'mh-drop mc-hidden');
+            items.temperature.g.appendChild(drop);
+            items.temperature.drop = drop;
+        }
+        // sick: only shown while sick
+        if (items.sick) items.sick.el.classList.add('mc-hidden');
         if (cfg.show.voice) {
             var v = makeGauge('voice', T('voice'));
             v.classList.add('mc-hidden');
@@ -234,6 +244,23 @@
                 t.el.classList.toggle('t-cold', d.tempBand === 'cold');
                 t.el.classList.toggle('t-hot', d.tempBand === 'hot');
                 setGauge('temperature', 100, null, { full: true, noLow: true, text: d.temp + '°' + (d.tempUnit || '') });
+            }
+            if (t.drop) {
+                var w = Number(d.wet) || 0;
+                t.drop.classList.toggle('mc-hidden', w <= 0);
+                t.el.classList.toggle('t-wet', w > 0);
+                var op = w > 0 ? String(0.45 + Math.min(100, w) / 100 * 0.55) : '';
+                if (t.dropOp !== op) { t.dropOp = op; t.drop.style.opacity = op; }
+            }
+        }
+
+        var sk = items.sick;
+        if (sk) {
+            if (d.sick === undefined || d.sick === null) {
+                sk.el.classList.add('mc-hidden');
+            } else {
+                sk.el.classList.remove('mc-hidden');
+                setGauge('sick', 100, null, { full: true, noLow: true, text: d.sick > 0 ? String(d.sick) : '+' });
             }
         }
 

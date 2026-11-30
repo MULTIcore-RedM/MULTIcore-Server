@@ -123,18 +123,26 @@ end)
 local MODES = { idle = true, run = true, sprint = true, swim = true }
 local TEMPS = { mild = true, cold = true, hot = true }
 
-RegisterNetEvent('MULTIhud:server:activity', function(mode, temp)
+RegisterNetEvent('MULTIhud:server:activity', function(mode, temp, wet)
     local src = source
     local now = GetGameTimer()
     local a = activity[src]
     -- throttle: a little slack under the client's own limit
     if a and now - a.at < Config.ReportMinSeconds * 1000 * TIMER_SLACK then return end
+    wet = tonumber(wet)
+    if not wet or wet ~= wet then wet = 0 end
     activity[src] = {
         mode = MODES[mode] and mode or 'idle',
         temp = TEMPS[temp] and temp or 'mild',
+        wet = math.max(0, math.min(100, math.floor(wet))),   -- wet clothes 0-100 (Config.Wetness), 0 when off
         at = now,
     }
 end)
+
+---The last report of a player (read only): { mode, temp, wet, at } or nil. server/sickness.lua uses it.
+function Needs.Activity(src)
+    return activity[tonumber(src)]
+end
 
 RegisterNetEvent('MULTIhud:server:shot', function()
     local src = source

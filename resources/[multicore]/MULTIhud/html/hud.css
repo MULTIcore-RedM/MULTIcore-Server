@@ -20,6 +20,8 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: trans
     --mh-c-temperature: var(--mc-ink);
     --mh-c-cold: #9cc4e4;
     --mh-c-hot: #e08a4a;
+    --mh-c-wet: #9cc4e4;
+    --mh-c-sick: #a3b86c;
     --mh-c-horseHealth: var(--mc-ink);
     --mh-c-horseStamina: var(--mc-ink);
     --mh-c-voice: rgba(255, 255, 255, 0.35);
@@ -65,6 +67,7 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: trans
 .mh-item.k-temperature  { --c: var(--mh-c-temperature); }
 .mh-item.k-temperature.t-cold { --c: var(--mh-c-cold); }
 .mh-item.k-temperature.t-hot  { --c: var(--mh-c-hot); }
+.mh-item.k-sick         { --c: var(--mh-c-sick); }
 .mh-item.k-horseHealth  { --c: var(--mh-c-horseHealth); }
 .mh-item.k-horseStamina { --c: var(--mh-c-horseStamina); }
 .mh-item.k-voice        { --c: var(--mh-c-voice); }
@@ -182,6 +185,20 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: trans
 .mh-money .mh-m.bank b { color: var(--mc-ink-dim); font-size: calc(var(--mc-size-ui) * 1.15); }
 .mh-money .mh-m.gold b { color: var(--mc-gold); }
 .mh-money .mh-m.blood b { color: var(--mc-red); }
+
+/* wet clothes: a small drop on the temperature gauge (opacity follows how wet, set in hud.js) */
+.mh-drop {
+    position: absolute;
+    top: calc(var(--mh-size) * -0.06); right: calc(var(--mh-size) * -0.06);
+    width: calc(var(--mh-size) * 0.24); height: calc(var(--mh-size) * 0.24);
+    border-radius: 0 50% 50% 50%;
+    transform: rotate(45deg);
+    background: var(--mh-c-wet);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+    z-index: 2;
+    pointer-events: none;
+}
+.style-bar .mh-drop { top: 50%; right: -6px; width: 7px; height: 7px; margin-top: -4px; }
 
 /* every gauge is at least wide enough for its label, so the first label never runs off the screen edge */
 .mh-item { min-width: calc(var(--mh-size) * 1.7); }

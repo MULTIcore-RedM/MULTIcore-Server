@@ -15,9 +15,27 @@
 local firedForLogin = false
 local loginToken = 0
 
+-- A player model put on with SET_PLAYER_MODEL starts with only part of its health (the HUD read 13).
+-- Fill it once the character stands in the world, unless the character logged out while down
+-- (MULTImedic puts them back down) or MULTIConfig.SpawnHealth.Fill is off.
+local function fillSpawnHealth()
+    local cfg = MULTIConfig.SpawnHealth or {}
+    if cfg.Fill == false then return end
+    local data = RSGCore and RSGCore.PlayerData or {}
+    if data.metadata and data.metadata.isdead == true then return end
+    if IsEntityDead(PlayerPedId()) then return end
+    local ped = PlayerPedId()
+    local before = GetEntityHealth(ped)
+    if MULTI.VorpClient and MULTI.VorpClient.FillHealth then MULTI.VorpClient.FillHealth(cfg.Percent or 100) end
+    if MULTIConfig.Debug then
+        print(('[MULTIcore] spawn health %s -> %s (max %s)'):format(before, GetEntityHealth(ped), GetEntityMaxHealth(ped, false)))
+    end
+end
+
 local function fireLoaded()
     if firedForLogin then return end
     firedForLogin = true
+    fillSpawnHealth()
     TriggerEvent('RSGCore:Client:OnPlayerLoaded')
     TriggerServerEvent('RSGCore:Server:OnPlayerLoaded')
     -- cfx spawnmanager's 'playerSpawned', which older RedEM:RP and standalone scripts wait for

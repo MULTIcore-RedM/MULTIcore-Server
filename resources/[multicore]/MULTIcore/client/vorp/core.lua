@@ -35,24 +35,49 @@ local N = {
     NETWORK_GET_PLAYER_INDEX_FROM_PED = 0x6C0E2E0125610278, -- (ped) -> player
 }
 
-local function fillHealth(ped)
-    local max = Citizen.InvokeNative(N.GET_ENTITY_MAX_HEALTH, ped, false, Citizen.ResultAsInteger())
-    Citizen.InvokeNative(N.SET_ENTITY_HEALTH, ped, (max and max > 0) and max or 600, 0)
+-- Fills health (pct of max, default 100) and the health / stamina cores. The cores are set
+-- first, then the health, so the health is measured against the final max.
+local function fillHealth(ped, pct)
+    pct = math.max(1, math.min(100, tonumber(pct) or 100))
     Citizen.InvokeNative(N.SET_ATTRIBUTE_CORE_VALUE, ped, 0, 100)
     Citizen.InvokeNative(N.SET_ATTRIBUTE_CORE_VALUE, ped, 1, 100)
+    local max = Citizen.InvokeNative(N.GET_ENTITY_MAX_HEALTH, ped, false, Citizen.ResultAsInteger())
+    if not max or max <= 0 then max = 600 end
+    Citizen.InvokeNative(N.SET_ENTITY_HEALTH, ped, math.max(1, math.floor(max * pct / 100)), 0)
     Citizen.InvokeNative(N.RESTORE_PLAYER_STAMINA, PlayerId(), 100.0)
     Citizen.InvokeNative(N.CLEAR_PED_BLOOD_DAMAGE, ped)
 end
 
+-- A body left behind under the old ped handle is deleted, so no corpse stays in the
+-- world for other players (it was the local player's own ped, so this client owns it).
+local function removeLeftBody(oldPed)
+    if not oldPed or oldPed == 0 or oldPed == PlayerPedId() or not DoesEntityExist(oldPed) then return end
+    SetEntityAsMissionEntity(oldPed, true, true)
+    DeleteEntity(oldPed)
+end
+
 -- Brings the local player back to life at a point.
--- The last four arguments of NETWORK_RESURRECT_LOCAL_PLAYER are not named in
--- natives.json; the values follow the cfx spawnmanager call. UNVERIFIED meaning.
+-- NETWORK_RESURRECT_LOCAL_PLAYER (x, y, z, heading, p4, p5, p6, p7): the last four are not named in
+-- femga natives.json. In GTA V's documentation of the same native p4 is the invincibility time (ms)
+-- and p5 is "leave dead ped": true leaves the old body lying in the world for everyone (bodies
+-- in the road after a revive), so it is false here. Meaning in RDR2 UNVERIFIED beyond that.
 local function resurrectAt(x, y, z, heading)
-    Citizen.InvokeNative(N.NETWORK_RESURRECT_LOCAL_PLAYER, x, y, z, heading, 1, true, 0, false)
+    local oldPed = PlayerPedId()
+    Citizen.InvokeNative(N.NETWORK_RESURRECT_LOCAL_PLAYER, x, y, z, heading, 1, false, 0, false)
     local ped = PlayerPedId()
+    removeLeftBody(oldPed)
     Citizen.InvokeNative(N.CLEAR_PED_TASKS_IMMEDIATELY, ped, false, true)
     return ped
 end
+MULTI.VorpClient.FillHealth = function(pct) fillHealth(PlayerPedId(), pct) end
+MULTI.VorpClient.Resurrect = resurrectAt
+
+-- exports.MULTIcore:FillHealth(pct?)  health to pct of max (default 100), cores full
+-- exports.MULTIcore:ResurrectAt(x, y, z, heading) -> ped  brings the local player back without leaving a body
+exports('FillHealth', function(pct) fillHealth(PlayerPedId(), pct) end)
+exports('ResurrectAt', function(x, y, z, heading)
+    return resurrectAt(x + 0.0, y + 0.0, z + 0.0, (tonumber(heading) or 0.0) + 0.0)
+end)
 
 local function heal()
     fillHealth(PlayerPedId())

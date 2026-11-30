@@ -29,4 +29,14 @@ Locales['ja'] = {
     ['label_gold'] = '金',
     ['label_bank'] = '銀行',
     ['label_bloodmoney'] = '血の金',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = '病気',
+    ['sick_start'] = '風邪をひいた。体を乾かして温まり、薬を飲め。',
+    ['sick_warn'] = '服がずぶ濡れで凍えている。風邪をひく前に体を乾かして温まれ。',
+    ['sick_cured'] = 'また元気になった。',
+    ['map_no_compass'] = 'コンパスがないとミニマップは表示されない。',
+    ['map_back'] = 'またコンパスを手に入れた。ミニマップが戻った。',
+    ['crosshair_hidden'] = '照準点とヒットマーカーを非表示（/crosshair で再表示）',
+    ['crosshair_shown'] = '照準点とヒットマーカーを表示',
+    ['crosshair_unavailable'] = 'このサーバーでは照準点の非表示が設定されていない。',
 }

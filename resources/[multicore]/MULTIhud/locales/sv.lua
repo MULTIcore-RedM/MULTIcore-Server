@@ -29,4 +29,14 @@ Locales['sv'] = {
     ['label_gold'] = 'Guld',
     ['label_bank'] = 'Bank',
     ['label_bloodmoney'] = 'Blod',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Sjuk',
+    ['sick_start'] = 'Du har blivit förkyld. Bli torr och varm och ta någon medicin.',
+    ['sick_warn'] = 'Dina kläder är genomblöta och du fryser. Bli torr och varm innan du blir förkyld.',
+    ['sick_cured'] = 'Du mår bra igen.',
+    ['map_no_compass'] = 'Utan kompass har du ingen minikarta.',
+    ['map_back'] = 'Du har en kompass igen: minikartan är tillbaka.',
+    ['crosshair_hidden'] = 'Siktpunkt och träffmarkering dolda (/crosshair visar dem igen)',
+    ['crosshair_shown'] = 'Siktpunkt och träffmarkering visas',
+    ['crosshair_unavailable'] = 'Den här servern har inte ställt in att dölja siktpunkten.',
 }

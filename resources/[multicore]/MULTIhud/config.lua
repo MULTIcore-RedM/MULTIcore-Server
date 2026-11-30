@@ -78,6 +78,147 @@ Config.Temperature = {
     ColdHungerMultiplier = 1.5,    -- hunger decays this much faster while cold (1.0 = no effect)
     HotThirstMultiplier = 1.5,     -- thirst decays this much faster while hot (1.0 = no effect)
     ReadMs = 3000,                 -- how often the client reads the temperature (it changes slowly)
+    ShowFelt = true,               -- the HUD shows the felt temperature (world + clothes - wet clothes) instead of the
+                                   -- plain world temperature; only matters while Config.Clothing or Config.Wetness is on
+}
+
+---------------------------------------------------------------------------
+-- Clothes keep you warm (client/climate.lua)
+-- Felt temperature = world temperature + clothing warmth - wet chill. The felt value decides the cold / hot band
+-- above (Config.Temperature.Cold / Hot), so a heavy coat in the desert makes you hot (more thirst) and a shirt in
+-- the snow makes you cold (more hunger). Worn clothes are read from the game ped itself (the clothing categories
+-- the ped has on), so it works with any clothing / character script.
+-- Off: the band comes from the world temperature alone, as before.
+---------------------------------------------------------------------------
+Config.Clothing = {
+    Enabled = true,
+    CheckMs = 5000,                -- how often the worn clothes are read (they change rarely)
+    -- degrees C each worn clothing category adds (category names: femga cloth_hash_names.lua; the hash is joaat(name))
+    Warmth = {
+        coats = 6,                 -- open coats and jackets
+        coats_closed = 8,          -- buttoned coats, sheepskin and fur coats
+        ponchos = 5,
+        cloaks = 6,
+        vests = 2,
+        shirts_full = 2,
+        dresses = 3,
+        pants = 1,
+        skirts = 1,
+        chaps = 1,
+        boots = 1,
+        gloves = 2,
+        gauntlets = 2,
+        hats = 2,
+        neckwear = 2,              -- scarves and bandanas
+        masks = 1,
+    },
+    -- warmth of an everyday outfit (shirt, trousers, boots, hat = 6 with the values above). This much warmth counts as
+    -- "dressed normally" and changes nothing; less makes you feel colder, more (a coat) makes you feel warmer.
+    Neutral = 6,
+    MaxWarmth = 20,                -- the most clothes can add above Neutral, in degrees C
+}
+
+---------------------------------------------------------------------------
+-- Wet clothes (client/climate.lua)
+-- Wetness 0-100 is kept by MULTIhud (the game has no native that reads how wet a ped is). Swimming soaks you,
+-- standing in water wets you as deep as you stand, rain wets you outdoors (less under a poncho / coat / hat).
+-- Clothes dry over time, faster in warm weather, indoors and next to a fire or a campfire.
+-- Wet clothes make the felt temperature colder.
+---------------------------------------------------------------------------
+Config.Wetness = {
+    Enabled = true,
+    CheckMs = 1000,                -- how often wetness is updated
+    SwimSoak = 100,                -- swimming sets wetness to at least this
+    InWaterPerSecond = 20,         -- standing / wading in water: wetness per second at full depth (scaled by how deep)
+    RainPerSecond = 0.6,           -- outdoors in full rain: wetness per second (scaled by the game's rain level)
+    -- share of the rain each worn category keeps off (added up, at most 0.9)
+    RainProtection = { ponchos = 0.6, cloaks = 0.5, coats_closed = 0.4, coats = 0.3, hats = 0.1 },
+    DryPerSecond = 0.08,           -- normal drying (100 -> 0 in about 21 minutes)
+    WarmDryFrom = 20,              -- above this felt temperature (degrees C, before the wet chill) clothes dry faster...
+    WarmDryPerDegree = 0.05,       -- ...by this share per degree (30 C = +50 %)
+    IndoorDryMultiplier = 1.5,     -- drying speed indoors
+    FireDryMultiplier = 6.0,       -- drying speed next to a fire or campfire
+    FireRadius = 4.0,              -- metres: how close a fire must be
+    -- campfire / stove props that count as a fire (all in femga object_list.lua). Burning fires (GET_NUMBER_OF_FIRES_IN_RANGE)
+    -- count as well.
+    FireModels = {
+        'p_campfire01x', 'p_campfire02x', 'p_campfire03x', 'p_campfire04x', 'p_campfire05x', 'p_campfire_06x',
+        'p_campfire02x_script', 'p_campfire05x_script',
+        'p_campfirecombined01x', 'p_campfirecombined02x', 'p_campfirecombined03x', 'p_campfirecombined04x',
+        'p_campfirecook01x', 'p_campfirecook02x',
+    },
+    FireCheckMs = 3000,            -- how often fires nearby are looked for (a few props, so not every second)
+    MaxChill = 8,                  -- at 100 wetness the felt temperature is this many degrees C colder
+    WetLine = 40,                  -- at or above this wetness the HUD shows the wet drop and you count as wet
+}
+
+---------------------------------------------------------------------------
+-- Getting sick (server/sickness.lua decides, client/sickness.lua shows it)
+-- Staying cold (felt temperature at or below Config.Temperature.Cold) in wet clothes (wetness >= Config.Wetness.WetLine)
+-- for a while makes the character sick. Sick is saved on the character (metadata) and survives a relog.
+-- Needs Config.Wetness.Enabled.
+---------------------------------------------------------------------------
+Config.Sickness = {
+    Enabled = true,
+    MetaKey = 'sick',              -- character metadata key: seconds of sickness left (0 = healthy)
+    ColdWetMinutes = 5,            -- minutes cold and wet before the character gets sick
+    ChancePercent = 100,           -- chance to get sick when that time is reached (otherwise the count starts again)
+    DurationMinutes = 30,          -- minutes (played, not real time) until it wears off; 0 = only medicine / a medic cures it
+    WarnAtPercent = 50,            -- warn the player once the cold-and-wet time is this far along (0 = no warning)
+    -- what being sick does, applied on the player's own client every IntervalSeconds
+    IntervalSeconds = 20,
+    HealthDrain = 2,               -- health points lost per interval
+    MinHealth = 30,                -- sickness never takes health below this (it never kills)
+    StaminaDrain = 10,             -- stamina points lost per interval
+    HealthCoreDrain = 1,           -- inner health core (0-100) lost per interval
+    StaminaCoreDrain = 2,          -- inner stamina core (0-100) lost per interval
+    -- now and then the sick character gags / holds their head (kit emotes; no cough or sneeze animation is known
+    -- in the game data). Names checked: joaat matches femga emote hashes ("Gag" and an unnamed reaction).
+    Emotes = { 'KIT_EMOTE_REACTION_HURL_1', 'KIT_EMOTE_REACTION_HANGOVER_1' },
+    EmoteEverySeconds = { 120, 240 }, -- a random wait between these two numbers; set Emotes = {} for none
+    -- items that cure it when used (any script that makes them usable: MULTIinventory reports every use)
+    CureItems = {
+        medicine = true, herbal_medicine = true, herbal_tonic = true, antibiotic = true,
+        special_medicine = true, ginseng_elixier = true,
+    },
+    CureOnRevive = true,           -- being revived / respawning (MULTImedic, MULTIcore revive) also cures it
+    Notify = true,                 -- tell the player when they get sick, are warned, and get better
+}
+
+---------------------------------------------------------------------------
+-- Minimap needs a compass (client/map.lua)
+-- Choose how the game's radar / minimap works with Mode.
+-- 'item' mode: the satchel is counted every CheckMs and whenever MULTIinventory sends a change. The general store
+-- sells the compass (MULTIstores config/products.lua), so players can buy one.
+---------------------------------------------------------------------------
+Config.MapItem = {
+    -- 'normal' = the game's minimap as usual, no item needed (default)
+    -- 'item'   = the minimap only shows while the player carries one of Items
+    -- 'off'    = no minimap for anyone
+    Mode = 'normal',
+    Items = { 'compass' },         -- 'item' mode: any one of these shows the minimap (e.g. { 'compass', 'map' })
+    CheckMs = 3000,                -- 'item' mode: how often the satchel is counted
+    Notify = true,                 -- 'item' mode: tell the player when the minimap goes away / comes back
+}
+
+---------------------------------------------------------------------------
+-- Aiming dot and hit marker (client/crosshair.lua)
+-- UNVERIFIED: RDR2 has no native that hides only the reticle. This applies the HUD contexts in Contexts every frame
+-- (_ENABLE_HUD_CONTEXT_THIS_FRAME) while the player aims, and for HitMarkerMs after a shot. Which context hides the
+-- reticle (and nothing else) must be found in game: aim a gun and run /crosshairprobe (F8 console shows the result),
+-- then put the name in Contexts. With Contexts empty nothing is hidden.
+---------------------------------------------------------------------------
+Config.Crosshair = {
+    Enabled = true,                -- the /crosshair command and the hide loop
+    HideDot = false,               -- server default: hide the aiming dot
+    HideHitMarker = false,         -- server default: hide the hit / kill cross after a shot
+    HitMarkerMs = 1200,            -- how long after a shot the reticle stays hidden for the hit marker
+    Command = 'crosshair',         -- /crosshair: each player turns the dot and hit marker off / on for themselves
+                                   -- (saved on their PC); false = players can't change it
+    Contexts = {
+        -- 'HUD_CTX_...',          -- from /crosshairprobe
+    },
+    ProbeCommand = 'crosshairprobe', -- set-up helper (aim a gun, then run it); false = no probe command
 }
 
 ---------------------------------------------------------------------------
@@ -127,6 +268,8 @@ Config.Hud = {
         temperature = '#ffffff',   -- mild
         cold = '#9cc4e4',          -- temperature at or below Config.Temperature.Cold
         hot = '#e08a4a',           -- temperature at or above Config.Temperature.Hot
+        wet = '#9cc4e4',           -- the small drop on the temperature gauge while clothes are wet
+        sick = '#a3b86c',          -- the sick gauge
         horseHealth = '#ffffff',
         horseStamina = '#ffffff',
         voice = 'rgba(255,255,255,0.35)', -- not talking
@@ -144,10 +287,11 @@ Config.Hud = {
         stress = true,
         cleanliness = true,
         temperature = true,
-        horse = true,              -- horse health and stamina while mounted
+        sick = true,               -- only while the character is sick (Config.Sickness)
+        horse = true,             -- horse health and stamina while mounted
         voice = true,              -- only when MULTIvoice (or pma-voice) is running
     },
-    Order = { 'health', 'stamina', 'hunger', 'thirst', 'stress', 'cleanliness', 'temperature' },
+    Order = { 'health', 'stamina', 'hunger', 'thirst', 'stress', 'cleanliness', 'temperature', 'sick' },
     -- the text under each gauge is in locales/<lang>.lua
 }
 

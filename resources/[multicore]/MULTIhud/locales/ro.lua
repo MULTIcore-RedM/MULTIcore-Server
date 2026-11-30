@@ -29,4 +29,14 @@ Locales['ro'] = {
     ['label_gold'] = 'Aur',
     ['label_bank'] = 'Bancă',
     ['label_bloodmoney'] = 'Sânge',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Bolnav',
+    ['sick_start'] = 'Ai răcit. Usucă-te, încălzește-te și ia un medicament.',
+    ['sick_warn'] = 'Hainele tale sunt ude leoarcă și îngheți. Usucă-te și încălzește-te înainte să răcești.',
+    ['sick_cured'] = 'Te simți din nou bine.',
+    ['map_no_compass'] = 'Fără busolă nu ai minihartă.',
+    ['map_back'] = 'Ai din nou o busolă: miniharta a revenit.',
+    ['crosshair_hidden'] = 'Punctul de ochire și marcajul de lovitură ascunse (/crosshair le afișează din nou)',
+    ['crosshair_shown'] = 'Punctul de ochire și marcajul de lovitură afișate',
+    ['crosshair_unavailable'] = 'Acest server nu a configurat ascunderea punctului de ochire.',
 }

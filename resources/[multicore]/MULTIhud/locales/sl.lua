@@ -29,4 +29,14 @@ Locales['sl'] = {
     ['label_gold'] = 'Zlato',
     ['label_bank'] = 'Banka',
     ['label_bloodmoney'] = 'Krvavi',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Bolezen',
+    ['sick_start'] = 'Prehladil si se. Posuši se, pogrej se in vzemi zdravilo.',
+    ['sick_warn'] = 'Oblačila so ti premočena in zmrzuješ. Posuši se in pogrej, preden se prehladiš.',
+    ['sick_cured'] = 'Spet se počutiš dobro.',
+    ['map_no_compass'] = 'Brez kompasa nimaš minizemljevida.',
+    ['map_back'] = 'Spet imaš kompas: minizemljevid je nazaj.',
+    ['crosshair_hidden'] = 'Merilna pika in oznaka zadetka skriti (/crosshair ju spet prikaže)',
+    ['crosshair_shown'] = 'Merilna pika in oznaka zadetka prikazani',
+    ['crosshair_unavailable'] = 'Ta strežnik nima nastavljenega skrivanja merilne pike.',
 }

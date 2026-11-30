@@ -29,4 +29,14 @@ Locales['id'] = {
     ['label_gold'] = 'Emas',
     ['label_bank'] = 'Bank',
     ['label_bloodmoney'] = 'Darah',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Sakit',
+    ['sick_start'] = 'Kamu masuk angin. Keringkan badan, hangatkan diri, dan minum obat.',
+    ['sick_warn'] = 'Pakaianmu basah kuyup dan kamu kedinginan. Keringkan badan dan hangatkan diri sebelum masuk angin.',
+    ['sick_cured'] = 'Kamu merasa sehat lagi.',
+    ['map_no_compass'] = 'Tanpa kompas kamu tidak punya peta mini.',
+    ['map_back'] = 'Kamu punya kompas lagi: peta mini kembali.',
+    ['crosshair_hidden'] = 'Titik bidik dan penanda kena disembunyikan (/crosshair menampilkannya lagi)',
+    ['crosshair_shown'] = 'Titik bidik dan penanda kena ditampilkan',
+    ['crosshair_unavailable'] = 'Server ini belum mengatur penyembunyian titik bidik.',
 }

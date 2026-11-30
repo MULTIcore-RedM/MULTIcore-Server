@@ -29,4 +29,14 @@ Locales['sk'] = {
     ['label_gold'] = 'Zlato',
     ['label_bank'] = 'Banka',
     ['label_bloodmoney'] = 'Krv',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Choroba',
+    ['sick_start'] = 'Prechladol si. Vysuš sa, zohrej sa a vezmi si liek.',
+    ['sick_warn'] = 'Máš premočené oblečenie a mrzneš. Vysuš sa a zohrej, kým prechladneš.',
+    ['sick_cured'] = 'Opäť sa cítiš dobre.',
+    ['map_no_compass'] = 'Bez kompasu nemáš minimapu.',
+    ['map_back'] = 'Opäť máš kompas: minimapa je späť.',
+    ['crosshair_hidden'] = 'Zameriavací bod a značka zásahu skryté (/crosshair ich znova zobrazí)',
+    ['crosshair_shown'] = 'Zameriavací bod a značka zásahu zobrazené',
+    ['crosshair_unavailable'] = 'Tento server nemá nastavené skrývanie zameriavacieho bodu.',
 }

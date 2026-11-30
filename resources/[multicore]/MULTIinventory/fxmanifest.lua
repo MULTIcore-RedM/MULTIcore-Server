@@ -6,7 +6,7 @@ lua54 'yes'
 name 'MULTIinventory'
 author 'RINGO (RINGOscripting)'    -- founder of MULTIcore
 description 'Slot and weight inventory for MULTIcore: satchel, stashes, clothing slots, weapons with a gunbelt, ground drops and crafting, answering RSG, VORP and RedEM:RP scripts alike. GPL v3.'
-version '1.0.0'
+version '1.0.1'
 license 'GPL-3.0'
 
 -- Answers to every inventory name (rsg-inventory, vorp_inventory, redemrp_inventory, RINGOinventory):

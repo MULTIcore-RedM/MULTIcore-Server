@@ -29,4 +29,14 @@ Locales['hu'] = {
     ['label_gold'] = 'Arany',
     ['label_bank'] = 'Bank',
     ['label_bloodmoney'] = 'Vér',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Beteg',
+    ['sick_start'] = 'Megfáztál. Szárítkozz meg, melegedj fel, és vegyél be gyógyszert.',
+    ['sick_warn'] = 'Átáztak a ruháid, és fagyoskodsz. Szárítkozz meg és melegedj fel, mielőtt megfázol.',
+    ['sick_cured'] = 'Újra jól érzed magad.',
+    ['map_no_compass'] = 'Iránytű nélkül nincs minitérképed.',
+    ['map_back'] = 'Újra van iránytűd: a minitérkép visszatért.',
+    ['crosshair_hidden'] = 'Célzópont és találatjelző elrejtve (/crosshair újra megjeleníti)',
+    ['crosshair_shown'] = 'Célzópont és találatjelző megjelenítve',
+    ['crosshair_unavailable'] = 'Ezen a szerveren nincs beállítva a célzópont elrejtése.',
 }

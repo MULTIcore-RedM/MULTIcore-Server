@@ -29,4 +29,14 @@ Locales['nl'] = {
     ['label_gold'] = 'Goud',
     ['label_bank'] = 'Bank',
     ['label_bloodmoney'] = 'Bloed',
+    -- sickness, minimap compass, aiming dot
+    ['label_sick'] = 'Ziek',
+    ['sick_start'] = 'Je bent verkouden geworden. Word droog en warm en neem een medicijn.',
+    ['sick_warn'] = 'Je kleren zijn doorweekt en je bevriest. Word droog en warm voordat je verkouden wordt.',
+    ['sick_cured'] = 'Je voelt je weer goed.',
+    ['map_no_compass'] = 'Zonder kompas heb je geen minikaart.',
+    ['map_back'] = 'Je hebt weer een kompas: de minikaart is terug.',
+    ['crosshair_hidden'] = 'Richtpunt en trefmarkering verborgen (/crosshair toont ze weer)',
+    ['crosshair_shown'] = 'Richtpunt en trefmarkering zichtbaar',
+    ['crosshair_unavailable'] = 'Deze server heeft het verbergen van het richtpunt niet ingesteld.',
 }

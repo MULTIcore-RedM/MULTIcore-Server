@@ -41,7 +41,11 @@ CreateThread(function()
     applyWeather(GlobalState.multiWeather, true)
 
     while true do
-        if clock then
+        -- another script (e.g. MULTIhorses' buy preview) holds the clock for a moment:
+        -- LocalPlayer.state.multiweatherHold = true. Our time is written again as soon as it lets go.
+        if LocalPlayer.state.multiweatherHold then
+            appliedClock = nil
+        elseif clock then
             local s = clock.s
             if clock.r > 0 then s = s + (GetGameTimer() - clock.at) / 1000.0 * 60.0 / clock.r end
             s = math.floor(s) % 86400
