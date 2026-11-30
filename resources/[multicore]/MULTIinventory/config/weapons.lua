@@ -243,6 +243,38 @@ Config.Weapons = {
 
     extraDefs = {},                -- add-on weapons: { WEAPON_X = { label, group, clip, weight, ammoTypes } }
 
+    -- Guns on the horse (server/weapons/saddle.lua + client/saddle.lua). A long gun put on your own horse
+    -- moves into that horse's saddle container (the same gun: serial, parts, condition, rounds) and is handed
+    -- to the game's own horse inventory, so the weapon wheel near the horse can list it. Picking it from the
+    -- wheel (or the prompt) brings it back to you, drawn. Needs a horse script that registers a saddle provider
+    -- (exports.MULTIinventory:RegisterSaddleProvider) - MULTIhorses does. enabled = false turns it all off.
+    saddle = {
+        enabled      = true,
+        distance     = 3.5,         -- metres from your horse (checked on the server)
+        slots        = 2,           -- guns per horse when the horse script does not say
+        groups       = { rifle = true, repeater = true, sniper = true, shotgun = true, bow = true }, -- what goes on a saddle (sidearms never)
+        nativeWheel  = true,        -- hand saddle guns to the game's horse inventory (weapon wheel near the horse)
+        nativeAttach = 'auto',      -- the game's own holster model on the horse: true / false / 'auto' (= only when no other script draws the guns)
+        setSaddleHorse = true,      -- make your own horse the game's "saddle horse" while you are near it (the wheel reads that horse)
+        ownMount     = true,        -- make your own horse your owned mount while you stand near it with guns on it (the wheel only reaches an owned mount's guns)
+        detectNativeStow = true,    -- a long gun the game itself puts back on the horse is moved there on the server too
+        syncDistance = 30.0,        -- metres: horses this close get their guns in the game's horse inventory
+        prompt = {                  -- fallback at the horse's side (works when the wheel does not)
+            enabled  = true,
+            distance = 2.2,
+            putKey   = 0x760A9C6F,  -- INPUT_INTERACT_OPTION1 (G), hold: the long gun in your hands / on your back goes on the saddle
+            takeKey  = 0x84543902,  -- INPUT_INTERACT_OPTION2, hold: take a gun from the saddle
+            text = { put = 'Put gun on saddle', take = 'Take gun from saddle', group = 'Saddle' },
+        },
+        -- { dict, clip, ms } played by the prompt path. Game animation for securing gear on a saddle;
+        -- the dict is not in the local animation list: UNVERIFIED in game (a missing dict is skipped, the move still happens).
+        anims = {
+            put  = { 'mech_pickup@saddle@gear_transfer@secure_gear@lf', 'secure_gear_lf', 1600 },
+            take = { 'mech_pickup@saddle@gear_transfer@secure_gear@lf', 'secure_gear_lf', 1200 },
+        },
+        nativeDrawWaitMs = 2500,    -- prompt take: time the game gets to draw it from the horse itself before the fallback
+    },
+
     adminCommands = {
         give    = 'invgiveweapon',     -- /invgiveweapon <target> <WEAPON_NAME> [serial]
         restore = 'invrestoreweapon',  -- /invrestoreweapon <logId> [target]

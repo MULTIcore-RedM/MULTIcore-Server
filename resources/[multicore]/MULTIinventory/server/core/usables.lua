@@ -59,6 +59,8 @@ end
 
 ---Provider: the rsg-core usable callback of an item (replaced by server/rsg/rsg_api.lua).
 function Usables.rsgCallback(_name) return nil end
+---Provider: true when the item has an rsg-core usable (replaced by server/rsg/rsg_api.lua with a local lookup).
+function Usables.rsgHas(name) return Usables.rsgCallback(name) ~= nil end
 
 local function realHandlers(name)
     local list = handlers[name]
@@ -72,7 +74,7 @@ end
 function Usables.isRegistered(name)
     if type(name) ~= 'string' then return false end
     if realHandlers(name) then return true end
-    return Usables.rsgCallback(name) ~= nil
+    return Usables.rsgHas(name) == true
 end
 
 ---First owner per item (non-builtin first), for the rsg bridge's "is it taken" check.

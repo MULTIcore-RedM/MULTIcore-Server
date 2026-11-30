@@ -86,6 +86,26 @@ Language: `setr multicore_locale "de"` in `server.cfg` (de, en, es, fr, it, nl, 
 - Throwables (dynamite, fire bottles, knives, tomahawks, bolas) are one stack per kind; its number is
   how many you can throw.
 
+### Guns on the horse (`Config.Weapons.saddle`)
+
+- A rifle, repeater, shotgun, sniper rifle or bow can go on your own horse and come back. The gun
+  itself moves into the horse's saddle container, so it keeps its serial, parts, condition and rounds.
+- Near your horse the guns on it are handed to the game's own horse inventory, so the weapon wheel can
+  list them; picking one draws it and the server moves it back to you. A long gun the game puts back on
+  the horse is moved there on the server too.
+- Fallback at the horse's side: hold **G** "Put gun on saddle" / the second interact key "Take gun from saddle".
+- The server checks every move: your own horse (asked from the horse script), within `distance`, the gun
+  is yours and is a long gun, and there is room (`slots`, or what the horse script says).
+- MULTIhorses does this on MULTIcore (`Config.SaddleGuns` there). Another horse script answers which container belongs to a horse:
+  `exports.MULTIinventory:RegisterSaddleProvider('MyExport')`, then
+  `exports['<your resource>']:MyExport(src, netId, purpose)` returns
+  `{ ok = true, container = 'my_saddle_12', slots = 2, fitted = true }` or `{ ok = false, why = 'text' }`
+  (`purpose` is `'use'` at the horse, `'show'` for ownership only). Other exports: `SaddleStow(src, netId, weaponId)`,
+  `SaddleDraw(src, netId, weaponId, { equip, draw })`, `RefreshSaddle(src, netId, containerId)`, `IsSaddleGun(name)`,
+  `SaddleGunCount(containerId)`, `SaddleEmptyTo(src, containerId)` (every gun back to the player: moved, left).
+  Server event `MULTIinventory:saddleChanged (src, netId, containerId)`; horse state bag `multiSaddle`.
+- `enabled = false` turns it off.
+
 ## Export API (server)
 
 `exports.MULTIinventory:<Name>(...)`. An inventory id is `player:<charId>` (from `PlayerInv(src)`),
@@ -109,7 +129,9 @@ or a stash id such as `stash:<name>`, `trunk:<plate>`, `custom:horse_<id>`, `cus
 | `Move(src, fromId, fromSlot, toId, toSlot?, amount?)`, `CanAccess(src, id)` | `true` or `false, err` / bool |
 | `Use(src, slot)`, `UseByName(src, name, stack?)` | `true` or `false, err` |
 | `RegisterUsable(name, fn(src, stack, invId), { builtin = true }?)`, `UnregisterUsable(name, resource?)`, `IsUsable(name)` | a `builtin` use only runs when nothing else handles the item |
+| `RegisterUsables({ names }, fn(src, stack, invId), { builtin = true }?)` | number registered. `RegisterUsable` for many items in one call (use it at startup instead of one call per item) |
 | `GetItemDef(name)`, `GetItems()`, `RegisterItem(def)` | definition in rsg-core's shape (weight in grams, `type` `'item'` / `'weapon'`) |
+| `HasItemDef(name)` | bool. Same as `GetItemDef(name) ~= nil`, without building the definition (cheap check for many items) |
 | `ItemBox(src, name, amount, 'add' or 'remove' or 'use')` | item pop-up on the player's screen |
 | `WeaponNew(name, info?)` | info for `AddItem(id, weaponName, 1, info)`; the serial is given when it is added |
 | `WeaponFindById(id)`, `WeaponFindBySerial(serial)` | `invId, slot, stack` |

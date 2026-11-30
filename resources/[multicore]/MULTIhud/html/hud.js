@@ -200,11 +200,16 @@
         if (!it) return;
         opts = opts || {};
         var v = Math.max(0, Math.min(100, Number(value) || 0));
-        it.el.style.setProperty('--p', opts.full ? 100 : v);
-        it.el.style.setProperty('--core', core === undefined || core === null ? 0 : Math.max(0, Math.min(100, core)));
-        it.num.textContent = opts.text !== undefined ? opts.text : String(Math.round(v));
+        // only touch the DOM / CSS vars that changed since the last update
+        var p = opts.full ? 100 : v;
+        if (it.p !== p) { it.p = p; it.el.style.setProperty('--p', p); }
+        var c = core === undefined || core === null ? 0 : Math.max(0, Math.min(100, core));
+        if (it.core !== c) { it.core = c; it.el.style.setProperty('--core', c); }
+        var text = opts.text !== undefined ? opts.text : String(Math.round(v));
+        if (it.text !== text) { it.text = text; it.num.textContent = text; }
         var low = opts.inverse ? v >= 100 - cfg.low : v <= cfg.low;
-        it.el.classList.toggle('low', !opts.noLow && low);
+        low = !opts.noLow && low;
+        if (it.low !== low) { it.low = low; it.el.classList.toggle('low', low); }
     }
 
     function money(n) {
@@ -223,7 +228,7 @@
         if (cfg.money.gold) cell('gold', T('gold'), money(m.gold));
         if (cfg.money.bank) cell('bank', T('bank'), '$' + money(m.bank));
         if (cfg.money.bloodmoney) cell('blood', T('bloodmoney'), '$' + money(m.bloodmoney));
-        moneyEl.innerHTML = html;
+        if (moneyEl.mhHtml !== html) { moneyEl.mhHtml = html; moneyEl.innerHTML = html; }
         moneyEl.classList.remove('mc-hidden');
     }
 

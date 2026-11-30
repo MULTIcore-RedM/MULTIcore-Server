@@ -47,10 +47,20 @@ end)
 if Config.Stress.FromShooting then
     CreateThread(function()
         local lastSent = 0
+        local UNARMED = joaat('WEAPON_UNARMED')
+        local armed, nextArmedCheck = false, 0
         while true do
             if Hud.loggedIn then
-                Wait(0)
-                if IsPedShooting(PlayerPedId()) then
+                -- a gun in hand is checked every 250 ms; shots are only watched per frame while armed
+                local ped = PlayerPedId()
+                local t = GetGameTimer()
+                if t >= nextArmedCheck then
+                    local _, wep = GetCurrentPedWeapon(ped, true, 0, false)
+                    armed = wep ~= nil and wep ~= 0 and wep ~= UNARMED
+                    nextArmedCheck = t + 250
+                end
+                Wait(armed and 0 or 250)
+                if armed and IsPedShooting(PlayerPedId()) then
                     local now = GetGameTimer()
                     if now - lastSent >= Config.Stress.ShotCooldownMs then
                         lastSent = now

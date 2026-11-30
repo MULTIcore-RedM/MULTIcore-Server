@@ -954,7 +954,33 @@ local function invoke(data, ...)
     return nil
 end
 
+-- The names of rsg-core's usables, kept here so "is it usable" never has to ask the core
+-- (CanUseItem is a call into another resource). MULTIcore hands the full list once
+-- (exports UsableItemNames) and then reports each new one (MULTIcore:usableItemCreated).
+-- false = not loaded yet; nil = the core has no such export (an older core): ask it each time.
+local usableNames = false
+local function loadUsableNames()
+    local ok, list = pcall(function() return exports['rsg-core']:UsableItemNames() end)
+    if ok and type(list) == 'table' then
+        local set = {}
+        for _, n in pairs(list) do if type(n) == 'string' then set[n] = true end end
+        usableNames = set
+    else
+        usableNames = nil
+    end
+end
+AddEventHandler('MULTIcore:usableItemCreated', function(name)
+    if type(usableNames) == 'table' and type(name) == 'string' then usableNames[name] = true end
+end)
+
+local function rsgKnownUsable(name)
+    if usableNames == false then loadUsableNames() end
+    if usableNames == nil then return nil end   -- no list: the caller asks the core
+    return usableNames[name] == true
+end
+
 local function rsgUsable(name)
+    if rsgKnownUsable(name) == false then return nil end
     local core = RsgInv.core()
     if not core or not core.Functions or not core.Functions.CanUseItem then return nil end
     local ok, data = pcall(core.Functions.CanUseItem, name)
@@ -967,6 +993,14 @@ function Usables.rsgCallback(name)
     local data = rsgUsable(name)
     if not data then return nil end
     return function(src, item) return invoke(data, src, item) end
+end
+
+---Cheap form for "is it usable": a local lookup, no call into the core.
+function Usables.rsgHas(name)
+    if not isRsg() or not C('bridgeUsables') or type(name) ~= 'string' then return false end
+    local known = rsgKnownUsable(name)
+    if known ~= nil then return known end
+    return rsgUsable(name) ~= nil
 end
 
 local function downOrCuffed(src)
@@ -1351,11 +1385,27 @@ end)
 local function resync()
     if not isRsg() then return end
     coreObj = nil
+    usableNames = false   -- the full usable list is fetched again on the next look-up
     RsgInv.syncItems()
     RsgInv.registerUsables()
 end
-AddEventHandler('RSGCore:Server:UpdateObject', resync)
-AddEventHandler('onResourceStart', function(res) if res == 'rsg-core' then resync() end end)
+-- A burst of UpdateObject events (many items registered in one go) does ONE resync on the next
+-- tick: each resync fetches the whole core object, so one per item would be N x N work.
+-- RegisterItem already puts each item in the registry at once (RsgInv.syncOne).
+local resyncQueued = false
+local function resyncSoon()
+    if resyncQueued then return end
+    resyncQueued = true
+    SetTimeout(0, function()
+        resyncQueued = false
+        resync()
+    end)
+end
+AddEventHandler('RSGCore:Server:UpdateObject', resyncSoon)
+AddEventHandler('onResourceStart', function(res)
+    if res == 'rsg-core' then resyncSoon() end
+    if res == 'MULTIcore' then usableNames = false end   -- a restarted core starts with no usables
+end)
 -- a resource that had its own usable for an rsg item stopped: hand the item back to rsg
 AddEventHandler('onResourceStop', function(res) if res ~= RES then RsgInv.registerUsables() end end)
 

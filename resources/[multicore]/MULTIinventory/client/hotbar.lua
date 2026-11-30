@@ -121,22 +121,37 @@ CreateThread(function()
     for i, k in ipairs(P.hotbarKeys or {}) do keys[i] = InvClient.keyHash(k) end
     local count = math.min(#keys, SLOTS)
     local suppress = P.hotbarSuppressNative ~= false
+    local fallback = P.hotbarControlFallback ~= false
+    -- the set slots (1..count) as a list of { n, key }, rebuilt only when the hotbar changes
+    -- (the server always sends a new table) or once a second
+    local active, builtFrom, builtAt = {}, nil, -1000000
+    local function rebuild()
+        builtFrom, builtAt = InvClient.hotbar, GetGameTimer()
+        local set = {}
+        for _, h in ipairs(InvClient.hotbar or {}) do
+            local s = tonumber(h.slot)
+            if s then set[s] = true end
+        end
+        active = {}
+        for n = 1, count do
+            if set[n] then active[#active + 1] = { n, keys[n] } end
+        end
+    end
     while true do
+        if InvClient.hotbar ~= builtFrom or GetGameTimer() - builtAt >= 1000 then rebuild() end
         local any = false
-        if count > 0 and not InvClient.isOpen() and not InvClient.sessionBlocked() then
-            for n = 1, count do
-                if assigned(n) then
-                    any = true
-                    local k = keys[n]
-                    if suppress then DisableControlAction(0, k, true) end
-                    if P.hotbarControlFallback ~= false and not mappingSeen
-                        and (IsControlJustPressed(0, k) or IsDisabledControlJustPressed(0, k)) then
-                        -- give a key mapping for the same press a moment to arrive first (dedupe)
-                        CreateThread(function()
-                            Wait(150)
-                            if not mappingSeen then press(n) end
-                        end)
-                    end
+        if #active > 0 and not InvClient.isOpen() and not InvClient.sessionBlockedCached() then
+            any = true
+            local poll = fallback and not mappingSeen
+            for i = 1, #active do
+                local n, k = active[i][1], active[i][2]
+                if suppress then DisableControlAction(0, k, true) end
+                if poll and (IsControlJustPressed(0, k) or IsDisabledControlJustPressed(0, k)) then
+                    -- give a key mapping for the same press a moment to arrive first (dedupe)
+                    CreateThread(function()
+                        Wait(150)
+                        if not mappingSeen then press(n) end
+                    end)
                 end
             end
         end

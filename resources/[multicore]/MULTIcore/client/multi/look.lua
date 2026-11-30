@@ -453,6 +453,9 @@ local function ApplySkin(ped, skin)
         for category, piece in pairs(worn) do putOn(ped, sex, category, piece) end
         for category, piece in pairs(worn) do tintPiece(ped, category, piece) end
         updateVariation(ped)
+        -- build + waist again after the clothes, so they are fitted to the build
+        -- (neutral-sized clothes over a heavy build showed skin at the armpits)
+        applyBodyShape(ped, skin)
     end
     ApplyFeatures(ped, skin)
     return true

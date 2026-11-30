@@ -251,6 +251,43 @@ local function moneyVisible(now)
     return now < Hud.moneyUntil
 end
 
+-- field by field compare of the HUD data (horse / voice / money are one level deeper),
+-- so nothing is encoded just to find out whether it changed
+local function sameFlat(a, b)
+    if a == b then return true end
+    if type(a) ~= 'table' or type(b) ~= 'table' then return false end
+    for k, v in pairs(a) do if b[k] ~= v then return false end end
+    for k in pairs(b) do if a[k] == nil then return false end end
+    return true
+end
+
+local function sameHud(a, b)
+    if type(b) ~= 'table' then return false end
+    for k, v in pairs(a) do
+        if type(v) == 'table' then
+            if not sameFlat(v, b[k]) then return false end
+        elseif b[k] ~= v then
+            return false
+        end
+    end
+    for k in pairs(b) do if a[k] == nil then return false end end
+    return true
+end
+
+local function copyHud(d)
+    local c = {}
+    for k, v in pairs(d) do
+        if type(v) == 'table' then
+            local t = {}
+            for k2, v2 in pairs(v) do t[k2] = v2 end
+            c[k] = t
+        else
+            c[k] = v
+        end
+    end
+    return c
+end
+
 CreateThread(function()
     local visible = nil
     while true do
@@ -324,9 +361,8 @@ CreateThread(function()
                 d.money = Hud.money
             end
 
-            local key = json.encode(d)
-            if key ~= lastSent then
-                lastSent = key
+            if not sameHud(d, lastSent) then
+                lastSent = copyHud(d)
                 nui({ action = 'update', data = d })
             end
         end

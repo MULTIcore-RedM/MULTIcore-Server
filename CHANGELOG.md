@@ -2,6 +2,21 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
+## 2026-11-30 (later: guns on the saddle, smoother play, needs testing again)
+
+**These changes have not been tested in game yet. Please test them again and report anything that is off in the bug channel or a ticket.**
+
+### Added
+- **MULTIinventory 1.1.0:** guns on the saddle. Put up to 2 long guns (rifles, repeaters, shotguns, bows) on your own horse while it wears a saddle, and take them back through the weapon wheel or the prompt next to the horse. Settings: `Config.Weapons.saddle`. Needs MULTIhorses 2.1.0 (MULTIcore-Resources).
+- **MULTIinventory 1.1.0:** workshop props can snap to the ground; stash webhooks keep their own title; searches are logged by default.
+
+### Fixed
+- **Smoother play:** MULTIinventory 1.1.0 (hotbar, prompts), MULTIhud 0.2.1 and MULTIweather 1.0.2 no longer do work every frame while nothing is happening.
+- **MULTIcore 0.1.2 / MULTIinventory 1.1.0:** a shirt under a vest keeps its fit, and the body build is put back after clothes are put on (no skin showing at the arms on a heavy build).
+
+### Update
+Copy `MULTIcore`, `MULTIhud`, `MULTIinventory` and `MULTIweather` over yours, plus today's later MULTIcore-Resources update. Restart the server.
+
 ## 2026-11-30 (community suggestions and bug fixes, needs testing again)
 
 **These changes have not been tested in game yet. Please test them again and report anything that is off in the bug channel or a ticket.**

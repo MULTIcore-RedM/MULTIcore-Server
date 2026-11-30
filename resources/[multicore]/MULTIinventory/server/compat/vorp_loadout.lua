@@ -146,6 +146,8 @@ local function pickUp(r, m)
     return changed
 end
 
+local identCache = {}   -- [charId] = `characters`.identifier
+
 local function sync()
     if not active then return end
     local online = {}
@@ -168,10 +170,19 @@ local function sync()
 
     -- the identifier VORP scripts get from Character.identifier (MULTIcore keeps `characters` in step;
     -- it is the steam id when the player has one, not the licence the inventory knows)
-    local ident = {}
-    for _, c in ipairs(not hasCharacters and {} or InvDB.query(('SELECT `charidentifier`, `identifier` FROM `characters` WHERE `charidentifier` IN (%s)')
-            :format(table.concat(marks, ',')), ids)) do
-        if c.identifier and c.identifier ~= '' then ident[tonumber(c.charidentifier)] = c.identifier end
+    -- kept between checks (it does not change while the character is online); only characters not
+    -- known yet are asked for, and a character load clears the list
+    local ident = identCache
+    local missing = {}
+    for i = 1, #ids do if ident[ids[i]] == nil then missing[#missing + 1] = ids[i] end end
+    if hasCharacters and #missing > 0 then
+        local mm = {}
+        for i = 1, #missing do mm[i] = '?' end
+        for _, c in ipairs(InvDB.query(('SELECT `charidentifier`, `identifier` FROM `characters` WHERE `charidentifier` IN (%s)')
+                :format(table.concat(mm, ',')), missing)) do
+            if c.identifier and c.identifier ~= '' then ident[tonumber(c.charidentifier)] = c.identifier end
+        end
+        for i = 1, #missing do if ident[missing[i]] == nil then ident[missing[i]] = false end end
     end
 
     -- 1. changes scripts wrote into `loadout`
@@ -247,7 +258,7 @@ CreateThread(function()
     end
 end)
 
-InvHooks.register('characterLoaded', function() soon() end)
+InvHooks.register('characterLoaded', function() identCache = {} soon() end)
 InvHooks.register('weaponCreated', function() soon() end)
 InvHooks.register('weaponDeleted', function() soon() end)
 AddEventHandler('MULTIinventory:weaponComponentsChanged', function() soon() end)

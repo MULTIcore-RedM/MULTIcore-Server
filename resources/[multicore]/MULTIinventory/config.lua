@@ -251,7 +251,7 @@ Config.Log = {
     enabled = true,
     -- actions written to multiinv_log (admin_* are always written)
     actions = { give = true, drop = true, pickup = true, destroy = true, drop_expired = true,
-                expired = true, death_clear = true,
+                expired = true, death_clear = true, search_open = true, search_take = true,
                 money_in = true, money_out = true, cash = true },   -- Config.Money (items <-> framework cash)
     flushSeconds = 10,
 }

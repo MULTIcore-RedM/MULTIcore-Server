@@ -83,6 +83,7 @@ local function setActive(v)
     LocalPlayer.state:set('IsInvActive', v, true)
     -- rsg scripts read inv_busy (rsg-inventory sets it while its page is open)
     LocalPlayer.state:set('inv_busy', v, true)
+    InvClient._setBusy(v)
 end
 
 RegisterNetEvent('MULTIinventory:cl:open', function(payload)
@@ -134,11 +135,38 @@ end
 
 ---True while another script holds the inventory shut: inv_busy (rsg scripts set it during
 ---their own actions) or an optional tabletop session (RINGOdnd) with its own bag and hotbar.
-function InvClient.sessionBlocked()
-    if LocalPlayer.state.inv_busy then return true end
-    if GetResourceState('RINGOdnd') ~= 'started' then return false end
+-- inv_busy is kept in a local (state bag handler) and RINGOdnd's state is only looked up when a
+-- resource starts or stops, so the hotbar's frame loop does not read them every frame.
+local invBusy = LocalPlayer.state.inv_busy and true or false
+local dndStarted = GetResourceState('RINGOdnd') == 'started'
+AddStateBagChangeHandler('inv_busy', nil, function(bagName, _, value)
+    if bagName == ('player:%d'):format(GetPlayerServerId(PlayerId())) then invBusy = value and true or false end
+end)
+function InvClient._setBusy(v) invBusy = v and true or false end
+AddEventHandler('onClientResourceStart', function(res) if res == 'RINGOdnd' then dndStarted = true end end)
+AddEventHandler('onClientResourceStop', function(res) if res == 'RINGOdnd' then dndStarted = false end end)
+
+local function inDnd()
+    if not dndStarted then return false end
     local ok, res = pcall(function() return exports.RINGOdnd:IsInDnd() end)
     return ok and res == true
+end
+
+function InvClient.sessionBlocked()
+    if LocalPlayer.state.inv_busy then invBusy = true return true end
+    return inDnd()
+end
+
+-- Cheap form for frame loops: the cached inv_busy (re-read once a second) and the RINGOdnd
+-- answer asked at most every 500 ms.
+local dndCache, dndAt, busyAt = false, -1000000, -1000000
+function InvClient.sessionBlockedCached()
+    local t = GetGameTimer()
+    if t - busyAt >= 1000 then busyAt = t; invBusy = LocalPlayer.state.inv_busy and true or false end
+    if invBusy then return true end
+    if not dndStarted then return false end
+    if t - dndAt >= 500 then dndAt = t; dndCache = inDnd() end
+    return dndCache
 end
 
 function InvClient.open()

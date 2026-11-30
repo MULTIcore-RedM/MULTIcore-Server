@@ -72,7 +72,11 @@ local function applyPiece(ped, cat, m)
         -- the piece lands whichever kind it is (no guessing, no double layer from a wrong flag)
         Citizen.InvokeNative(0xD3A7B003ED343FD9, ped, comp, false, false, false)
         Citizen.InvokeNative(0xD3A7B003ED343FD9, ped, comp, false, true, false)
-        if not NO_BASE_STATE[cat.key] then
+        -- a shirt under a vest keeps the state the game gives it (its under-vest
+        -- variant); forcing 'base' there left bare skin showing at the armpits
+        local underVest = cat.key == 'Shirt' and ((CL.preview and CL.preview.Vest) or (CL.pieces and CL.pieces.Vest)) ~= nil
+            and not CL.hidden.Vest
+        if not NO_BASE_STATE[cat.key] and not underVest then
             Citizen.InvokeNative(0x66B957AAC2EAAEAB, ped, comp, WEARABLE_BASE, 0, true, true)
         end
         Citizen.InvokeNative(0xAAB86462966168CE, ped, true)
@@ -121,6 +125,32 @@ local function conflictsOf(key)
     return out
 end
 
+-- body build + waist from the MULTIcore look (skin.bodyType 1..5, skin.waist 1..21), equipped with
+-- _EQUIP_META_PED_OUTFIT 0x1902C4CFCC5BE57C; then the face/body sliders again (equipping resets them)
+function CL.refitBody(ped)
+    if GetResourceState('MULTIcore') ~= 'started' then return end
+    local ok, look = pcall(function() return exports.MULTIcore:GetLook() end)
+    local skin = ok and type(look) == 'table' and (look.skin or look) or nil
+    if type(skin) ~= 'table' then return end
+    local okData, data = pcall(function() return exports.MULTIcore:GetData() end)
+    if not okData or type(data) ~= 'table' or type(data.BodySizes) ~= 'table' then return end
+    local sizes = data.BodySizes
+    local bt = math.floor(tonumber(skin.bodyType) or 0)
+    if bt < 1 then bt = data.BodySizeDefault or 3 end
+    if bt > #sizes then bt = #sizes end
+    if sizes[bt] then
+        Citizen.InvokeNative(0x1902C4CFCC5BE57C, ped, sizes[bt])
+        refresh(ped)
+    end
+    local w = math.floor(tonumber(skin.waist) or 0)
+    local wh = (data.Waists and data.Waists[w]) or data.WaistDefault
+    if wh then Citizen.InvokeNative(0x1902C4CFCC5BE57C, ped, wh) end
+    Citizen.InvokeNative(0xAAB86462966168CE, ped, true)
+    refresh(ped)
+    waitReady(ped)
+    pcall(function() exports.MULTIcore:ApplyFeatures(ped, skin) end)
+end
+
 local applying = false
 ---Put the worn set (plus an active preview) on the ped.
 function CL.apply(reason)
@@ -157,6 +187,10 @@ function CL.apply(reason)
         Citizen.InvokeNative(0xAAB86462966168CE, ped, true)
         refresh(ped)
         waitReady(ped)
+        -- the body build and waist (meta ped outfits) go on LAST, after the clothes,
+        -- so every piece is fitted to the character's build (vorp_character order). Clothes put on over
+        -- a heavy build without this stay neutral-sized and the torso shows through at the armpits.
+        CL.refitBody(ped)
         TriggerEvent('MULTIinventory:client:clothingApplied', reason)
     end
     applying = false

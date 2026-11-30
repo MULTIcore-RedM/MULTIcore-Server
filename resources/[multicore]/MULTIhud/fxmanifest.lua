@@ -7,7 +7,7 @@ lua54 'yes'
 name 'MULTIhud'
 author 'RINGO (RINGOscripting)'    -- founder of MULTIcore
 description 'MULTIcore HUD and needs: health, stamina, hunger, thirst, stress, cleanliness, temperature (clothes and wet clothes), sickness, horse, money, voice, minimap compass, aiming dot. Stands in for vorp_metabolism and answers the rsg-hud events.'
-version '0.2.0'
+version '0.2.1'
 license 'GPL-3.0-or-later'
 
 -- VORP food and drink scripts talk to vorp_metabolism; this resource answers in its place.

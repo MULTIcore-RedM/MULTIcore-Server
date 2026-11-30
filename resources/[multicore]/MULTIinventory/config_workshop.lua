@@ -150,7 +150,7 @@ Config.Stations = {
             item = 'cooking_fire',
             model = 'p_campfirecook01x',
             attach = {
-                { model = 'p_campfirefresh01x',  offset = { x = 0.15, y = -0.15, z = 0.0 } },    -- the fire
+                { model = 'p_campfirefresh01x',  offset = { x = 0.15, y = -0.15, z = 0.0 }, ground = true },    -- the fire
                 { model = 'p_cast_iron_pot_001', offset = { x = 0.15, y = -0.15, z = 0.47 } },  -- the pot on the rig
             },
             -- camp cook rigs and campfires already in the world count too

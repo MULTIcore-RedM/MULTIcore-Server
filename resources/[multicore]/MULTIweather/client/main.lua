@@ -13,6 +13,7 @@ local N = {
 local ready = false
 local clock = nil        -- { s, r, at = GetGameTimer() when received }
 local appliedWeather = nil
+local appliedClock, appliedMinute = nil, nil    -- clock table / minute last written to the game
 
 local function applyWeather(data, instant)
     if not ready or type(data) ~= 'table' or not data.w then return end
@@ -49,7 +50,19 @@ CreateThread(function()
             local s = clock.s
             if clock.r > 0 then s = s + (GetGameTimer() - clock.at) / 1000.0 * 60.0 / clock.r end
             s = math.floor(s) % 86400
-            Citizen.InvokeNative(N.NETWORK_CLOCK_TIME_OVERRIDE, s // 3600, (s % 3600) // 60, s % 60, 0, true)
+            -- the override is only written when the minute turns, a new clock came in,
+            -- or the game's clock wandered more than 30 s from ours
+            local minute = s // 60
+            local write = clock ~= appliedClock or minute ~= appliedMinute
+            if not write then
+                local g = GetClockHours() * 3600 + GetClockMinutes() * 60 + GetClockSeconds()
+                local drift = math.abs(g - s)
+                write = math.min(drift, 86400 - drift) > 30
+            end
+            if write then
+                appliedClock, appliedMinute = clock, minute
+                Citizen.InvokeNative(N.NETWORK_CLOCK_TIME_OVERRIDE, s // 3600, (s % 3600) // 60, s % 60, 0, true)
+            end
         end
         Wait(1000)
     end

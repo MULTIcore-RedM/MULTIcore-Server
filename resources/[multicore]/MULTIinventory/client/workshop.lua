@@ -163,11 +163,17 @@ local function spawn(s)
         if ah then
             local off = a.offset or {}
             local p = GetOffsetFromEntityInWorldCoords(e, (off.x or 0.0) + 0.0, (off.y or 0.0) + 0.0, (off.z or 0.0) + 0.0)
+            -- ground = true (the flames): sit on the ground under that spot, not at the station's height
+            if a.ground then
+                local ok, gz = GetGroundZFor_3dCoord(p.x, p.y, p.z + 1.0, false)
+                if ok and gz and math.abs(gz - p.z) < 1.5 then p = vector3(p.x, p.y, gz) end
+            end
             local x = CreateObject(ah, p.x, p.y, p.z, false, false, false)
             SetModelAsNoLongerNeeded(ah)
             if x and x ~= 0 then
                 SetEntityHeading(x, (s.heading or 0.0) + (tonumber(a.h) or 0.0))
                 SetEntityCollision(x, false, false)
+                if a.ground then pcall(PlaceObjectOnGroundProperly, x, true) end
                 FreezeEntityPosition(x, true)
                 list[#list + 1] = x
             end

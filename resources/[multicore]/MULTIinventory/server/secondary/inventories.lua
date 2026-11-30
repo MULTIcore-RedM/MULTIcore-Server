@@ -671,9 +671,12 @@ end
 
 local function queueWebhook(reg, line)
     local w = cfg().webhook or {}
-    if w.enabled == false or not reg.webhook or not PerformHttpRequest then return end
-    local q = webhookQueue[reg.webhook]
-    if not q then q = { label = reg.label, lines = {} }; webhookQueue[reg.webhook] = q end
+    local url = reg.webhook
+    if w.enabled == false or not url or url == '' or not PerformHttpRequest then return end
+    -- keyed by webhook + stash label, so stashes that share one webhook keep their own title
+    local key = url .. '|' .. tostring(reg.label)
+    local q = webhookQueue[key]
+    if not q then q = { url = url, label = reg.label, lines = {} }; webhookQueue[key] = q end
     q.lines[#q.lines + 1] = line
 end
 
@@ -681,7 +684,8 @@ function Secondary.flushWebhooks()
     local w = cfg().webhook or {}
     local batch = webhookQueue
     webhookQueue = {}
-    for url, q in pairs(batch) do
+    for _, q in pairs(batch) do
+        local url = q.url
         local max = w.maxLinesPerMessage or 15
         for i = 1, #q.lines, max do
             local part = {}

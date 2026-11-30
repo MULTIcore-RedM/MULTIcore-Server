@@ -666,6 +666,12 @@ end
 -- ---------------- definitions ----------------
 
 function API.GetItemDef(name) return M.def(name) end
+---HasItemDef(name) -> bool: the same answer as GetItemDef(name) ~= nil without building the table.
+function API.HasItemDef(name)
+    if type(name) ~= 'string' or name == '' then return false end
+    if RsgInv.defOf(name) then return true end
+    return Util.isWeaponName(name) and WeaponDefs.get(name) ~= nil or false
+end
 function API.GetItems() return M.items() end
 function API.RegisterItem(def) ready() return M.RegisterItem(def) end
 function API.GetWeaponData(name) return M.weaponData(name) end
@@ -680,6 +686,20 @@ function API.RegisterUsable(name, fn, opts)
     opts = type(opts) == 'table' and opts or {}
     local owner = opts.resource or GetInvokingResource() or RES
     return Usables.register(name:lower(), fn, owner, { builtin = opts.builtin == true, style = 'multi' })
+end
+
+---RegisterUsables({ names }, fn, opts) - RegisterUsable for many items in one call (one export
+---call at startup instead of one per item). -> number registered
+function API.RegisterUsables(names, fn, opts)
+    if type(names) ~= 'table' or fn == nil then return 0 end
+    opts = type(opts) == 'table' and opts or {}
+    local owner = opts.resource or GetInvokingResource() or RES
+    local o = { builtin = opts.builtin == true, style = 'multi' }
+    local n = 0
+    for _, name in pairs(names) do
+        if type(name) == 'string' and name ~= '' and Usables.register(name:lower(), fn, owner, o) then n = n + 1 end
+    end
+    return n
 end
 
 function API.UnregisterUsable(name, resource)
