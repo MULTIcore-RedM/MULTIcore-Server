@@ -2,6 +2,17 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
+## 2026-12-07 (cash as an item, needs testing)
+
+**These changes have not been tested in game yet. Please test them again and report anything that is off in the bug channel or a ticket.**
+
+### Changed
+- **MULTIinventory 1.2.0:** cash is now an item in the inventory: dollar bills and cent coins (the `dollar` and `cent` items). They are your cash: drop, give or store them and your cash goes with them, and every script that pays or charges cash changes them too. Cash in a stash or on the ground is not yours until you pick it up. Settings: `Config.Money` in `MULTIinventory/config.lua` (`enabled = false` turns it off). Keep `RSGConfig.Money.EnableMoneyItems = false` in `MULTIcore/config.lua`.
+- **MULTIinventory 1.2.0:** new export `GetMoneyItems()`: the cash item names while cash is an item.
+
+### Update
+Copy `MULTIinventory` over yours, plus today's MULTIcore-Resources update (MULTImedic 0.2.1, so you keep your cash when you respawn). Restart the server fully.
+
 ## 2026-11-30 (later: guns on the saddle, smoother play, needs testing again)
 
 **These changes have not been tested in game yet. Please test them again and report anything that is off in the bug channel or a ticket.**

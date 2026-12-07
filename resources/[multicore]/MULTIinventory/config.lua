@@ -78,14 +78,15 @@ Config.Player = {
 -- Two physical items ARE the character's cash: cash = dollars + cents / 100.
 -- The framework cash (vorp_core character money / rsg-core PlayerData.money.cash)
 -- stays authoritative for every other script; MULTIinventory keeps the items in sync
--- both ways. Ship default: OFF. Turning it on needs the two item rows
--- (money_dollar / money_cent in your item list) and a full server restart.
+-- both ways. Ship default: ON, using MULTIcore's own 'dollar' and 'cent' items
+-- (MULTIcore/shared/items.lua). Changing it needs a full server restart.
+-- Keep MULTIcore's RSGConfig.Money.EnableMoneyItems = false: this replaces it.
 -- ------------------------------------------------------------
 Config.Money = {
-    enabled = false,               -- default false; needs a full restart
+    enabled = true,                -- default true; needs a full restart
 
-    dollarItem = 'money_dollar',   -- one-dollar bills (stack = whole dollars)
-    centItem   = 'money_cent',     -- coins (stack = cents, always 0-99 in a player's pockets)
+    dollarItem = 'dollar',         -- one-dollar bills (stack = whole dollars)
+    centItem   = 'cent',           -- coins (stack = cents, always 0-99 in a player's pockets)
 
     reconcileSeconds = 5,          -- safety-net re-sync of every online player (framework -> items)
     loadDelayMs = 2000,            -- first sync after a character is selected

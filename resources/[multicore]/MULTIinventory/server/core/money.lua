@@ -549,6 +549,11 @@ end)
 -- exports
 -- ------------------------------------------------------------
 exports('IsMoneyItem', function(name) return Money.isMoney(name) end)
+-- the cash item names while money as items is on ({} while off), e.g. for MULTImedic's respawn keep list
+exports('GetMoneyItems', function()
+    if not Money.enabled() then return {} end
+    return { DOLLAR(), CENT() }
+end)
 exports('GetWallet', function(src)
     src = tonumber(src)
     local st = src and State.get(src)
