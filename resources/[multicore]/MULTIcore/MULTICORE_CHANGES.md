@@ -2,7 +2,7 @@
 
 MULTIcore starts from rsg-core 2.4.1 (GPL v3, see CREDITS.md and LICENSE). What changed:
 
-- **Resource name and provides:** the resource is `MULTIcore` and provides both `rsg-core` and `vorp_core`.
+- **Resource name and provides:** the resource is `MULTIcore` and provides `vorp_core` and `redem_roleplay`. The name `rsg-core` is held by the stand-in resource `[multicore]/rsg-core` (see "RSG v3 compatibility").
 - **Export aliases** (`shared/alias.lua`): every export is also registered under `rsg-core`.
 - **Character id:** every character has a whole-number id (`players.id`, `PlayerData.id`). A new character's row is written at once to get it (`RSGCore.Player.InsertNew`).
 - **Money:**
@@ -35,3 +35,15 @@ MULTIcore starts from rsg-core 2.4.1 (GPL v3, see CREDITS.md and LICENSE). What 
 - **Inventory checks** use `GetResourceState('rsg-inventory') == 'started'` instead of "not missing", so a present-but-stopped inventory is never called.
 - **Prompt reach** (`client/prompts.lua`): `createPrompt(name, coords, key, text, options)` reads an optional `options.distance` (metres) for that prompt; without it `RSGConfig.PromptDistance` is used, as on RSG.
 - **World interaction helper** (`lib/interact.lua`, loaded by MULTI scripts as `@MULTIcore/lib/interact.lua`) and the `/mcinteract` command (`client/multi/interact.lua`, `server/multi/interact.lua`), see README "World interactions".
+
+## RSG v3 compatibility (0.2.0)
+
+Scripts written for RSG v3 (rsg-core 3.x) run next to RSG v2 scripts. Names, argument shapes and results follow rsg-core 3.8.1 (GPL v3).
+
+- **Stand-in `[multicore]/rsg-core`:** holds the name `rsg-core` (like `[multicore]/rsg-inventory` for MULTIinventory) and serves the files v3 scripts include: `@rsg-core/shared/locale.lua`, `shared/require.lua`, `shared/table.lua`, `client/zones.lua`, `client/points.lua` (unchanged from 3.8.1). It runs no scripts. MULTIcore no longer has `provide 'rsg-core'`, so `ensure rsg-core` starts the stand-in; it depends on MULTIcore. Every `exports['rsg-core']` call still reaches MULTIcore (`shared/alias.lua`). `ensure rsg-core` comes right after `ensure MULTIcore` in server.cfg.
+- **Settings** (`shared/compat_v3.lua`): `RSGConfig.Death`, `Notify`, `Progress`, `Limits`, `Ragdoll` (off: MULTIemotes has the ragdoll key), `Playtime`, `Ban` and `AdminLogChannel` get v3's values only where config.lua does not set them.
+- **Client** (`client/compat_v3.lua`): the v3 client exports (`GetPlayerData`, `HasItem`, `TriggerCallback` ...), `AwaitCallback`, `ProgressBar` / `ProgressCircle` / `CancelProgress` / `IsProgressActive` (MULTIcore's progress bar; v3 props, control locks and interruptions), `RegisterKey` / `UnregisterKey`, `IsRagdolling` (asks MULTIemotes) / `StopRagdoll` / `SetRagdollBlocked`, the lib helpers (`RequestModel`, `Raycast`, `GetNearbyPeds` ...), `IsTextShown`, the `RSGCore:Client:Notify` event and the `RSGCore:Client:OnPlayerDied` death hint.
+- **Server** (`server/compat_v3.lua`): the v3 server exports (`GetPlayer`, `GetPlayerByCitizenId` ...) and the nil-safe `AddMoney` / `RemoveMoney` / `GetMoney` / `GetMetaData` / `SetMetaData` / `GetJob` / `GetGang (src, ...)`, `AwaitClientCallback`, `CreateCron` / `StopCron` (v3's scheduler: ox_lib's counts weekdays differently), `IsValidPermission`, `CanJoinClosed`, `SetServerClosed`, `AdminLog`, `GetPlaytime` (counted in the VORP face's `hours`), `GetLastDeath`, `QueuePayout` (an offline character's saved money), `SetJobs` / `SetItems` / `SetGangs` (add or overwrite, nothing else is touched).
+- **Deaths:** MULTIcore's own death report also raises `RSGCore:Server:OnPlayerDeath` and, for a kill the killer's client confirms, `RSGCore:Server:OnPlayerKilled`.
+- **Multi-job:** `AddPlayerJob`, `RemovePlayerJob`, `GetPlayerJobs`, `HasPlayerJob`, `CanTakePlayerJob`, `GetPlayerJobCount`, `GetJobDefinition(s)`, `SaveJobDefinition`, `DeleteJobDefinition` are answered by MULTIjobs under `rsg-core`, and as `RSGCore.Functions.*` here.
+- A name MULTIcore already has is never replaced.

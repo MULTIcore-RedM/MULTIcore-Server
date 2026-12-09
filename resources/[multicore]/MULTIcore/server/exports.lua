@@ -193,31 +193,18 @@ exports('UpdateItem', UpdateItem)
 
 -- Multiple Add Items
 local function AddItems(items)
-    local shouldContinue = true
-    local message = 'success'
-    local errorItem = nil
-
-    for key, value in pairs(items) do
-        if type(key) ~= 'string' then
-            message = 'invalid_item_name'
-            shouldContinue = false
-            errorItem = items[key]
-            break
-        end
-
-        if RSGCore.Shared.Items[key] then
-            message = 'item_exists'
-            shouldContinue = false
-            errorItem = items[key]
-            break
-        end
-
-        RSGCore.Shared.Items[key] = value
+    -- check every item first, then add them all: a failed call changes nothing (before 0.2.0 the
+    -- items checked before the bad one were stored but never sent to the clients)
+    for key in pairs(items) do
+        if type(key) ~= 'string' then return false, 'invalid_item_name', items[key] end
+        if RSGCore.Shared.Items[key] then return false, 'item_exists', items[key] end
     end
 
-    if not shouldContinue then return false, message, errorItem end
-    for key, value in pairs(items) do queueItem(key, value) end
-    return true, message, nil
+    for key, value in pairs(items) do
+        RSGCore.Shared.Items[key] = value
+        queueItem(key, value)
+    end
+    return true, 'success', nil
 end
 
 RSGCore.Functions.AddItems = AddItems

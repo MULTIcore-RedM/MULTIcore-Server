@@ -7,10 +7,13 @@ lua54 'yes'
 name 'MULTIcore'
 author 'RINGO (RINGOscripting)'    -- founder of MULTIcore
 description 'One core for RSG, VORP and RedEM:RP scripts side by side. Built on rsg-core 2.4.1 (see CREDITS.md).'
-version '0.1.3'
+version '0.2.0'
 
--- MULTIcore answers to every framework name, so scripts that depend on any of them find it
-provide 'rsg-core'
+-- MULTIcore answers to every framework name, so scripts that depend on any of them find it.
+-- The name rsg-core is held by the small stand-in resource [multicore]/rsg-core (it serves the
+-- files RSG v3 scripts include, '@rsg-core/shared/locale.lua' ...), so there is no
+-- `provide 'rsg-core'` here: with it, `ensure rsg-core` would start this resource instead of the
+-- stand-in. Every rsg-core export is still answered here (shared/alias.lua).
 provide 'vorp_core'
 provide 'redem_roleplay'
 
@@ -37,6 +40,7 @@ shared_scripts {
     'shared/keybinds.lua',
     'data/appearance.lua',     -- face sliders, overlays, palettes (game data)
     'data/clothes.lua',        -- every multiplayer clothing and body piece (game data)
+    'shared/compat_v3.lua',    -- RSG v3 settings config.lua lacks (RSGConfig.Death, Progress, Ragdoll ...)
 }
 
 client_scripts {
@@ -51,6 +55,7 @@ client_scripts {
     'client/multi/*.lua',      -- look apply library, login events
     'client/vorp/*.lua',       -- VORP client face
     'client/redem/*.lua',      -- RedEM:RP client face
+    'client/compat_v3.lua',    -- RSG v3 client API (must stay last: only fills in what is missing)
 }
 
 server_scripts {
@@ -84,6 +89,7 @@ server_scripts {
     'server/multi/interact.lua',   -- /mcinteract: one line per MULTI script in the server console
     'server/multi/import.lua',     -- mcimport vorp | rsg: switch-over import from an old server's database
     'server/multi/testhooks.lua',  -- inert unless the test convar is set
+    'server/compat_v3.lua',        -- RSG v3 server API (must stay last: only fills in what is missing)
 }
 
 files {

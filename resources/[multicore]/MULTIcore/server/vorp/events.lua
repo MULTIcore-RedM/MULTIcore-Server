@@ -87,5 +87,7 @@ RegisterNetEvent('MULTIcore:vorp:died', function(killerId, cause)
     if lastDeath[src] and now - lastDeath[src] < 5000 then return end
     lastDeath[src] = now
     TriggerEvent('vorp_core:Server:OnPlayerDeath', src, tonumber(killerId) or 0, tonumber(cause) or 0)
+    -- RSG v3: RSGCore:Server:OnPlayerDeath / OnPlayerKilled (server/compat_v3.lua)
+    if MULTI.OnDeathV3 then MULTI.OnDeathV3(src, tonumber(killerId) or 0, tonumber(cause)) end
 end)
 AddEventHandler('playerDropped', function() lastDeath[source] = nil end)

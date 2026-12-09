@@ -2,6 +2,30 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
+## 2026-12-09 (latest: RSG v3 scripts now run on MULTIcore, needs testing)
+
+**Tested on our test server with rsg-essentials, rsg-hunting, rsg-fishing and rsg-mining (v3): all start without errors and the new functions answer. Not played in game yet. Please report anything that is off in the bug channel or a ticket.**
+
+### Added
+- **RSG v3 support (MULTIcore 0.2.0):** scripts written for RSG v3 (Rexshack rsg-core 3.x) now run on MULTIcore next to RSG v2, VORP and RedEM:RP scripts.
+  - New stand-in resource `[multicore]/rsg-core`: holds the `rsg-core` name and the shared files v3 scripts load (`@rsg-core/shared/locale.lua`, `require.lua`, `table.lua`, `client/zones.lua`, `client/points.lua`). It runs no code of its own; MULTIcore still answers every rsg-core call.
+  - Every function v3 offers by name (`exports['rsg-core']:GetPlayer`, `AddMoney(src, ...)`, `HasItem`, `TriggerCallback` ...), plus the new v3 ones: `AwaitCallback`, `ProgressBar` / `ProgressCircle`, `RegisterKey`, `CreateCron`, `QueuePayout`, `GetPlaytime`, `GetLastDeath`, `AdminLog` and more.
+  - v3's `RSGCore:Client:Notify` event and the death events `RSGCore:Client:OnPlayerDied`, `RSGCore:Server:OnPlayerDeath` and `OnPlayerKilled`.
+  - v3's new settings (`RSGConfig.Death`, `Progress`, `Ragdoll` ...) get defaults. v3's own ragdoll key stays off, so there is only one ragdoll key (Z, MULTIemotes).
+- **Your own items (MULTIinventory 1.3.0):** new file `MULTIinventory/items_custom.lua` for your own items. It only adds new names: an item MULTIcore already has keeps MULTIcore's settings (only its label and description can be changed, for translations), and the console warns about every duplicate. Missing fields are filled in. 28 RSG v3 item names (e.g. `bottle_colachry`, `bottle_beer`) now point to the matching MULTIcore items. Keep this file when you update.
+
+### Fixed
+- **MULTIcore 0.2.0:** `AddItems` with a name that already existed left the items before it half added (stored on the server but never sent to the players). Now a failed call changes nothing.
+
+### Important
+**Never paste another framework's whole item list into `MULTIcore/shared/items.lua`.** Names that are in both lists replace MULTIcore's items and break them. Put only your new items in `MULTIinventory/items_custom.lua`.
+
+### Update
+1. Copy `MULTIcore`, `MULTIinventory` and the new `rsg-core` folder into `resources/[multicore]`.
+2. In your `server.cfg`, add `ensure rsg-core` right after `ensure MULTIcore`.
+3. If you pasted another items list into `MULTIcore/shared/items.lua`, put MULTIcore's own file back and move only your new items into `MULTIinventory/items_custom.lua`.
+4. Restart the server.
+
 ## 2026-12-08 (god and admin are separate ranks again)
 
 ### Changed

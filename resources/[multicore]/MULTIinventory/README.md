@@ -64,6 +64,9 @@ The satchel does not open while another script holds `LocalPlayer.state.inv_busy
 | `config/secondary.lua` | stashes, saddlebags, trunks, searching players |
 | `config/clothing.lua` | clothing as items and the worn slots |
 | `config/rsg.lua` | rsg-inventory behaviour (force drop when full, PlayerData mirror, echo events) |
+| `config/aliases.lua` | other names scripts use for your items, weapons and ammo types (add your own there) |
+| `config/aliases_rsg3.lua` | RSG v3 item names that are MULTIcore items under another name (comes with updates) |
+| `items_custom.lua` | **your own items** (yours: keep it when updating, see "Your own items") |
 | `config_handcraft*.lua`, `config_workshop.lua` | hand crafting recipes, crafting journal, work stations |
 
 Language: `setr multicore_locale "de"` in `server.cfg` (de, en, es, fr, it, nl, pl, pt-br, ru, tr).
@@ -72,9 +75,84 @@ Language: `setr multicore_locale "de"` in `server.cfg` (de, en, es, fr, it, nl, 
 
 - Item definitions come from MULTIcore's item list (`RSGCore.Shared.Items`) and from the `items`
   table; a row in `items` wins over the list for the same name (its weight is in kilograms).
+- Your own items go in `items_custom.lua` (see below), never in MULTIcore's `shared/items.lua`.
 - `exports.MULTIinventory:RegisterItem(def)` adds an item at runtime to both MULTIinventory and
   `RSGCore.Shared.Items`, so every script sees it.
 - Unique items never stack; the rest stack when name and metadata match.
+
+## Your own items (`items_custom.lua`)
+
+`items_custom.lua` in this folder is **yours**: MULTIinventory ships it empty, so **keep your copy when
+you update** (copy it back over the new version). Put the items there that MULTIcore does not have, for
+example the ones a script made for RSG v3 needs:
+
+```lua
+return {
+    my_lantern_oil = { name = 'my_lantern_oil', label = 'Lantern Oil', weight = 250, type = 'item', image = 'my_lantern_oil.png', unique = false, useable = true, shouldClose = true, description = 'Keeps a lantern burning.', category = 'tools' },
+    ['my_letter']  = { name = 'my_letter', label = 'Sealed Letter', weight = 10, unique = true },
+}
+```
+
+- Same format as an RSG `items.lua` (`name = { ... }` and `['name'] = { ... }` both work; a file that
+  starts with `RSGShared.Items = {` is read too). Weight is in grams.
+- What you leave out is filled in: `label` = the name, `weight` 100, `type` `'item'`, `unique` false,
+  `useable` false, `shouldClose` true, `description` `''`, `category` `'general'`, `image` `<name>.png`.
+- Pictures: `image` is used without its extension and the inventory looks for
+  `MULTIimages/images/<image>.png` (png, not webp: RSG v3 ships .webp, convert them). The console lists
+  the items that have no picture; the inventory shows its placeholder for them until you add one.
+- They are added to MULTIcore in one go on start (and again when MULTIcore restarts), so every script
+  and every player sees them. After editing the file: `restart MULTIinventory`.
+
+What happens with a name MULTIcore already has:
+
+- **MULTIcore's item stays as it is.** Only your `label` and `description` are used, so you can
+  translate an item (`bread = { label = 'Brot' },`). Weight, picture, usable and the rest stay MULTIcore's.
+- The console prints one line for each of these, then a total:
+  `[MULTIinventory] items_custom: 'bread' is already a MULTIcore item, kept MULTIcore's (label/description only)`.
+- A name written twice in `items_custom.lua` is reported too: Lua keeps only the last copy, silently.
+- An RSG v3 name of a MULTIcore item (list below) is skipped: scripts using it get MULTIcore's item.
+
+**Never paste another framework's whole item list into `MULTIcore/shared/items.lua`** (or into
+`items_custom.lua`). Hundreds of names end up there twice, the last copy silently replaces MULTIcore's
+item (often without `category`, `shouldClose` or the right picture), and MULTIcore's own scripts stop
+working right. Copy only the items you are missing into `items_custom.lua`. If you already did it,
+put MULTIcore's original `shared/items.lua` back and move your extra items here.
+
+### RSG v3 item names (`config/aliases_rsg3.lua`)
+
+RSG v3 spells some items differently. A v3 script that gives, takes, counts, checks or uses one of these
+names gets MULTIcore's item. It works like `config/aliases.lua`; a name you put there wins over this list
+(`['bottle_beer'] = false,` there turns that one off):
+
+| RSG v3 | MULTIcore |
+|---|---|
+| `bottle_beer` | `beer` |
+| `bottle_colachry` | `bottle_cola_cherry` |
+| `bottle_sasparil` | `bottle_sarsaparilla` |
+| `bottle_sodaorg` | `bottle_soda_orange` |
+| `glass_lemonrasp` | `lemonade_raspberry` |
+| `glass_mintjulip` | `mint_julip` |
+| `herbal_tea_mint` / `herbal_tea_sage` | `tea_mint` / `tea_sage` |
+| `moonshine_plumb` / `moonshine_wildcider` | `moonshine_plum` / `moonshine_wild_cider` |
+| `candy_chocolates` | `chocolate` |
+| `candy_lemondrops` | `lemondrops` |
+| `candy_licorice_blk` / `candy_licorice_red` | `licorice_black` / `licorice_red` |
+| `candy_peanuts` | `peanuts_roasted` |
+| `canned_salmon` | `can_salmon` |
+| `fish_n_chips` | `fishnchips` |
+| `teabag` | `tea_bag` |
+| `chewingtobacco` / `pipetobacco` | `chewing_tobacco` / `pipe_tobacco` |
+| `rolling_papers` | `rollingpaper` |
+| `resource_gold_claim_license` | `goldclaimlicense` |
+| `resource_paydirt` | `paydirt` |
+| `tool_goldrocker` | `goldrocker` |
+| `resource_wood` | `wood` |
+| `legendary_alligator_skin` | `resource_skin_alligator_legendary` |
+| `legendary_bison_pelt` | `resource_skin_buffalo_legendary` |
+| `legendary_boar_pelt` | `resource_skin_boar_legendary` |
+
+The other RSG v3 items MULTIcore does not have (cigarette cards, bee keeping, moonshining, weed, seeds,
+the legendary trophies and more) are not added for you: put the ones your scripts need in `items_custom.lua`.
 
 ## Weapons and the gunbelt
 

@@ -6,7 +6,7 @@ lua54 'yes'
 name 'MULTIinventory'
 author 'RINGO (RINGOscripting)'    -- founder of MULTIcore
 description 'Slot and weight inventory for MULTIcore: satchel, stashes, clothing slots, weapons with a gunbelt, ground drops and crafting, answering RSG, VORP and RedEM:RP scripts alike. GPL v3.'
-version '1.2.0'
+version '1.3.0'
 license 'GPL-3.0'
 
 -- Answers to every inventory name (rsg-inventory, vorp_inventory, redemrp_inventory, RINGOinventory):
@@ -92,6 +92,7 @@ server_scripts {
     'server/compat/vorp_loadout.lua', -- keeps VORP's `loadout` table filled for scripts that read it with SQL
     'server/rsg/items_reader.lua', -- rsg-core item list reader
     'server/rsg/rsg_api.lua',      -- rsg-inventory-shaped API (MULTIcore's player data)
+    'server/rsg/items_custom_loader.lua', -- the owner's items_custom.lua (read from disk, not a script) + RSG v3 item names
     'server/exports.lua',
     -- server/multi (name order): api.lua = the MULTIinventory export API the MULTI scripts use,
     -- commands.lua = /giveitem, faces.lua = rsg-inventory / vorp_inventory / redemrp_inventory names,
