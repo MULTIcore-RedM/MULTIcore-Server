@@ -25,7 +25,18 @@ function RSGCore.Commands.Add(name, help, arguments, argsrequired, callback, per
     if not permission then permission = 'user' end           -- some commands don't pass permission level
     if permission == 'user' then restricted = false end      -- allow all users to use command
 
+    -- God-only commands: staff groups get the 'command' ace (add_ace group.admin command allow),
+    -- which would let admins run them too, so the god permission is checked here as well.
+    local godOnly = type(permission) == 'string' and permission:lower() == 'god'
+    for i = 1, select('#', ...) do
+        local extra = select(i, ...)
+        if type(extra) ~= 'string' or extra:lower() ~= 'god' then godOnly = false break end
+    end
+
     RegisterCommand(name, function(source, args, rawCommand) -- Register command within fivem
+        if godOnly and source ~= 0 and not RSGCore.Functions.HasPermission(source, 'god') then
+            return notify(source, Lang:t('error.no_access'), 'error')
+        end
         if argsrequired and #args < #arguments then
             return TriggerClientEvent('chat:addMessage', source, {
                 color = { 255, 0, 0 },

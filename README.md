@@ -43,7 +43,7 @@ The recipe downloads the server in two parts, about 7 MB and 18 MB, so it also w
 2. In that folder, copy `server.cfg.example` to `server.cfg`. Open it and fill in the three lines marked `CHANGE`:
    - `sv_licenseKey`: your licence key from portal.cfx.re;
    - `mysql_connection_string`: your database (an empty database is fine);
-   - the `add_principal` line at the bottom: remove the `#` and put in your own licence, so you are admin (txAdmin shows it on your player page).
+   - the `group.god` `add_principal` line in the staff part: remove the `#` and put in your own licence, so you are the owner (god) with every admin right (txAdmin shows it on your player page). Admins and mods get their own lines below it.
 3. Start it.
    - **With txAdmin:**
      - at "Deployment Type" choose **Existing Server Data**, pick the `MULTIcore-Server` folder, then the `server.cfg` you filled in;

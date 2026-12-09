@@ -65,7 +65,7 @@ MULTIConfig.Vorp = {
     },
     -- When an account's group is one of these, the player also gets the matching
     -- ACE principal, so RSG permission checks (HasPermission 'admin') agree with VORP's group.
-    GroupPrincipals = { admin = 'group.admin', superadmin = 'group.admin', mod = 'group.mod' },
+    GroupPrincipals = { admin = 'group.admin', superadmin = 'group.god', mod = 'group.mod' },
 }
 
 -- Gold and role tokens may have cents (VORP stores them with 2 decimals).

@@ -193,13 +193,19 @@ Gang money lives in the MULTIbank account `gang_<name>`.
 
 ## 5. Staff and permissions
 
-In `server.cfg`, one line per admin (their licence is on their txAdmin player page):
+In `server.cfg`, one line per staff member (their licence is on their txAdmin player page). There are three ranks:
+
+- **god** (`group.god`): the owner. Every admin right, plus the only one who may give ranks (`/addpermission`, `/removepermission`, and the superadmin group in the admin menu). RedEM scripts see god as superadmin.
+- **admin** (`group.admin`): every admin command and the admin menu.
+- **mod** (`group.mod`): moderator commands.
 
 ```
+add_principal identifier.license:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx group.god
 add_principal identifier.license:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx group.admin
+add_principal identifier.license:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx group.mod
 ```
 
-Moderators: use `group.mod` instead. The `add_ace` lines in `server.cfg.example` give each group its rights.
+The `add_ace` lines in `server.cfg.example` give each group its rights. Give god to the owner only.
 
 | Command | What |
 |---|---|

@@ -2,6 +2,23 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
+## 2026-12-08 (god and admin are separate ranks again)
+
+### Changed
+- **Staff ranks:** god is its own rank again, above admin. `server.cfg.example` and the txAdmin recipe now have a `group.god` line for the owner. God has every admin right, plus the only right to give ranks. Admins no longer get god by default.
+- **MULTIcore 0.1.3:** `/addpermission` and `/removepermission` need god (admins could use them before). The `superadmin` account group (MULTIadmin "set group", VORP scripts) now gives `group.god` instead of `group.admin`.
+
+### Update
+Copy `MULTIcore` over yours. In your own `server.cfg`:
+1. Change `add_ace group.admin god allow` to these two lines:
+   ```
+   add_ace group.god god allow
+   add_principal group.god group.admin
+   ```
+2. Make yourself god: change `group.admin` to `group.god` on your own `add_principal` line.
+
+Restart the server fully. Anyone else who should keep god needs a `group.god` line too.
+
 ## 2026-12-07 (cash as an item, needs testing)
 
 **These changes have not been tested in game yet. Please test them again and report anything that is off in the bug channel or a ticket.**
