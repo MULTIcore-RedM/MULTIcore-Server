@@ -34,6 +34,9 @@ The fxmanifest has `provide 'rsg-multicharacter'` and `provide 'rsg-spawn'`, so 
 | `rsg-spawn:client:newplayer` | first spawn of a just-created, logged-in character (`Config.NewPlayerSpawn`, or the town picker with `Config.NewPlayerPicker = true`) |
 | `rsg-spawn:client:setupSpawnUI (cData, new)` | `new == false`: spawn picker for the logged-in character; otherwise as `newplayer` |
 
+## Using another spawn selector
+Set `Config.SpawnSelector = false` to use another spawn selector script and keep MULTIcharacter for character select and new characters only. After a character is chosen, the player is ready in the world (logged in, look on, frozen and hidden, screen black) and the other script gets RSG's standard `rsg-spawn:client:setupSpawnUI` (PlayerData, false) and `MULTIcharacter:client:chooseSpawn` (PlayerData). MULTIcharacter then ignores the `rsg-spawn` events. Once the other script moves the player, they are unfrozen and shown, and the screen fades in if it is still black. If nothing places the player within `Config.ExternalSpawnTimeout`, they spawn at their last position. Brand new characters still start at `Config.NewPlayerSpawn`.
+
 ## Config (`config.lua`)
 | Option | Meaning |
 |---|---|
@@ -43,6 +46,8 @@ The fxmanifest has `provide 'rsg-multicharacter'` and `provide 'rsg-spawn'`, so 
 | `DefaultLook` | look for characters that have none stored |
 | `NewPlayerSpawn` | first spawn of a new character |
 | `NewPlayerPicker` | RSG `newplayer` event: town picker instead of the fixed spawn |
+| `SpawnSelector` | `true` = MULTIcharacter's own town picker; `false` = use another spawn selector script (see below) |
+| `ExternalSpawnTimeout` | with `SpawnSelector = false`: how long (ms) the other script gets to place the player before they spawn at their last position |
 | `AllowLastLocation` | offer the last saved position |
 | `SpawnLocations` | towns in the spawn picker (`id` + coords; names in the locale files as `loc_<id>` / `loc_<id>_desc`) |
 | `PrivateScene` | each player picks and creates their character in a world of their own, so players there at the same time don't see each other (default on) |

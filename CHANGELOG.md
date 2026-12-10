@@ -2,7 +2,18 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-09 (latest: BCC scripts run out of the box)
+## 2026-12-10 (latest: use your own spawn selector)
+
+**Checked on our test server (starts without errors). Not tried in game with another spawn selector yet. Please report anything that is off in the bug channel or a ticket.**
+
+### Added
+- **MULTIcharacter 0.2.0: turn off the spawn picker.** Set `Config.SpawnSelector = false` in `MULTIcharacter/config.lua` to use another spawn selector script. MULTIcharacter keeps character select and new characters; after a character is chosen, the other script takes over through RSG's standard `rsg-spawn:client:setupSpawnUI` event. If it does not place the player within 20 seconds (`Config.ExternalSpawnTimeout`), they spawn at their last position, so nobody is left on a black screen.
+
+### Update
+1. Copy the `MULTIcharacter` folder into `resources/[multicore]` (keep your own `config.lua` changes).
+2. Restart the server.
+
+## 2026-12-09 (BCC scripts run out of the box)
 
 **Tested on our test server with bcc-camp, bcc-craft, bcc-oil, bcc-law, bcc-shops, bcc-goldpanning, bcc-mailbox and bcc-water: all start without errors and set up their own tables. Not played in game yet. Please report anything that is off in the bug channel or a ticket.**
 

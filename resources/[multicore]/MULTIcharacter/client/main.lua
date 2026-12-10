@@ -286,6 +286,56 @@ local function spawnChoices(c)
     return list
 end
 
+local function loggedInData()
+    local ok, core = pcall(function() return exports['rsg-core']:GetCoreObject() end)
+    if not ok or not core then return nil end
+    local pd = core.Functions.GetPlayerData()
+    if type(pd) ~= 'table' or not pd.citizenid then return nil end
+    return pd
+end
+
+-- ------------------------------------------------------------
+-- Another spawn selector (Config.SpawnSelector = false)
+-- After a character is picked, the player is handed over in the world with their look on,
+-- frozen and hidden behind a black screen, and the other script gets RSG's standard
+-- 'rsg-spawn:client:setupSpawnUI' (PlayerData, false) plus 'MULTIcharacter:client:chooseSpawn'
+-- (PlayerData). As soon as it moves the player away, they are unfrozen and shown, and the
+-- screen fades in if the other script left it black. If nothing moves the player within
+-- Config.ExternalSpawnTimeout, they spawn at their last position (or the new-player spawn).
+-- ------------------------------------------------------------
+
+local function handOff(c, sex)
+    fadeOut(Config.Timing.fadeOutSpawn)
+    leaveScene()
+    exports.MULTIcore:SetPlayerModel(sex)
+    exports.MULTIcore:ReloadLook()
+    releasePlayer()
+    local ped = PlayerPedId()
+    local p = S.hidePlayerAt
+    SetEntityCoords(ped, p.x, p.y, p.z, false, false, false, false)
+    FreezeEntityPosition(ped, true)
+    SetEntityVisible(ped, false)
+    shutdownLoading()
+    local pd = loggedInData()
+    TriggerEvent('MULTIcharacter:client:chooseSpawn', pd)
+    TriggerEvent('rsg-spawn:client:setupSpawnUI', pd, false)
+    local deadline = GetGameTimer() + (Config.ExternalSpawnTimeout or 20000)
+    while GetGameTimer() < deadline do
+        Wait(250)
+        ped = PlayerPedId()
+        if #(GetEntityCoords(ped) - p) > (Config.NoSaveRadius or 100.0) then
+            FreezeEntityPosition(ped, false)
+            SetEntityVisible(ped, true)
+            Wait(1000)
+            if IsScreenFadedOut() then fadeIn(Config.Timing.fadeInSpawn) end
+            TriggerEvent('MULTIcharacter:client:spawned', false)
+            return
+        end
+    end
+    print('[MULTIcharacter] Config.SpawnSelector is false, but no spawn script placed the player in time. Spawning them here instead.')
+    spawnAt(lastPos(c) or Config.NewPlayerSpawn, sex, false)
+end
+
 -- ------------------------------------------------------------
 -- NUI callbacks
 -- ------------------------------------------------------------
@@ -318,6 +368,12 @@ RegisterNUICallback('play', function(data, cb)
         if not ok then
             notify(_L("select_failed"))
             SendNUIMessage({ action = 'unbusy' })
+            return
+        end
+        if Config.SpawnSelector == false then
+            busy = true
+            handOff(c, sexOf(c))
+            busy = false
             return
         end
         pendingChar, pendingSex = c, sexOf(c)
@@ -425,14 +481,6 @@ end)
 -- Same meaning as in RSG v2; our own handlers.
 -- ------------------------------------------------------------
 
-local function loggedInData()
-    local ok, core = pcall(function() return exports['rsg-core']:GetCoreObject() end)
-    if not ok or not core then return nil end
-    local pd = core.Functions.GetPlayerData()
-    if type(pd) ~= 'table' or not pd.citizenid then return nil end
-    return pd
-end
-
 -- spawn picker for a character that is already logged in (no select scene)
 local function pickerForLoggedIn(isNew)
     local pd = loggedInData()
@@ -482,12 +530,14 @@ end)
 
 -- RSG v2: first spawn of a just-created, already logged-in character. No arguments.
 RegisterNetEvent('rsg-spawn:client:newplayer', function()
+    if Config.SpawnSelector == false then return end   -- the other spawn selector answers it
     CreateThread(function() pickerForLoggedIn(true) end)
 end)
 
 -- RSG v2: rsg-spawn's entry point (cData, new). new == false: existing character
 -- picks a spawn; otherwise the new-player spawn.
 RegisterNetEvent('rsg-spawn:client:setupSpawnUI', function(_, new)
+    if Config.SpawnSelector == false then return end   -- the other spawn selector answers it
     CreateThread(function() pickerForLoggedIn(new ~= false) end)
 end)
 

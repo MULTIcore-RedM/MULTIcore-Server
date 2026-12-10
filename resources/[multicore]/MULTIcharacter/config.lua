@@ -46,6 +46,16 @@ Config.NewPlayerSpawn = vector4(-169.47, 629.38, 114.03, 236.72)
 -- RSG v2 scripts that fire rsg-spawn:client:newplayer: true = town picker, false = Config.NewPlayerSpawn straight away
 Config.NewPlayerPicker = false
 
+-- true = MULTIcharacter's own town picker after a character is chosen.
+-- false = use another spawn selector script instead: the player is handed to it through RSG's standard
+-- event rsg-spawn:client:setupSpawnUI (and MULTIcharacter:client:chooseSpawn), and MULTIcharacter no
+-- longer answers rsg-spawn events itself. Character select and the creator stay. Brand new characters
+-- still start at Config.NewPlayerSpawn.
+Config.SpawnSelector = true
+-- With SpawnSelector = false: if the other script has not placed the player after this long (ms),
+-- they spawn at their last position instead, so nobody is left stuck behind a black screen
+Config.ExternalSpawnTimeout = 20000
+
 -- Offer the character's last saved position in the spawn picker
 Config.AllowLastLocation = true
 -- No position is saved within this many metres of the select scene, and an old save there is not

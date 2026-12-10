@@ -7,7 +7,7 @@ lua54 'yes'
 name 'MULTIcharacter'
 description 'MULTIcore character select: up to 5 characters, delete, spawn picker, first-spawn flow.'
 author 'RINGO (RINGOscripting)'    -- founder of MULTIcore
-version '0.1.0'
+version '0.2.0'
 license 'GPL-3.0'
 
 -- RSG v2 scripts that depend on these start, and their client events are handled here
