@@ -23,7 +23,7 @@ local function setState(src, P)
         Job = job.name,
         JobLabel = job.label,
         Grade = job.grade and job.grade.level or 0,
-        Group = d.metadata.vorp and d.metadata.vorp.group or 'user',
+        Group = MULTI.Accounts.EffectiveGroup(src, d.metadata.vorp and d.metadata.vorp.group or 'user'),
         Money = d.money.cash,
         Gold = d.money.gold,
         Rol = d.money.rol,

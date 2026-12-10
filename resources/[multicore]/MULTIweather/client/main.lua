@@ -14,9 +14,10 @@ local ready = false
 local clock = nil        -- { s, r, at = GetGameTimer() when received }
 local appliedWeather = nil
 local appliedClock, appliedMinute = nil, nil    -- clock table / minute last written to the game
+local syncOff = false     -- weathersync face: setSyncEnabled(false) / setMyTime / setMyWeather hold this player's own sky
 
 local function applyWeather(data, instant)
-    if not ready or type(data) ~= 'table' or not data.w then return end
+    if not ready or syncOff or type(data) ~= 'table' or not data.w then return end
     if data.w == appliedWeather then return end
     local blend = instant and 0.0 or (tonumber(data.t) or Config.Weather.TransitionSeconds) + 0.0
     -- SET_WEATHER_TYPE (hash, p1, p2, transition, transitionTime, p5)
@@ -44,7 +45,7 @@ CreateThread(function()
     while true do
         -- another script (e.g. MULTIhorses' buy preview) holds the clock for a moment:
         -- LocalPlayer.state.multiweatherHold = true. Our time is written again as soon as it lets go.
-        if LocalPlayer.state.multiweatherHold then
+        if LocalPlayer.state.multiweatherHold or syncOff then
             appliedClock = nil
         elseif clock then
             local s = clock.s
@@ -83,3 +84,45 @@ AddEventHandler('onResourceStop', function(res)
 end)
 
 exports('GetWeather', function() return appliedWeather end)
+
+-- ---------------------------------------------------------------
+-- weathersync face (fxmanifest `provide 'weathersync'`)
+-- exports.weathersync:x from scripts written for weathersync, answered through
+-- '__cfx_export_weathersync_<name>'. setMyTime / setMyWeather give this player
+-- their own time or sky (sync stops for them) until setSyncEnabled(true).
+-- Written from weathersync's public export list; none of its code is used.
+-- ---------------------------------------------------------------
+
+local function ws(name, fn)
+    AddEventHandler(('__cfx_export_weathersync_%s'):format(name), function(setCB) setCB(fn) end)
+end
+
+local function setSync(on)
+    syncOff = on == false
+    if syncOff then return end
+    appliedClock, appliedMinute, appliedWeather = nil, nil, nil
+    Citizen.InvokeNative(N.SET_WEATHER_TYPE_FROZEN, false)
+    ClearOverrideWeather()
+    applyWeather(GlobalState.multiWeather, false)
+end
+
+ws('setSyncEnabled', setSync)
+ws('isSyncEnabled', function() return not syncOff end)
+ws('getTime', function()
+    return { day = 0, hour = GetClockHours(), minute = GetClockMinutes(), second = GetClockSeconds() }
+end)
+ws('getWeather', function() return appliedWeather end)
+-- setMyTime(hour, minute, second, transition, freeze)
+ws('setMyTime', function(h, m, s, transition, freeze)
+    syncOff = true
+    Citizen.InvokeNative(N.NETWORK_CLOCK_TIME_OVERRIDE, math.floor(tonumber(h) or 0), math.floor(tonumber(m) or 0),
+        math.floor(tonumber(s) or 0), math.floor(tonumber(transition) or 0), freeze ~= false)
+end)
+-- setMyWeather(type, transition, permanentSnow)
+ws('setMyWeather', function(w, transition)
+    if type(w) ~= 'string' then return end
+    syncOff = true
+    Citizen.InvokeNative(N.SET_WEATHER_TYPE_FROZEN, false)
+    SetWeatherType(joaat(w:lower()), true, false, true, (tonumber(transition) or 0) + 0.0, false)
+    Citizen.InvokeNative(N.SET_WEATHER_TYPE_FROZEN, true)
+end)

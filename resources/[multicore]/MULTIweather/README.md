@@ -12,6 +12,8 @@ ensure MULTIweather
 
 Do **not** run another weather or time script (weathersync and the like) as well.
 
+Scripts written for **weathersync** (several BCC scripts, for example) work as they are: MULTIweather answers under that name (`getTime`, `setTime`, `getWeather`, `setWeather`, `resetWeather`, and on the client `setSyncEnabled`, `setMyTime`, `setMyWeather`). weathersync settings MULTIweather has no option for (timescale, wind, weather pattern) are accepted and ignored.
+
 ## What it does
 
 - **One clock** for the whole server. By default an in-game day lasts 48 real minutes, the game's own speed, with shorter nights (`Config.Time`). Or set `Config.Time.Mode = 'real'` to follow the real clock.

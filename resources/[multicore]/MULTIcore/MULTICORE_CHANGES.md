@@ -9,7 +9,7 @@ MULTIcore starts from rsg-core 2.4.1 (GPL v3, see CREDITS.md and LICENSE). What 
   - cash, bank, gold and role tokens (`rol`, new) keep cents;
   - money is a number, not an inventory item (`EnableMoneyItems = false`);
   - a currency added to the config later starts at 0 for existing characters.
-- **Accounts** (`server/multi/accounts.lua`): a `users` table in the shape VORP scripts expect. The account group is mirrored to an ACE principal. The `superadmin` group is mirrored to `group.god`.
+- **Accounts** (`server/multi/accounts.lua`): a `users` table in the shape VORP scripts expect. The account group is mirrored to an ACE principal. The `superadmin` group is mirrored to `group.god`. The other way round, staff set up in server.cfg (`group.god` or `group.admin`, `group.mod`) show as `admin` or `mod` to VORP scripts when their stored group is lower (`Accounts.EffectiveGroup`).
 - **God-only commands** (`server/commands.lua`): commands for the `god` level (`/addpermission`, `/removepermission`) check the god permission too, so the `command` ace that admins get does not open them.
 - **Jobs** (`server/multi/jobs.lua`): a job or grade set by a script that isn't in `shared/jobs.lua` is added on the spot.
 - **Appearance** (`server/multi/appearance.lua`): looks are stored in the format of the creator that wrote them.

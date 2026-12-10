@@ -314,3 +314,35 @@ exports('SetWeather', function(w, hold, blendSeconds) return setWeather(w, hold 
 exports('SetWeatherAuto', setAuto)
 exports('SetTime', function(h, m, freeze) return setTime(h, m, freeze) end)
 exports('FreezeTime', function(frozen) setFrozen(frozen ~= false) end)
+
+-- ---------------------------------------------------------------
+-- weathersync face (fxmanifest `provide 'weathersync'`)
+-- Scripts written for weathersync (BCC and others) call exports.weathersync:x;
+-- the runtime looks those up through '__cfx_export_weathersync_<name>', so each
+-- name below answers with MULTIweather's own clock and weather. Written from
+-- weathersync's public export list; none of its code is used.
+-- ---------------------------------------------------------------
+
+local function ws(name, fn)
+    AddEventHandler(('__cfx_export_weathersync_%s'):format(name), function(setCB) setCB(fn) end)
+end
+
+local function wsTime()
+    local s = math.floor(state.second)
+    return { day = 0, hour = s // 3600, minute = (s % 3600) // 60, second = s % 60 }
+end
+
+ws('getTime', wsTime)
+-- setTime(day, hour, minute, second, transition, freeze)
+ws('setTime', function(_, h, m, _, _, freeze) return setTime(h, m, freeze) end)
+ws('resetTime', function() setFrozen(false) end)
+ws('getWeather', function() return state.weather end)
+-- setWeather(type, transition, freeze, permanentSnow)
+ws('setWeather', function(w, transition, freeze) return setWeather(w, freeze ~= false, transition) end)
+ws('resetWeather', setAuto)
+ws('getForecast', function() return { { time = wsTime(), weather = state.weather } } end)
+-- weathersync settings MULTIweather has no matching option for: accepted and ignored
+for _, name in ipairs({ 'setTimescale', 'resetTimescale', 'setWind', 'resetWind',
+    'setWeatherPattern', 'resetWeatherPattern', 'setSyncDelay', 'resetSyncDelay' }) do
+    ws(name, function() end)
+end

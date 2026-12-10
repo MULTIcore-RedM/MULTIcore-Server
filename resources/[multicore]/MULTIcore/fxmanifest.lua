@@ -7,7 +7,7 @@ lua54 'yes'
 name 'MULTIcore'
 author 'RINGO (RINGOscripting)'    -- founder of MULTIcore
 description 'One core for RSG, VORP and RedEM:RP scripts side by side. Built on rsg-core 2.4.1 (see CREDITS.md).'
-version '0.2.0'
+version '0.2.1'
 
 -- MULTIcore answers to every framework name, so scripts that depend on any of them find it.
 -- The name rsg-core is held by the small stand-in resource [multicore]/rsg-core (it serves the

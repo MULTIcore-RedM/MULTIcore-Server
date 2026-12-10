@@ -57,7 +57,7 @@ function V.CharacterFields(P)
         identifier = acc and acc.identifier or d.license,
         charIdentifier = d.id,
         citizenid = d.citizenid,
-        group = v.group,
+        group = MULTI.Accounts.EffectiveGroup(d.source, v.group),
         job = job.name,
         jobGrade = job.grade and job.grade.level or 0,
         jobLabel = job.label,
@@ -249,8 +249,8 @@ function V.BuildUser(src)
     local P = live(src)
     local user = {
         source = src,
-        getGroup = acc.group,
-        group = acc.group,
+        getGroup = MULTI.Accounts.EffectiveGroup(src, acc.group),
+        group = MULTI.Accounts.EffectiveGroup(src, acc.group),
         maxJobsAllowed = acc.maxJobs,
         getUsedCharacter = P and V.BuildCharacter(P) or {},
     }

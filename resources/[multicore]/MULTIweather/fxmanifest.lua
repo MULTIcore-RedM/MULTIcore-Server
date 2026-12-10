@@ -4,10 +4,12 @@ game 'rdr3'
 
 lua54 'yes'
 
+provide 'weathersync'   -- answers exports.weathersync:x for scripts written for weathersync (server/client main.lua)
+
 name 'MULTIweather'
 author 'RINGO (RINGOscripting)'    -- founder of MULTIcore
 description 'MULTIcore weather and time: one clock and one sky for every player, weather that changes by itself, admin control.'
-version '1.0.2'
+version '1.1.0'
 license 'GPL-3.0-or-later'
 
 shared_scripts {

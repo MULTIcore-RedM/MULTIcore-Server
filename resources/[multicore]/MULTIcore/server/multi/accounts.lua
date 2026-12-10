@@ -66,6 +66,32 @@ end
 
 function Accounts.Get(src) return Accounts.bySource[src] or Accounts.Load(src) end
 
+-- Staff set up in server.cfg (add_principal identifier.license:... group.god / group.admin /
+-- group.mod) count as VORP staff too. VORP and BCC scripts check the group ('admin'), not
+-- ACE, so without this a server.cfg admin looked like a normal player to them.
+-- Only raises a group: a group set in the database (or with setGroup) is never lowered.
+local STAFF = { user = 0, mod = 1, admin = 2, superadmin = 3 }
+
+--- The group VORP scripts see: the stored group, or the server.cfg staff rank when that is higher.
+function Accounts.EffectiveGroup(src, stored)
+    stored = stored or cfg.DefaultGroup
+    local src_ = tonumber(src)
+    if not src_ or not GetPlayerName(src_) then return stored end
+    local rank
+    if IsPlayerAceAllowed(src_, 'god') or IsPlayerAceAllowed(src_, 'admin') then
+        rank = 'admin'
+    elseif IsPlayerAceAllowed(src_, 'mod') then
+        rank = 'mod'
+    end
+    if not rank then return stored end
+    local have = STAFF[stored]
+    if have == nil then
+        -- a custom group (e.g. 'helper'): keep it unless the player is server.cfg staff
+        return rank
+    end
+    return have >= STAFF[rank] and stored or rank
+end
+
 function Accounts.SetGroup(src, group)
     local acc = Accounts.Get(src)
     if not acc or type(group) ~= 'string' then return false end

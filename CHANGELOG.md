@@ -2,7 +2,38 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-09 (latest: RSG v3 scripts now run on MULTIcore, needs testing)
+## 2026-12-09 (latest: BCC scripts run out of the box)
+
+**Tested on our test server with bcc-camp, bcc-craft, bcc-oil, bcc-law, bcc-shops, bcc-goldpanning, bcc-mailbox and bcc-water: all start without errors and set up their own tables. Not played in game yet. Please report anything that is off in the bug channel or a ticket.**
+
+### Added
+- **BCC script libraries are now part of MULTIcore** (`resources/[standalone]`, unchanged, with their own licences): `bcc-utils`, `feather-menu`, `feather-progressbar`, `bcc-minigames`, `vorp_progressbar`, `vorp_utils`, `bcc-job-alerts` and `PolyZone`. BCC scripts (bcc-*) no longer need anything downloaded first.
+- **MULTIweather 1.1.0 answers as `weathersync`:** scripts written for weathersync (e.g. bcc-holidays, bcc-acidtrip) work with MULTIweather's clock and weather: `getTime`, `setTime`, `getWeather`, `setWeather`, `resetWeather`, and on the client `setSyncEnabled`, `setMyTime`, `setMyWeather`.
+
+### Fixed
+- **Admins in server.cfg are admins for BCC and VORP scripts too (MULTIcore 0.2.1).** Staff ranks set with `add_principal identifier.license:... group.god`, `group.admin` or `group.mod` were only known to MULTI and RSG scripts. VORP and BCC scripts check the account group, which stayed `user`, so their admin menus and commands did not open. Now god and admin show as `admin` to them, and mod as `mod`. A higher group already stored in the database is kept.
+
+### Good to know
+- `bcc-housing` also needs the **bcc-doorlocks** script, and `bcc-farming` needs **bcc-water**. Those are full scripts, not libraries, so add them yourself if you use them.
+- `bcc-stables` uses the same `player_horses` table as MULTIhorses. Use one stable script, not both.
+
+### Update
+1. Copy the new folders from `resources/[standalone]` (`bcc-utils`, `feather-menu`, `feather-progressbar`, `bcc-minigames`, `vorp_progressbar`, `vorp_utils`, `bcc-job-alerts`, `PolyZone`) and the `MULTIcore` and `MULTIweather` folders from `resources/[multicore]`.
+2. In your `server.cfg`, add these lines right after `ensure ox_lib`:
+   ```
+   ensure bcc-utils
+   ensure feather-menu
+   ensure feather-progressbar
+   ensure vorp_progressbar
+   ensure vorp_utils
+   ensure bcc-minigames
+   ensure PolyZone
+   ```
+   and `ensure bcc-job-alerts` right after `ensure redemrp_inventory`.
+3. If you already had any of these in your server, remove your old copy so there is only one.
+4. Restart the server.
+
+## 2026-12-09 (RSG v3 scripts now run on MULTIcore, needs testing)
 
 **Tested on our test server with rsg-essentials, rsg-hunting, rsg-fishing and rsg-mining (v3): all start without errors and the new functions answer. Not played in game yet. Please report anything that is off in the bug channel or a ticket.**
 
