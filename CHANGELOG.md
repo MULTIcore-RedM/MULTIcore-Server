@@ -2,7 +2,22 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-10 (latest: use your own spawn selector)
+## 2026-12-10b (latest: start-up check)
+
+**Checked on our test server: it reports "All good" on a working server and names the problem when rsg-core is not started.**
+
+### Added
+- **MULTIcheck 1.0.0: says what is wrong when scripts cannot find vorp_core or rsg-core.** Errors like "No such export GetCore in resource vorp_core", "'vorp_core' is not started" or "Could not find dependency rsg-core" all mean MULTIcore or its rsg-core stand-in is not running, but the console does not say why. MULTIcheck runs 10 seconds after start-up and prints, in plain words, which of oxmysql, ox_lib, MULTIcore and rsg-core is missing or stopped, an old MULTIcore copy, a real rsg-core in place of the stand-in, and OneSync being off, each with the line to change. On a working server it prints one green "All good" line. Type `multicheck` in the server console to check again.
+
+### Update
+1. Copy the `MULTIcheck` folder into `resources/[multicore]`.
+2. In your `server.cfg`, add this line right before `ensure oxmysql`:
+   ```
+   ensure MULTIcheck
+   ```
+3. Restart the server and read the `[MULTIcheck]` lines in the console.
+
+## 2026-12-10 (use your own spawn selector)
 
 **Checked on our test server (starts without errors). Not tried in game with another spawn selector yet. Please report anything that is off in the bug channel or a ticket.**
 

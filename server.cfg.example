@@ -68,6 +68,7 @@ add_ace group.admin multiserver.whitelist.bypass allow
 # ---------- resources (keep this order) ----------
 # The base scripts are in resources/[multicore], the other MULTI scripts and the item pictures in
 # resources/[multicore-resources] (from MULTIcore-Resources). Both folders are needed.
+ensure MULTIcheck     # start-up check: says in plain words what is wrong if MULTIcore, rsg-core or vorp_core is not running
 ensure oxmysql
 ensure ox_lib
 ensure bcc-utils         # BCC script libraries (from Bryce Canyon County / Feather, GPL), bundled so BCC scripts run out of the box
