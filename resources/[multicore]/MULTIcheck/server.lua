@@ -34,6 +34,9 @@ local function run()
 
     local base = needStarted('oxmysql', 'resources/[standalone]/oxmysql')
     local lib  = needStarted('ox_lib', 'resources/[standalone]/ox_lib')
+    if not base and GetResourceState('oxmysql') ~= 'missing' then
+        bad(('oxmysql did not start. The usual reason is an old server version (this one is %s): oxmysql needs a current one. Download the latest recommended server build (artifact) for your system, replace your server files with it (the folder with FXServer.exe, not your resources), then restart. An end-of-life version also stops players joining from the server list.'):format(GetConvar('version', '?')))
+    end
     if GetConvar('onesync', 'off') == 'off' then
         bad('OneSync is off. ox_lib needs it, and MULTIcore needs ox_lib. txAdmin: Settings > FXServer > OneSync "On". Without txAdmin: start the server with +set onesync on.')
     end

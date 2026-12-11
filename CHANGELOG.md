@@ -2,7 +2,22 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-10b (latest: start-up check)
+## 2026-12-11 (latest: MULTInpcs, MULTIcheck names an old server version)
+
+**Checked on our test server (starts without errors). MULTInpcs has not been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
+
+### Added
+- **MULTInpcs 1.0.0 (from MULTIcore-Resources): put any NPC anywhere.** One line per NPC in `MULTInpcs/config.lua`: the model name and `vector4` coordinates, with an optional outfit, scenario or animation. `/npccoords` prints a ready line with your position, and `/npctest <model>` shows a model in front of you before you add it. See the MULTIcore-Resources changelog and `MULTInpcs/README.md`.
+
+### Changed
+- **MULTIcheck 1.0.1:** when oxmysql does not start, it now says the usual reason: the server version (artifact) is too old. It shows the version and how to update it. An end-of-life server version also stops players joining from the server list.
+
+### Update
+1. Copy `MULTIcheck` into `resources/[multicore]` and `MULTInpcs` into `resources/[multicore-resources]`.
+2. In your `server.cfg`, add `ensure MULTInpcs` after `ensure MULTIrobberies`.
+3. Restart the server.
+
+## 2026-12-10b (start-up check)
 
 **Checked on our test server: it reports "All good" on a working server and names the problem when rsg-core is not started.**
 
