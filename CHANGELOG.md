@@ -2,7 +2,19 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-11 (latest: MULTInpcs, MULTIcheck names an old server version)
+## 2026-12-11b (latest: cash kept after relog, clearer MULTIhelpers lines)
+
+**Checked on our test server (starts without errors). Not tried in game yet. Please report anything that is off in the bug channel or a ticket.**
+
+### Fixed
+- **MULTIcore: players lost their cash when they logged back in.** With `EnableMoneyItems = false` in the rsg-core config and MULTIinventory's cash as items on (`Config.Money.enabled = true`), MULTIcore removed the old `dollar` and `cent` items at login. MULTIinventory uses those same items as the wallet, so it took the money off the character as well. MULTIcore now leaves alone any item MULTIinventory uses as money. Blood money items are still cleaned up as before. Thanks to the server owner who reported it and sent a fix.
+- **MULTIhelpers 0.2.1 (from MULTIcore-Resources):** the F8 console said to remove `ensure feather-menu`, `feather-progressbar`, `vorp_progressbar` and `bcc-minigames` from server.cfg. That was wrong: keep them, as the 10 Dec update said. MULTIhelpers steps aside for them, and now says so in one plain line per resource instead of red warnings.
+
+### Update
+1. Copy the `MULTIcore` folder from `resources/[multicore]` and the `MULTIhelpers` folder from `resources/[multicore-resources]`.
+2. Restart the server. No server.cfg changes.
+
+## 2026-12-11 (MULTInpcs, MULTIcheck names an old server version)
 
 **Checked on our test server (starts without errors). MULTInpcs has not been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
 

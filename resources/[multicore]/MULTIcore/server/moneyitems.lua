@@ -181,6 +181,16 @@ end
 -- If config changed, handle inventory items accordingly on login
 -----------------------------------------------------------------
 
+-- items MULTIinventory treats as cash (the cash items if it runs but cannot say)
+local function walletItems()
+    if GetResourceState('MULTIinventory') ~= 'started' then return {} end
+    local ok, items = pcall(function() return exports['MULTIinventory']:GetMoneyItems() end)
+    if not ok or type(items) ~= 'table' then return { [moneyItems.cash.dollar] = true, [moneyItems.cash.cent] = true } end
+    local set = {}
+    for _, name in ipairs(items) do set[name] = true end
+    return set
+end
+
 local initialized = {}
 RegisterNetEvent('RSGCore:Server:OnPlayerLoaded', function()
     local src = source
@@ -203,10 +213,14 @@ RegisterNetEvent('RSGCore:Server:OnPlayerLoaded', function()
             handleSetMoney(src, 'bloodmoney', player.PlayerData.money.bloodmoney)
         end
     else
-        removeItems(player, moneyItems.cash.cent, math.huge, 'money-item-cleanup')
-        removeItems(player, moneyItems.cash.dollar, math.huge, 'money-item-cleanup')
-        removeItems(player, moneyItems.bloodmoney.cent, math.huge, 'money-item-cleanup')
-        removeItems(player, moneyItems.bloodmoney.dollar, math.huge, 'money-item-cleanup')
+        -- MULTIinventory's wallet uses these same items as the player's cash: removing them here
+        -- would take the money off the character too. Leave any item it uses as money alone.
+        local wallet = walletItems()
+        for _, name in ipairs({ moneyItems.cash.cent, moneyItems.cash.dollar, moneyItems.bloodmoney.cent, moneyItems.bloodmoney.dollar }) do
+            if not wallet[name] then
+                removeItems(player, name, math.huge, 'money-item-cleanup')
+            end
+        end
     end
 
     if RSGCore.Config.Gold.EnableGoldItems then
