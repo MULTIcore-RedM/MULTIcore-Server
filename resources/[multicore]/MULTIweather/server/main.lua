@@ -4,6 +4,7 @@
 -- shares them through GlobalState:
 --   GlobalState.multiClock   = { s = second of the day, r = real seconds per game minute (0 = stopped) }
 --   GlobalState.multiWeather = { w = weather type, t = blend seconds }
+--   GlobalState.multiDate    = { d = day, m = month 1-12, y = year } (Config.Time.RealDate only, else nil)
 -- Players keep the clock running between syncs on their own.
 -- GPL v3, part of MULTIcore by RINGO (RINGOscripting).
 -- ============================================================
@@ -53,6 +54,24 @@ end
 
 local function publishClock()
     GlobalState.multiClock = { s = math.floor(state.second), r = rate(state.second) }
+end
+
+--- Today's real date (with RealOffsetHours) as { d = day, m = month 1-12, y = year }, or nil when RealDate is off.
+local function realDate()
+    if not Config.Time.RealDate then return nil end
+    local t = os.date('!*t', os.time() + math.floor((Config.Time.RealOffsetHours or 0) * 3600))
+    local y = tonumber(Config.Time.Year)
+    return { d = t.day, m = t.month, y = y and math.floor(y) or t.year }
+end
+
+--- Shares the date only when it changed (once a day).
+local function publishDate()
+    local date = realDate()
+    local shared = GlobalState.multiDate
+    if date == nil and shared == nil then return end
+    if date and shared and shared.d == date.d and shared.m == date.m and shared.y == date.y then return end
+    GlobalState.multiDate = date
+    if date then log('date %04d-%02d-%02d', date.y, date.m, date.d) end
 end
 
 local function publishWeather(blend)
@@ -176,6 +195,7 @@ CreateThread(function()
 
     scheduleNext()
     publishClock()
+    publishDate()
     publishWeather(0.0)
     log('started: %02d:%02d, %s', math.floor(state.second / 3600), math.floor(state.second % 3600 / 60), state.weather)
 
@@ -225,6 +245,7 @@ CreateThread(function()
         if sinceSave >= 60 then
             sinceSave = 0
             save()
+            publishDate()
         end
     end
 end)

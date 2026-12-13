@@ -8,7 +8,16 @@
 local N = {
     NETWORK_CLOCK_TIME_OVERRIDE = 0x669E223E64B1903C, -- _NETWORK_CLOCK_TIME_OVERRIDE (hour, minute, second, transitionMs, pauseClock)
     SET_WEATHER_TYPE_FROZEN = 0xD74ACDF7DB8114AF,     -- _SET_WEATHER_TYPE_FROZEN (toggle)
+    SET_CLOCK_DATE = 0x02AD3092562941E2,              -- SET_CLOCK_DATE (day, month 0-11, year)
 }
+
+--- Config.Time.RealDate: the server's date (GlobalState.multiDate) written to the game.
+--- Written again with every clock write, so the game's own midnight never moves it on.
+local function applyDate()
+    local date = GlobalState.multiDate
+    if type(date) ~= 'table' or not date.d then return end
+    Citizen.InvokeNative(N.SET_CLOCK_DATE, math.floor(date.d), math.floor(date.m) - 1, math.floor(date.y))
+end
 
 local ready = false
 local clock = nil        -- { s, r, at = GetGameTimer() when received }
@@ -35,6 +44,8 @@ end
 
 AddStateBagChangeHandler('multiClock', 'global', function(_, _, value) takeClock(value) end)
 AddStateBagChangeHandler('multiWeather', 'global', function(_, _, value) applyWeather(value, false) end)
+-- a new day: write the clock (and with it the date) again on the next tick
+AddStateBagChangeHandler('multiDate', 'global', function() appliedClock = nil end)
 
 CreateThread(function()
     Wait(Config.ApplyDelayMs)
@@ -63,6 +74,7 @@ CreateThread(function()
             if write then
                 appliedClock, appliedMinute = clock, minute
                 Citizen.InvokeNative(N.NETWORK_CLOCK_TIME_OVERRIDE, s // 3600, (s % 3600) // 60, s % 60, 0, true)
+                applyDate()
             end
         end
         Wait(1000)

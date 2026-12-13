@@ -16,7 +16,7 @@ Scripts written for **weathersync** (several BCC scripts, for example) work as t
 
 ## What it does
 
-- **One clock** for the whole server. By default an in-game day lasts 48 real minutes, the game's own speed, with shorter nights (`Config.Time`). Or set `Config.Time.Mode = 'real'` to follow the real clock.
+- **One clock** for the whole server. By default an in-game day lasts 48 real minutes, the game's own speed, with shorter nights (`Config.Time`). Or set `Config.Time.Mode = 'real'` to follow the real clock. Set `Config.Time.RealDate = true` and the in-game date follows today's real date too.
 - **Weather that changes by itself** every 20 to 40 real minutes. What can follow what is in `Config.Weather.Pattern`, with a weight for each, so a storm never jumps straight to blue sky. Snow, blizzards and sandstorms are not picked by themselves, because they would cover the whole map.
 - **Remembers** the time and weather across restarts (`Config.Time.Remember`).
 - Late joiners get the same sky as everyone else.
@@ -43,6 +43,8 @@ The **MULTIadmin** menu's World buttons do the same. "Reset weather" goes back t
 | `Config.Time.NightMinuteSeconds` | `1.0` | The same at night (shorter nights) |
 | `Config.Time.NightStart` / `NightEnd` | `22` / `5` | When night speed applies |
 | `Config.Time.RealOffsetHours` | `0` | `'real'` mode: hours added to UTC |
+| `Config.Time.RealDate` | `false` | `true` = the in-game date is today's real date (with `RealOffsetHours`) |
+| `Config.Time.Year` | `nil` | `RealDate`: the in-game year; `nil` = the real year, or e.g. `1899` |
 | `Config.Time.StartHour` | `8` | Hour on the very first start |
 | `Config.Time.Remember` | `true` | Keep time and weather across restarts |
 | `Config.Weather.Auto` | `true` | Weather changes by itself |
@@ -69,7 +71,7 @@ exports.MULTIweather:FreezeTime(true)
 
 Client: `exports.MULTIweather:GetWeather()`.
 
-Scripts can also read `GlobalState.multiWeather` (`{ w = type }`) and `GlobalState.multiClock` (`{ s = second of the day, r = real seconds per game minute, 0 = stopped }`).
+Scripts can also read `GlobalState.multiWeather` (`{ w = type }`) and `GlobalState.multiClock` (`{ s = second of the day, r = real seconds per game minute, 0 = stopped }`), and with `RealDate` on, `GlobalState.multiDate` (`{ d = day, m = month 1-12, y = year }`).
 
 ## Licence
 

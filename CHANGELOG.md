@@ -2,7 +2,20 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-11b (latest: cash kept after relog, clearer MULTIhelpers lines)
+## 2026-12-13 (latest: in-game job creator, real date for the weather)
+
+**Checked on our test server: making, changing, resetting and deleting jobs works, and saved jobs come back after a restart. The job menu and the real date have not been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
+
+### Added
+- **MULTIjobs 0.3.0 (from MULTIcore-Resources): in-game job creator.** Admins type `/jobcreator` to make new jobs or change existing ones: ranks, pay, boss ranks, whether the job centres offer it (leave it off for a private job), and a boss desk or duty point where they stand. Saved in the database, so the jobs stay through restarts and updates. See the MULTIcore-Resources changelog and the "Job creator" part of `MULTIjobs/README.md`.
+- **MULTIweather 1.2.0: the in-game date can follow the real date.** Set `Config.Time.RealDate = true` in `MULTIweather/config.lua` and the in-game day and month are today's real date (moved by `RealOffsetHours`, like the clock). `Config.Time.Year` sets the year: leave it `nil` for the real year, or put e.g. `1899` to keep the game's own year. Works with both time modes. Off by default.
+
+### Update
+1. Copy `MULTIweather` from `resources/[multicore]` and `MULTIjobs` from `resources/[multicore-resources]`.
+2. Optional: set `Config.Time.RealDate = true` in `MULTIweather/config.lua`.
+3. Restart the server. No server.cfg changes.
+
+## 2026-12-11b (cash kept after relog, clearer MULTIhelpers lines)
 
 **Checked on our test server (starts without errors). Not tried in game yet. Please report anything that is off in the bug channel or a ticket.**
 

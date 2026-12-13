@@ -18,6 +18,8 @@ Config.Time = {
     NightStart = 22,              -- hour the night speed starts
     NightEnd = 5,                 -- hour the night speed ends
     RealOffsetHours = 0,          -- 'real' mode: hours added to UTC (e.g. -5 for New York in winter, 1 for Berlin in winter)
+    RealDate = false,             -- true = the in-game date (day and month) is today's real date (uses RealOffsetHours, works in both modes)
+    Year = nil,                   -- RealDate: the in-game year; nil = the real year, or a number (e.g. 1899 for the game's own year)
     StartHour = 8,                -- hour on the very first start (later starts carry on from the saved time)
     Remember = true,              -- keep the time and weather across server restarts
 }
