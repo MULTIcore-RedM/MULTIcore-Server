@@ -15,6 +15,7 @@ license 'GPL-3.0-or-later'
 provide 'ox_target'
 provide 'rsg-target'
 provide 'qb-target'
+provide 'RINGOtarget'   -- RINGO scripts check GetResourceState('RINGOtarget') before adding targets
 
 shared_scripts {
     '@ox_lib/init.lua',

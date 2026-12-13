@@ -35,7 +35,11 @@ function API.isActive() return active end
 
 local function Export(name, fn)
     exports(name, fn)
-    AddEventHandler(('__cfx_export_ox_target_%s'):format(name), function(setCB) setCB(fn) end)
+    -- RINGOtarget is an ox_target fork with the same export names; RINGO scripts call
+    -- exports.RINGOtarget:... directly, so answer that name too
+    for _, face in ipairs({ 'ox_target', 'RINGOtarget' }) do
+        AddEventHandler(('__cfx_export_%s_%s'):format(face, name), function(setCB) setCB(fn) end)
+    end
 end
 
 for name, fn in pairs(API) do Export(name, fn) end
