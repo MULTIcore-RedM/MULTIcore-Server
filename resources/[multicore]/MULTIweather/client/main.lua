@@ -12,12 +12,28 @@ local N = {
 }
 
 --- Config.Time.RealDate: the server's date (GlobalState.multiDate) written to the game.
---- Written again with every clock write, so the game's own midnight never moves it on.
-local function applyDate()
+--- Checked every second and written again whenever the game's date differs (the game can put
+--- its own date back, e.g. after loading in or at its midnight).
+local function wantedDate()
     local date = GlobalState.multiDate
-    if type(date) ~= 'table' or not date.d then return end
-    Citizen.InvokeNative(N.SET_CLOCK_DATE, math.floor(date.d), math.floor(date.m) - 1, math.floor(date.y))
+    if type(date) ~= 'table' or not date.d then return nil end
+    return math.floor(date.d), math.floor(date.m) - 1, math.floor(date.y)   -- the game counts months 0-11
 end
+
+local function applyDate()
+    local d, m, y = wantedDate()
+    if not d then return end
+    if GetClockDayOfMonth() == d and GetClockMonth() == m and GetClockYear() == y then return end
+    Citizen.InvokeNative(N.SET_CLOCK_DATE, d, m, y)
+end
+
+-- F8 console: /gamedate prints the game's date and the date the server wants (for bug reports)
+RegisterCommand('gamedate', function()
+    local d, m, y = wantedDate()
+    print(('[MULTIweather] game date %02d.%02d.%d (month %d) | server date %s'):format(
+        GetClockDayOfMonth(), GetClockMonth() + 1, GetClockYear(), GetClockMonth(),
+        d and ('%02d.%02d.%d'):format(d, m + 1, y) or 'off (Config.Time.RealDate = false)'))
+end, false)
 
 local ready = false
 local clock = nil        -- { s, r, at = GetGameTimer() when received }
@@ -74,8 +90,8 @@ CreateThread(function()
             if write then
                 appliedClock, appliedMinute = clock, minute
                 Citizen.InvokeNative(N.NETWORK_CLOCK_TIME_OVERRIDE, s // 3600, (s % 3600) // 60, s % 60, 0, true)
-                applyDate()
             end
+            applyDate()
         end
         Wait(1000)
     end

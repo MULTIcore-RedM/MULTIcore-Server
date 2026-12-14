@@ -2,7 +2,25 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-14 (latest: job ranks, weapon damage, medic tools, door and image notes)
+## 2026-12-14b (latest: real date stays put, RSG v3 locale note)
+
+**Checked on our test server: everything starts without errors. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
+
+### Fixed
+- **MULTIweather 1.2.1: the in-game date went back to the game's own date (e.g. 25.09.1898) with `RealDate = true`.** The date is now checked every second and set again whenever the game changes it.
+
+### Added
+- **MULTIweather: `/gamedate`** in the F8 console shows the date the game is using next to the date the server wants. If the date is still wrong for you, please send that line in the bug channel.
+
+### Good to know
+- **`locale` errors (attempt to call a nil value 'locale') in RSG v3 scripts** such as rsg-adminmenu or rsg-fishmonger: these scripts load `locale` from MULTIcore's `rsg-core` folder, which has had it since 2026-12-09. Update to this release and make sure `ensure rsg-core` is in your server.cfg.
+- **`SetPlayerFallDistance` errors** come from txAdmin's own player menu, not MULTIcore. Updating txAdmin or your server files fixes them.
+
+### Update
+1. Copy `MULTIweather` from `resources/[multicore]`.
+2. Restart the server. No server.cfg changes.
+
+## 2026-12-14 (job ranks, weapon damage, medic tools, door and image notes)
 
 **Checked on our test server: everything starts without errors, and jobs added by other scripts keep all their ranks. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
 
