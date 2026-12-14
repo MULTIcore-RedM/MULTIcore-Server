@@ -11,6 +11,7 @@
 - **MULTIadmin 0.1.1:** the job menu now sees jobs and ranks that other scripts add after the server started.
 - **MULTIcore:** the Varmint rifle is listed with varmint ammo and the Elephant rifle with elephant ammo (for scripts that read these lists).
 - **MULTIinventory:** the Halloween lantern is held like the other lanterns.
+- **MULTIinventory: money weighs nothing.** Dollars and cents no longer count toward carry weight (`Config.Money.countWeight = false`). Set it to `true` to give money weight again.
 
 ### Added
 - **MULTIinventory 1.4.0: weapon damage setting.** `Config.Weapons.damage` in `MULTIinventory/config/weapons.lua`: `all` (every gun), `melee`, `explosive`, and `perWeapon` for single weapons, e.g. `{ WEAPON_RIFLE_BOLTACTION = 1.5 }`. 1.0 is the game's normal damage. Everything is 1.0 by default, so nothing changes until you set it.

@@ -91,8 +91,8 @@ Config.Money = {
     reconcileSeconds = 5,          -- safety-net re-sync of every online player (framework -> items)
     loadDelayMs = 2000,            -- first sync after a character is selected
 
-    countWeight = true,            -- money counts toward carry weight
-    weights = { dollar = 0.001, cent = 0.0025 },   -- kg per bill / per coin (override the items table)
+    countWeight = false,           -- false = money weighs nothing (default); true = it counts toward carry weight
+    weights = { dollar = 0.001, cent = 0.0025 },   -- kg per bill / per coin, only used with countWeight = true
 
     allowInStashes = true,         -- cash may be stored in stashes / saddlebags / trunks / business storage
     allowOnGround = true,          -- cash may be dropped as a world pile
