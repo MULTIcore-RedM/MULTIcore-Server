@@ -20,10 +20,10 @@ RSGShared.Weapons = {
     [`weapon_repeater_henry`]                  = { name = 'weapon_repeater_henry',                  label = 'Henry Repeater',                     weapontype = 'Repeater',     ammotype = 'AMMO_REPEATER', damagereason = 'Placeholder' },
     [`weapon_repeater_evans`]                  = { name = 'weapon_repeater_evans',                  label = 'Evans Repeater',                     weapontype = 'Repeater',     ammotype = 'AMMO_REPEATER', damagereason = 'Placeholder' },
     -- rifle
-    [`weapon_rifle_varmint`]                   = { name = 'weapon_rifle_varmint',                   label = 'Varmint Rifle',                      weapontype = 'Rifle',        ammotype = 'AMMO_RIFLE',    damagereason = 'Placeholder' },
+    [`weapon_rifle_varmint`]                   = { name = 'weapon_rifle_varmint',                   label = 'Varmint Rifle',                      weapontype = 'Rifle',        ammotype = 'AMMO_22',       damagereason = 'Placeholder' },
     [`weapon_rifle_springfield`]               = { name = 'weapon_rifle_springfield',               label = 'Springfield Rifle',                  weapontype = 'Rifle',        ammotype = 'AMMO_RIFLE',    damagereason = 'Placeholder' },
     [`weapon_rifle_boltaction`]                = { name = 'weapon_rifle_boltaction',                label = 'Boltaction Rifle',                   weapontype = 'Rifle',        ammotype = 'AMMO_RIFLE',    damagereason = 'Placeholder' },
-    [`weapon_rifle_elephant`]                  = { name = 'weapon_rifle_elephant',                  label = 'Elephant Rifle',                     weapontype = 'Rifle',        ammotype = 'AMMO_RIFLE',    damagereason = 'Placeholder' },
+    [`weapon_rifle_elephant`]                  = { name = 'weapon_rifle_elephant',                  label = 'Elephant Rifle',                     weapontype = 'Rifle',        ammotype = 'AMMO_RIFLE_ELEPHANT',damagereason = 'Placeholder' },
     -- sniperrifle
     [`weapon_sniperrifle_rollingblock`]        = { name = 'weapon_sniperrifle_rollingblock',        label = 'Rollingblock Sniper Rifle',          weapontype = 'Sniper Rifle', ammotype = 'AMMO_RIFLE',    damagereason = 'Placeholder' },
     [`weapon_sniperrifle_rollingblock_exotic`] = { name = 'weapon_sniperrifle_rollingblock_exotic', label = 'Rollingblock Exotic Sniper Rifle',   weapontype = 'Sniper Rifle', ammotype = 'AMMO_RIFLE',    damagereason = 'Placeholder' },

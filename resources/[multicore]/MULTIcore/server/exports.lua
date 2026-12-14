@@ -30,6 +30,22 @@ end
 RSGCore.Functions.SetField = SetField
 exports('SetField', SetField)
 
+-- Grade keys are text in RSG ('0', '1' ...). Scripts often add jobs with number keys ([0], [1] ...),
+-- which the job menus and SetJob could not find ("no such grade"). Turn them into text keys, and give
+-- a job with no grades a grade 0, so every job can be set.
+local function FixGrades(job)
+    if type(job) ~= 'table' then return job end
+    if type(job.grades) ~= 'table' then job.grades = {} end
+    local fixed = {}
+    for k, g in pairs(job.grades) do
+        local key = tonumber(k) and tostring(math.floor(tonumber(k))) or k
+        if fixed[key] == nil or type(k) == 'string' then fixed[key] = g end
+    end
+    if next(fixed) == nil then fixed['0'] = { name = 'Grade 0', payment = 0 } end
+    job.grades = fixed
+    return job
+end
+
 -- Single add job function which should only be used if you planning on adding a single job
 local function AddJob(jobName, job)
     if type(jobName) ~= 'string' then
@@ -40,6 +56,7 @@ local function AddJob(jobName, job)
         return false, 'job_exists'
     end
 
+    job = FixGrades(job)
     RSGCore.Shared.Jobs[jobName] = job
 
     TriggerClientEvent('RSGCore:Client:OnSharedUpdate', -1, 'Jobs', jobName, job)
@@ -71,7 +88,8 @@ local function AddJobs(jobs)
             break
         end
 
-        RSGCore.Shared.Jobs[key] = value
+        jobs[key] = FixGrades(value)
+        RSGCore.Shared.Jobs[key] = jobs[key]
     end
 
     if not shouldContinue then return false, message, errorItem end
@@ -113,6 +131,7 @@ local function UpdateJob(jobName, job)
         return false, 'job_not_exists'
     end
 
+    job = FixGrades(job)
     RSGCore.Shared.Jobs[jobName] = job
 
     TriggerClientEvent('RSGCore:Client:OnSharedUpdate', -1, 'Jobs', jobName, job)

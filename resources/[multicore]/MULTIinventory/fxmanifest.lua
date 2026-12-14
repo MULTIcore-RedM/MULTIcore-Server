@@ -6,7 +6,7 @@ lua54 'yes'
 name 'MULTIinventory'
 author 'RINGO (RINGOscripting)'    -- founder of MULTIcore
 description 'Slot and weight inventory for MULTIcore: satchel, stashes, clothing slots, weapons with a gunbelt, ground drops and crafting, answering RSG, VORP and RedEM:RP scripts alike. GPL v3.'
-version '1.3.0'
+version '1.4.0'
 license 'GPL-3.0'
 
 -- Answers to every inventory name (rsg-inventory, vorp_inventory, redemrp_inventory, RINGOinventory):
@@ -41,6 +41,7 @@ client_scripts {
     'client/hotbar.lua',
     'client/native_inventory.lua', -- game native inventory helper (dual wield: off-hand holster, weapon GUIDs)
     'client/weapons.lua',
+    'client/damage.lua',          -- Config.Weapons.damage multipliers
     'client/saddle.lua',          -- guns on the horse: the game's horse inventory (weapon wheel), wheel picks, prompt
     'client/clothing.lua',
     'client/secondary.lua',

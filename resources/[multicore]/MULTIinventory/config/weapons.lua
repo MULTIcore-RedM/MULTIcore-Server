@@ -17,7 +17,26 @@ Config.Weapons = {
     -- gunbelt. The client reports ammo + condition every reportSeconds and on holster;
     -- the server never accepts more ammo than it handed out (conservation per ammo type).
     reportSeconds = 5,
-    ammoMax = {},                  -- per-type gunbelt maximum overrides, e.g. { AMMO_REVOLVER = 200 }
+
+    -- How much spare ammo a player can carry, per ammo type. Leave a type out to keep its default.
+    -- Defaults (shared/weapons.lua): revolver and pistol 150, repeater 200, rifle 100 (each variant:
+    -- express, high velocity, split point, explosive), varmint 200, tranquilizer 50, elephant 30,
+    -- shotgun 60 (slug 60, incendiary 30, explosive 30), arrows 60 (improved and small game 40,
+    -- fire and poison 20, dynamite 10), throwing knives 10, tomahawks 5, dynamite and fire bottles 6,
+    -- bolas 5, poison bottles 6. Rounds loaded in a gun are extra, up to that gun's clip size.
+    -- Example: ammoMax = { AMMO_RIFLE = 60, AMMO_REVOLVER = 100 },
+    ammoMax = {},
+
+    -- Weapon damage, as a multiplier (1.0 = the game's normal damage, 0.5 = half, 2.0 = double).
+    -- all: every gun. melee: fists, knives and other melee weapons. explosive: dynamite, fire bottles.
+    -- perWeapon: a multiplier for one weapon, e.g. { WEAPON_RIFLE_BOLTACTION = 1.5 }.
+    -- Applied on each client when the character loads. Leave everything at 1.0 to change nothing.
+    damage = {
+        all = 1.0,
+        melee = 1.0,
+        explosive = 1.0,
+        perWeapon = {},
+    },
 
     -- Ammo items: using one adds `amount` rounds of `type` to the gunbelt (the item is used up).
     -- wholeStack = true: the item IS one round - using it moves the whole stack onto the gunbelt

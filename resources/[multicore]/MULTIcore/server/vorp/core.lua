@@ -43,15 +43,20 @@ function Core.RegisterJobs(jobs, _resource)
     for k, j in pairs(jobs) do
         local name = type(k) == 'string' and k or (type(j) == 'table' and (j.name or j.job)) or j
         if type(name) == 'string' then
-            local label = type(j) == 'table' and j.label or nil
+            -- VORP writes these in capitals (JOB_LABEL, GRADES, LABEL, PAYMENT, IS_BOSS); accept both
+            local label = type(j) == 'table' and (j.label or j.JOB_LABEL) or nil
+            local grades = type(j) == 'table' and (j.grades or j.GRADES) or nil
             MULTI.Jobs.Ensure(name, 0, label)
-            if type(j) == 'table' and type(j.grades) == 'table' then
-                for g, gd in pairs(j.grades) do
-                    local level = tonumber(g) or tonumber(type(gd) == 'table' and gd.grade) or 0
+            if type(grades) == 'table' then
+                for g, gd in pairs(grades) do
+                    local level = tonumber(g) or tonumber(type(gd) == 'table' and (gd.grade or gd.GRADE)) or 0
                     MULTI.Jobs.Ensure(name, level, label)
                     local job = RSGCore.Shared.Jobs[name:lower()]
-                    if type(gd) == 'table' and gd.label or type(gd) == 'table' and gd.name then
-                        job.grades[tostring(level)].name = gd.label or gd.name
+                    local grade = job and job.grades[tostring(level)]
+                    if grade and type(gd) == 'table' then
+                        grade.name = gd.label or gd.name or gd.LABEL or grade.name
+                        grade.payment = tonumber(gd.payment or gd.PAYMENT) or grade.payment
+                        if gd.isboss or gd.IS_BOSS then grade.isboss = true end
                     end
                 end
             end

@@ -8,6 +8,12 @@
 RSGCore = exports['rsg-core']:GetCoreObject()
 Admin = {}
 
+-- the core object is a copy: take a fresh one when scripts add or change jobs and items,
+-- so the job menu lists every job and rank another script added after MULTIadmin started
+AddEventHandler('RSGCore:Server:UpdateObject', function()
+    RSGCore = exports['rsg-core']:GetCoreObject()
+end)
+
 local LEVEL = { none = 0, mod = 1, admin = 2 }
 Admin.LEVEL = LEVEL
 

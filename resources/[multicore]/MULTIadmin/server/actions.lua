@@ -307,7 +307,8 @@ H.job = function(src, data)
     local def = RSGCore.Shared.Jobs[job]
     if not def then return false, _L('err_job') end
     local grade = math.floor(tonumber(data.grade) or 0)
-    if not (def.grades or {})[tostring(grade)] then return false, _L('err_grade') end
+    local grades = def.grades or {}
+    if not (grades[tostring(grade)] or grades[grade]) then return false, _L('err_grade') end
     if not P.Functions.SetJob(job, tostring(grade)) then return false, _L('err_setjob') end
     Admin.Log(src, 'set job', ('%s grade %d'):format(job, grade), t)
     return true

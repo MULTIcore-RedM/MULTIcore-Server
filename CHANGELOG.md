@@ -2,7 +2,31 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-13 (latest: in-game job creator, real date for the weather)
+## 2026-12-14 (latest: job ranks, weapon damage, medic tools, door and image notes)
+
+**Checked on our test server: everything starts without errors, and jobs added by other scripts keep all their ranks. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
+
+### Fixed
+- **MULTIcore 0.2.2: "that job has no such grade / rank does not exist" when giving a job.** Jobs that other scripts add (RSG scripts with number ranks, VORP scripts that register jobs) lost every rank but 0. They now keep all their ranks, with names, pay and boss ranks. A job added with no ranks gets a rank 0.
+- **MULTIadmin 0.1.1:** the job menu now sees jobs and ranks that other scripts add after the server started.
+- **MULTIcore:** the Varmint rifle is listed with varmint ammo and the Elephant rifle with elephant ammo (for scripts that read these lists).
+- **MULTIinventory:** the Halloween lantern is held like the other lanterns.
+
+### Added
+- **MULTIinventory 1.4.0: weapon damage setting.** `Config.Weapons.damage` in `MULTIinventory/config/weapons.lua`: `all` (every gun), `melee`, `explosive`, and `perWeapon` for single weapons, e.g. `{ WEAPON_RIFLE_BOLTACTION = 1.5 }`. 1.0 is the game's normal damage. Everything is 1.0 by default, so nothing changes until you set it.
+- **MULTIinventory: ammo limits explained.** How much ammo a player can carry was already set per ammo type; the config now lists every default next to `ammoMax`, where you change them (e.g. `ammoMax = { AMMO_RIFLE = 60 }`).
+- **Medics, doors and coroner (from MULTIcore-Resources):** medic-only first aid kits, a Medic page in the F6 menu, `/medsupplies`, the Saint Denis doctor's inside doors, and an admin switch for inquests. See the MULTIcore-Resources changelog.
+
+### Good to know
+- **Item pictures are yours to add.** 91 items have no picture in MULTIimages yet: the guns, canteens, backpacks, some orchids and herbs, and a few animals. The free picture library MULTIcore uses has none of these, so they show the plain placeholder. Put your own `.png` in `MULTIimages/images`, named exactly as the item's `image` field (for example `weapon_rifle_boltaction.png`), and restart.
+- **Testing as an admin:** admins can open every locked door and perform every inquest. To test as a normal player, set `Config.AdminsUseAll = false` in MULTIdoors and `Config.AdminBypass = false` in MULTIcoroner.
+- **Weapons not working:** we could not find a fault with any weapon, the bolt-action rifle included. If one fails for you, please say what happens (it won't equip, has no ammo, or won't reload) and send the F8 console in the bug channel.
+
+### Update
+1. Copy `MULTIcore`, `MULTIadmin` and `MULTIinventory` from `resources/[multicore]`, and `MULTImedic`, `MULTIradial`, `MULTIdoors` and `MULTIcoroner` from `resources/[multicore-resources]`.
+2. Restart the server. No server.cfg changes.
+
+## 2026-12-13 (in-game job creator, real date for the weather)
 
 **Checked on our test server: making, changing, resetting and deleting jobs works, and saved jobs come back after a restart. The job menu and the real date have not been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
 
