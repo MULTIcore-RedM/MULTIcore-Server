@@ -2,7 +2,33 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-14b (latest: real date stays put, RSG v3 locale note)
+## 2026-12-16 (latest: clothing store try-on fixes by Bula)
+
+**Checked on our test server: MULTItailor starts without errors. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
+
+Thanks to **Bula (RR Studio)** for finding these and sending the fix.
+
+### Fixed
+- **MULTItailor 1.4.0: the FULL / HEAD / TORSO / LEGS buttons in the clothing stores did nothing.** They now move the camera. The same fix makes these buttons work in the outfit designer.
+- **Try-on camera:** it no longer ends up behind the clerk or other people, frames the player beside the store panel, and stays still while the player turns.
+- **Annesburg and Van Horn:** the clothing counters are now in the right spot inside the stores.
+
+### Added
+- **Fitting rooms:** trying clothes on in a store now fades out and moves the player to a fitting spot, in a private space so nobody walks into the shot. Closing the store brings them back out. Stores added from the admin menu try on at the counter as before.
+- **Zoom:** + and − buttons next to the turn buttons in the store, in every language.
+
+### Settings
+In `MULTItailor/config/stores.lua`:
+- `fittingRoom.enabled = false` keeps players at the counter (camera fixes still apply).
+- `fittingRoom.useBucket = false` uses the fitting spot without the private space.
+- `camera.views`, `zoomStep` and `zoomDelta` tune the framing and zoom.
+
+### Update
+1. Copy `MULTItailor` from `resources/[multicore-resources]`, or download `MULTItailor-1.4.0.zip` below.
+2. If you changed `config/stores.lua`, add the new `fittingRoom` block, the camera settings and each store's `fitting` and `exit` lines to your copy.
+3. Restart the server. No server.cfg changes.
+
+## 2026-12-14b (real date stays put, RSG v3 locale note)
 
 **Checked on our test server: everything starts without errors. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
 
