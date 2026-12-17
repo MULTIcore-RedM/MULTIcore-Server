@@ -109,7 +109,10 @@ function Registry.reload()
     return n
 end
 
-function Registry.get(name)
+---cacheOnly: answer from what is loaded and never ask the database. Loops over many names
+---(start-up, ammo lists) use it: Registry.reload has just read the whole `items` table, and one
+---query per missing name floods the console and stalls the server on a slow database.
+function Registry.get(name, cacheOnly)
     if type(name) ~= 'string' or name == '' then return nil end
     local d = defs[name]
     if d then return d end
@@ -118,6 +121,7 @@ function Registry.get(name)
         local r = Registry.resolve(name)
         if r ~= name and defs[r] then return defs[r] end
     end
+    if cacheOnly then return nil end
     -- unknown: maybe RINGObridge inserted it after our load. One lookup per MISS_RETRY s.
     local now = Util.now()
     if missAt[name] and now - missAt[name] < MISS_RETRY then return nil end

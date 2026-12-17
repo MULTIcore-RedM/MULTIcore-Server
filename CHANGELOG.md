@@ -2,7 +2,23 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-16 (latest: clothing store try-on fixes by Bula)
+## 2026-12-17 (latest: faster start on slow databases)
+
+**Checked on our test server: everything starts without errors, and the start-up no longer looks items or house doors up one by one. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
+
+### Fixed
+- **MULTIinventory 1.4.1: long lists of "took 200ms to execute a query" and "server thread hitch warning" at start-up on slow databases.** On start, MULTIinventory asked the database once for each ammo item it had not loaded yet, and the crafting menu did the same for each recipe whose item was missing. They now use the item list MULTIinventory has already loaded.
+- **MULTIhouses 1.0.2:** house and door rows are now written in one query each on start, instead of one query per house and per door (about 140 before).
+
+### Good to know
+- **Slow-query lines from oxmysql are warnings, not errors.** They show a query took longer than oxmysql's limit. If you see many of them during play, your database server is slow or far away from the game server, so ask your host about it.
+- **Adding your own items:** put them in `MULTIinventory/items_custom.lua`, not in `MULTIcore/shared/items.lua`. It is kept when you update, and items MULTIcore already has are kept as MULTIcore's (with one warning line each) instead of breaking. See "Your own items" in the MULTIinventory README.
+
+### Update
+1. Copy `MULTIinventory` from `resources/[multicore]` and `MULTIhouses` from `resources/[multicore-resources]`, or download `MULTIinventory-1.4.1.zip` and `MULTIhouses-1.0.2.zip` from the release.
+2. Restart the server. No server.cfg changes.
+
+## 2026-12-16 (clothing store try-on fixes by Bula)
 
 **Checked on our test server: MULTItailor starts without errors. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
 

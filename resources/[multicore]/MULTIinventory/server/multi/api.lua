@@ -295,7 +295,7 @@ function M.ammoData()
     end
     for item, spec in pairs(Config.Weapons.ammoItems or {}) do
         local t = tostring(spec.type):upper()
-        if out.ammo[t] and Registry.get(item) then
+        if out.ammo[t] and Registry.get(item, true) then
             out.items[item] = t
             if spec.wholeStack then
                 out.rounds[item] = t
@@ -908,7 +908,7 @@ InvHooks.prepend('capacity', function(charId) return M.capOverride[tonumber(char
 function M.beforeReady()
     RsgInv.syncItems()
     for item, spec in pairs(Config.Weapons.ammoItems or {}) do
-        if spec.wholeStack and not Registry.get(item) and AmmoDefs.get(spec.type) then
+        if spec.wholeStack and not Registry.get(item, true) and AmmoDefs.get(spec.type) then
             local arrow = tostring(spec.type):find('ARROW', 1, true) ~= nil
             M.RegisterItem({
                 name = item, label = spec.label or AmmoDefs.get(spec.type).label, weight = arrow and 30 or 5,

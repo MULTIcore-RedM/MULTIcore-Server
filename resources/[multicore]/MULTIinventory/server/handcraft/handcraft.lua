@@ -167,7 +167,7 @@ end
 -- every output must be a known item; otherwise the recipe is hidden (warned once)
 local function outputsKnown(r)
     for _, o in ipairs(r.outputs) do
-        if not Registry.get(o.item) then
+        if not Registry.get(o.item, true) then
             if not warnedUnknown[r.id] then
                 warnedUnknown[r.id] = true
                 print(('^3[MULTIinventory] hand recipe %s hidden: unknown output item %s^7'):format(r.id, o.item))
@@ -191,7 +191,7 @@ end
 local function outputCap(r, counts, cap)
     if Config.Stacking and Config.Stacking.limitIsPerStack then return cap end
     for _, o in ipairs(r.outputs) do
-        local d = Registry.get(o.item)
+        local d = Registry.get(o.item, true)
         local lim = d and tonumber(d.limit) or 0
         if lim > 0 then
             local consumedSelf = 0
