@@ -2,7 +2,25 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-17 (latest: faster start on slow databases)
+## 2026-12-17b (latest: medics heal broken bones, limp shows)
+
+**Checked on our test server: MULTImedic starts without errors. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
+
+### Fixed
+- **MULTImedic 0.3.1: medics could not heal broken bones.** A medic's treatment only made one injury a step better, so a broken leg needed two treatments and a player with several injuries needed more. A treatment now heals every injury, and the medic is told what was healed (for example "Healed: left leg (broken), right arm (injured)").
+- **The limp did not show.** A hurt leg slowed the player to a walk, but the limping walk never appeared, so nobody could tell a leg was hurt. Players with a hurt leg now limp, and other players see it too.
+
+### Good to know
+- **Injuries are off by default.** To get broken bones, limping, shaky aim and bleeding, set `Config.Injuries.Enabled = true` in `MULTImedic/config.lua`.
+- A bandage still only makes the worst injury one step better, so broken bones need a medic.
+- `Config.Treat.HealAllInjuries = false` puts back the old one-step treatment.
+
+### Update
+1. Copy `MULTImedic` from `resources/[multicore-resources]`, or download `MULTImedic-0.3.1.zip` from the release.
+2. If you changed your `MULTImedic/config.lua`, keep yours and add `HealAllInjuries = true,` to `Config.Treat`. Without it, treatment heals every injury anyway.
+3. Restart the server. No server.cfg changes.
+
+## 2026-12-17 (faster start on slow databases)
 
 **Checked on our test server: everything starts without errors, and the start-up no longer looks items or house doors up one by one. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
 
