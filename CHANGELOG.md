@@ -2,7 +2,24 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-17b (latest: medics heal broken bones, limp shows)
+## 2026-12-17c (latest: injured walks show)
+
+**Checked on our test server: MULTIemotes and MULTIconsumables start without errors. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
+
+### Fixed
+- **MULTIemotes 0.1.3: the "injured" walk style looked like a normal walk.** It now limps. Characters who picked it keep it.
+- **MULTIconsumables 0.3.1: opium did not give the limping walk** its preset promises. It now does, and the player's own walk style comes back when the effect ends.
+- Both had the same cause as the MULTImedic limp fixed in 2026-12-17b.
+
+### Good to know
+- Smoking presets in `MULTIconsumables/config.lua` (`Config.SmokeFx.Presets`) have a new `motion` field next to `loco`. For a limp use `loco = 'default', motion = 'injured_general'`.
+
+### Update
+1. Copy `MULTIemotes` and `MULTIconsumables` from `resources/[multicore-resources]`, or download `MULTIemotes-0.1.3.zip` and `MULTIconsumables-0.3.1.zip` from the release.
+2. If you keep your own `MULTIconsumables/config.lua`, change the opium preset's `loco = 'injured_general'` to `loco = 'default', motion = 'injured_general'`. If you keep your own `MULTIemotes/config/walkstyles.lua`, change the `injured` line to `loco = 'default', motion = 'injured_general'`.
+3. Restart the server. No server.cfg changes.
+
+## 2026-12-17b (medics heal broken bones, limp shows)
 
 **Checked on our test server: MULTImedic starts without errors. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
 
