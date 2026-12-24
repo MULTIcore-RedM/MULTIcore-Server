@@ -80,6 +80,15 @@ Language: `setr multicore_locale "de"` in `server.cfg` (de, en, es, fr, it, nl, 
   `RSGCore.Shared.Items`, so every script sees it.
 - Unique items never stack; the rest stack when name and metadata match.
 
+## Dropping items
+
+A dropped item lies on the ground for anyone to pick up (hold **E**) until `Config.Drop.lifetimeSeconds`
+runs out. A pile of one item shows the item itself: a weapon shows that weapon, a bottle or food that
+MULTIconsumables has a prop for shows that prop, and an item with its own `prop` field (for example in
+`items_custom.lua`) shows that. Everything else, and a pile of several items, shows a bag. Set your own
+props in `Config.Drop.propByItem` (`{ item_name = 'p_model' }`), or turn this off with
+`Config.Drop.itemProps = false`. A model the game doesn't know falls back to the bag.
+
 ## Your own items (`items_custom.lua`)
 
 `items_custom.lua` in this folder is **yours**: MULTIinventory ships it empty, so **keep your copy when

@@ -339,6 +339,17 @@ H.charmenu = function(src, data)
     return true
 end
 
+-- Opens MULTIcreator's look editor on the player's screen (body, face, hair, make-up; name and clothes stay)
+H.editlook = function(src, data)
+    local t, err = target(src, data, 'editlook')
+    if not t then return false, err end
+    if not RSGCore.Functions.GetPlayer(t) then return false, _L('err_nochar') end
+    if GetResourceState('MULTIcreator') ~= 'started' then return false, _L('err_nocreator') end
+    TriggerClientEvent('MULTIcreator:client:openEdit', t)
+    Admin.Log(src, 'edit look', nil, t)
+    return true
+end
+
 -- Send a notification (MULTIcore notify) to one player or everyone (target = 'all')
 H.notify = function(src, data)
     local text = cleanText(data.text, LIM.Message)

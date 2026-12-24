@@ -42,6 +42,31 @@ end
 function Drops.get(id) return drops[tonumber(id)] end
 function Drops.all() return drops end
 
+--- The prop a pile of only this item shows, or nil for the bag (Config.Drop.prop).
+--- Order: Config.Drop.propByItem, the item's own `prop` field, a weapon's own model
+--- ('weapon:<name>', the client looks the model up), the bottle / food MULTIconsumables holds for it.
+local propCache = {}   -- [item] = prop or false (MULTIconsumables is asked once per item)
+function Drops.itemProp(item)
+    local D = Config.Drop
+    if D.itemProps == false or type(item) ~= 'string' then return nil end
+    local p = D.propByItem and D.propByItem[item]
+    if p then return p end
+    if propCache[item] ~= nil then return propCache[item] or nil end
+    local def = Inv.def(item)
+    if type(def.prop) == 'string' and def.prop ~= '' then
+        p = def.prop
+    elseif def.type == 'weapon' or Util.isWeaponName(item) then
+        p = 'weapon:' .. item:upper()
+    else
+        -- not started yet (piles restored at start-up): ask again next time instead of remembering "none"
+        if GetResourceState('MULTIconsumables') ~= 'started' then return nil end
+        local ok, c = pcall(function() return exports.MULTIconsumables:GetConsumable(item) end)
+        if ok and type(c) == 'table' and type(c.prop) == 'string' and c.prop ~= '' then p = c.prop end
+    end
+    propCache[item] = p or false
+    return p
+end
+
 function Drops.view(d)
     local c = Containers.peek(d.cid)
     local entries, first = 0, nil
@@ -52,7 +77,7 @@ function Drops.view(d)
         end
     end
     local prop = Config.Drop.prop
-    if entries == 1 and first and Config.Drop.propByItem[first.item] then prop = Config.Drop.propByItem[first.item] end
+    if entries == 1 and first then prop = Drops.itemProp(first.item) or prop end
     local label = first and ((first.metadata and first.metadata.label) or Inv.def(first.item).label) or ''
     return { id = d.id, x = d.x, y = d.y, z = d.z, prop = prop, entries = entries,
              label = entries > 1 and (label .. ' +' .. (entries - 1)) or label, expiresAt = d.expiresAt }

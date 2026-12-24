@@ -240,9 +240,19 @@ RegisterNetEvent('rsg-appearance:client:ApplySkin', function()
     CreateThread(applySavedLook)
 end)
 
--- rsg-appearance's creator: MULTIcharacter / MULTIcreator own character creation
+-- rsg-appearance's creator, e.g. an RSG admin menu's "send to character creation": new characters are
+-- made in MULTIcharacter / MULTIcreator, so this opens MULTIcreator's look editor for the current
+-- character instead (body, face, hair and make-up; name and clothes stay)
 RegisterNetEvent('rsg-appearance:client:OpenCreator', function()
-    dbg('OpenCreator: ignored, MULTIcharacter and MULTIcreator create characters')
+    if GetResourceState('MULTIcreator') ~= 'started' then
+        dbg('OpenCreator: MULTIcreator is not running')
+        return
+    end
+    if not LocalPlayer.state.isLoggedIn then
+        dbg('OpenCreator: ignored, no character loaded (character creation is in MULTIcharacter)')
+        return
+    end
+    exports.MULTIcreator:Open('edit')
 end)
 
 -- rsg-appearance's outfit menu (an RSG script's wardrobe, e.g. in a house) -> MULTItailor's outfit list.

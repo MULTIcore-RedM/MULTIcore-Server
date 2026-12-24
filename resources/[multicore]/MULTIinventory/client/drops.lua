@@ -18,13 +18,35 @@ local function deleteObj(p)
     p.obj = nil
 end
 
-local function spawnObj(p)
-    local model = joaat(p.prop or Config.Drop.prop)
-    if not IsModelValid(model) then model = joaat(Config.Drop.prop) end
+local GET_WEAPONTYPE_MODEL = 0xF70825EB340E7D15   -- _GET_WEAPONTYPE_MODEL (weaponHash) -> model hash (alloc8or natives.json)
+
+--- The model hash for a pile's prop: 'weapon:<NAME>' = that weapon's own model; an unknown model = the bag.
+local function modelOf(p)
+    local name = p.prop or Config.Drop.prop
+    local model
+    if type(name) == 'string' and name:sub(1, 7) == 'weapon:' then
+        local ok, m = pcall(Citizen.InvokeNative, GET_WEAPONTYPE_MODEL, joaat(name:sub(8)), Citizen.ResultAsInteger())
+        model = ok and m or 0
+    else
+        model = joaat(name)
+    end
+    if not model or model == 0 or not IsModelValid(model) then model = joaat(Config.Drop.prop) end
+    return model
+end
+
+local function loadModel(model)
     RequestModel(model)
     local t = GetGameTimer() + 3000
     while not HasModelLoaded(model) and GetGameTimer() < t do Wait(10) end
-    if not HasModelLoaded(model) then return end
+    return HasModelLoaded(model)
+end
+
+local function spawnObj(p)
+    local model = modelOf(p)
+    if not loadModel(model) then
+        model = joaat(Config.Drop.prop)          -- the item's model didn't load: show the bag instead
+        if not loadModel(model) then return end
+    end
     local obj = CreateObject(model, p.x, p.y, p.z - 0.9, false, false, false)
     PlaceObjectOnGroundProperly(obj)
     FreezeEntityPosition(obj, true)

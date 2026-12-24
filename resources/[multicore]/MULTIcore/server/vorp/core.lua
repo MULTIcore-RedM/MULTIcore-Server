@@ -35,6 +35,8 @@ for name, fn in pairs(V.Notify) do Core[name] = fn end
 
 -- Callbacks
 Core.Callback = V.Callback
+--- Old VORP name (still used by older scripts, e.g. dnl-pedmenu): Core.addRpcCallback(name, fn(source, cb, ...)).
+function Core.addRpcCallback(name, fn) return V.Callback.Register(name, fn) end
 
 --- Registers jobs and grades. Accepts { jobName = { label = ..., grades = { [0] = { name = ... } } } }
 --- and simple lists of names.

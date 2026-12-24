@@ -7,7 +7,7 @@ lua54 'yes'
 name 'MULTIcreator'
 author 'RINGO (RINGOscripting)'    -- founder of MULTIcore
 description 'MULTIcore character creator and barber'
-version '0.1.0'
+version '0.2.0'
 license 'GPL-3.0-or-later'
 
 shared_scripts {

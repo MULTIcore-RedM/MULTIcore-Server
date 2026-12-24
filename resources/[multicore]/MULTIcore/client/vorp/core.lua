@@ -179,6 +179,8 @@ local function build()
     Core = {}
     for name, fn in pairs(VC.Notify or {}) do Core[name] = fn end
     Core.Callback = VC.Callback
+    -- Old VORP name (still used by older scripts): Core.RpcCall(name, cb, ...) = Callback.TriggerAsync.
+    function Core.RpcCall(name, cb, ...) return VC.Callback.TriggerAsync(name, cb, ...) end
 
     --- Puts the local player in an instance (VORP docs: own server id plus a
     --- number to be alone, a shared number to group players, 0 to leave).

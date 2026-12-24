@@ -7,7 +7,7 @@ lua54 'yes'
 name 'MULTIadmin'
 description 'MULTIcore admin menu: players, self tools, weather and time, notifications, bans'
 author 'RINGO (RINGOscripting)'    -- founder of MULTIcore
-version '0.1.1'
+version '0.2.0'
 license 'GPL-3.0-or-later'
 
 shared_scripts {

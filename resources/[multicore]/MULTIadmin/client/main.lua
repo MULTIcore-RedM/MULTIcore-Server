@@ -78,7 +78,7 @@ RegisterNUICallback('action', function(body, cb)
     local data = type(body) == 'table' and type(body.data) == 'table' and body.data or {}
     if type(action) ~= 'string' then return cb({ ok = false }) end
     local res = Admin.Run(action, data)
-    if res.ok and (action == 'goto' or action == 'charmenu' or (action == 'spectate' and not data.stop)) then close() end
+    if res.ok and (action == 'goto' or action == 'charmenu' or action == 'editlook' or (action == 'spectate' and not data.stop)) then close() end
     cb(res)
 end)
 

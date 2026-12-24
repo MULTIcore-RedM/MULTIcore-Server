@@ -182,6 +182,7 @@
                 ${btn('freeze', p.frozen ? 'btn_unfreeze' : 'btn_freeze')}${btn('spectate', 'btn_spectate')}
                 ${btn('heal', 'btn_heal')}${btn('revive', 'btn_revive')}
                 ${btn('kill', 'btn_kill', 'danger', true)}
+                ${hasChar ? btn('editlook', 'btn_editlook') : ''}
                 ${hasChar ? btn('charmenu', 'btn_charmenu', 'danger', true) : ''}
             </div>
 
@@ -249,7 +250,7 @@
         if (action === 'job') { data.job = val('job'); data.grade = Number(val('grade')); }
         if (action === 'group') data.group = val('group');
         post('action', { action, data }).then(res => {
-            if (res && res.ok && !['goto', 'spectate', 'charmenu'].includes(action)) setTimeout(refresh, S.ui.RefreshDelayMs);
+            if (res && res.ok && !['goto', 'spectate', 'charmenu', 'editlook'].includes(action)) setTimeout(refresh, S.ui.RefreshDelayMs);
         });
     }
 

@@ -34,6 +34,8 @@ The commands use the `command.<name>` ace. `group.admin` already has `command` i
 
 The **MULTIadmin** menu's World buttons do the same. "Reset weather" goes back to weather that changes by itself, and "Reset time" restarts the clock.
 
+With `Config.Time.Mode = 'real'`, `/time` stops the real clock at that time until you run `/freezetime`, press "Reset time" or restart the server; the real clock always runs again after a restart. Other scripts can't set the time in real mode: the server console names a script that tries.
+
 ## Config
 
 | Option | Default | What it does |

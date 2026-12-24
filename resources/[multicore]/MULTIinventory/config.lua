@@ -123,7 +123,11 @@ Config.Drop = {
     renderDistance = 40.0,         -- client spawns the local prop within this range
 
     prop = 'p_cs_bag01x',          -- local (non-networked) prop for a pile; verify model on test server
-    propByItem = {},               -- { item_name = 'p_model' } single-item piles
+    -- A pile of one item shows that item: a dropped weapon shows the weapon, a bottle or food from
+    -- MULTIconsumables shows its bottle / food, an item with its own `prop` field shows that.
+    -- Everything else, and a pile of several items, shows the bag above.
+    itemProps = true,              -- false = every pile is the bag
+    propByItem = {},               -- { item_name = 'p_model' } your own props, checked first
     maxDropsPerMinute = 20,        -- per player, anti-spam
 }
 

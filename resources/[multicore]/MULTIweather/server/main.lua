@@ -163,7 +163,11 @@ local function setTime(h, m, freeze)
     if Config.Time.Mode == 'real' then state.frozen = true end
     publishClock()
     save()
-    log('time %02d:%02d%s', h, m, state.frozen and ' (stopped)' or '')
+    log('time %02d:%02d%s (by %s)', h, m, state.frozen and ' (stopped)' or '', tostring(GetInvokingResource() or 'command'))
+    if Config.Time.Mode == 'real' then
+        print(('[MULTIweather] the real clock is stopped at %02d:%02d. /%s, the admin menu\'s time reset or a restart starts it again.')
+            :format(h, m, tostring(Config.Commands.FreezeTime or 'freezetime')))
+    end
     return true
 end
 
@@ -191,7 +195,13 @@ CreateThread(function()
             state.hold = GetResourceKvpInt('hold') == 1
         end
     end
-    if Config.Time.Mode == 'real' and not state.frozen then state.second = realSecond() end
+    -- 'real' mode always follows the real clock after a restart; a time set before the restart
+    -- (admin /time) is not kept, so the clock can't stay stuck at it
+    if Config.Time.Mode == 'real' then
+        if state.frozen then log('real clock: the time stopped before the restart runs again') end
+        state.frozen = false
+        state.second = realSecond()
+    end
 
     scheduleNext()
     publishClock()
@@ -355,7 +365,16 @@ end
 
 ws('getTime', wsTime)
 -- setTime(day, hour, minute, second, transition, freeze)
-ws('setTime', function(_, h, m, _, _, freeze) return setTime(h, m, freeze) end)
+-- 'real' mode follows the real clock: another script's weathersync time is not taken over
+-- (before, it stopped the clock there for good, e.g. stuck at 01:03)
+ws('setTime', function(_, h, m, _, _, freeze)
+    if Config.Time.Mode == 'real' then
+        log('weathersync setTime %s:%s from %s ignored: Config.Time.Mode is real', tostring(h), tostring(m),
+            tostring(GetInvokingResource()))
+        return false
+    end
+    return setTime(h, m, freeze)
+end)
 ws('resetTime', function() setFrozen(false) end)
 ws('getWeather', function() return state.weather end)
 -- setWeather(type, transition, freeze, permanentSnow)

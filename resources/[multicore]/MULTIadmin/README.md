@@ -130,6 +130,7 @@ All messages go through `exports.MULTIcore:Notify` / `NotifyAll`, so they look l
 - Warnings and account group: the VORP user object (`getPlayerwarnings` / `setPlayerWarnings`, `setGroup`).
 - Money and job: rsg-core player functions (`AddMoney`, `RemoveMoney`, `SetJob`). Items: MULTIinventory (`AddItem`, `RemoveItem`, `GetItems`).
 - Character menu: `exports.MULTIcore:LogoutCharacter(src)`.
+- Edit look: opens MULTIcreator's look editor on the player's screen (body, face, hair, make-up; name and clothes stay). Level `editlook` in `Config.ActionLevel` (admin).
 - Weather / time: `GlobalState.multiadminWorld`, applied by every client (late joiners too).
 
 ## Exports / events

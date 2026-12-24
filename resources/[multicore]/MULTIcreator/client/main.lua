@@ -3,6 +3,10 @@
 -- exports.MULTIcreator:Open(mode, cb)
 --   'create' : full creator + identity form, cb(look, info) or cb(nil) on cancel
 --   'barber' : hair, beard, eyebrows and make-up only, pays and saves, cb(true / false)
+--   'edit'   : change the current character's body, face, hair and make-up where they stand,
+--              free, saves, cb(true / false). Opened by an admin (MULTIadmin "Edit look") or an
+--              RSG admin menu's "send to character creation" (rsg-appearance:client:OpenCreator).
+--              No identity, sex or clothes: clothes stay as they are.
 -- The ped is dressed through MULTIcore's look library (exports.MULTIcore:*).
 -- ============================================================
 
@@ -325,17 +329,44 @@ local function openBarber(shop)
     return true
 end
 
+local function openEdit()
+    local ped = PlayerPedId()
+    if IsEntityDead(ped) or IsPedOnMount(ped) or IsPedInAnyVehicle(ped, false) or IsPedSwimming(ped) then
+        notify(_L('edit_cannot'), 'error')
+        return false
+    end
+    local look = MC:GetLook() or lib.callback.await('MULTIcore:look:get', false)
+    if type(look) ~= 'table' or type(look.skin) ~= 'table' then return false end
+    S.original = json.decode(json.encode(look))
+    ClearPedTasksImmediately(ped, false, false)
+    FreezeEntityPosition(ped, true)
+    S.base = { pos = GetEntityCoords(ped), heading = GetEntityHeading(ped) }
+    S.zoom = 0.0
+    setCamera('body', false)
+    S.open = true
+    lightLoop()
+    applyLoop()
+    sendOpen(look)
+    return true
+end
+
 local function Open(mode, cb, shop)
     if S.open then
         if cb then cb(mode == 'create' and nil or false) end
         return false
     end
-    S.mode = mode == 'barber' and 'barber' or 'create'
+    S.mode = (mode == 'barber' or mode == 'edit') and mode or 'create'
     S.cb = cb
     local ok
     if S.mode == 'create' then
         openCreate()
         ok = true
+    elseif S.mode == 'edit' then
+        ok = openEdit()
+        if not ok then
+            S.cb = nil
+            if cb then cb(false) end
+        end
     else
         ok = openBarber(shop)
         if not ok then
@@ -347,6 +378,9 @@ local function Open(mode, cb, shop)
 end
 exports('Open', Open)
 exports('IsOpen', function() return S.open end)
+
+-- an admin (MULTIadmin "Edit look") opens the look editor for this player
+RegisterNetEvent('MULTIcreator:client:openEdit', function() Open('edit') end)
 
 local function endBarber(saved)
     local ped = PlayerPedId()
@@ -424,7 +458,7 @@ end)
 RegisterNUICallback('cancel', function(_, cb)
     cb('ok')
     if not S.open then return end
-    if S.mode == 'barber' then
+    if S.mode == 'barber' or S.mode == 'edit' then
         endBarber(false)
         finish(false)
     else
@@ -475,6 +509,29 @@ RegisterNUICallback('barberSave', function(data, cb)
         S.original = { skin = skin, comps = S.original.comps }
         endBarber(true)
         -- refresh MULTIcore's cached look and put the saved version on
+        MC:ReloadLook()
+        finish(true)
+    end)
+end)
+
+-- edit: the whole skin from the page except the sex (the clothes belong to the model); clothes stay
+RegisterNUICallback('editSave', function(data, cb)
+    cb('ok')
+    if not S.open or S.mode ~= 'edit' or type(data) ~= 'table' or type(data.look) ~= 'table'
+        or type(data.look.skin) ~= 'table' then return end
+    CreateThread(function()
+        local skin = json.decode(json.encode(data.look.skin))
+        skin.sex = S.original.skin.sex
+        local ok = lib.callback.await('MULTIcore:look:save', false, 'skin', skin)
+        if not ok then
+            notify(_L('save_failed'), 'error')
+            SendNUIMessage({ action = 'busy', busy = false })
+            return
+        end
+        notify(_L('saved'), 'success')
+        S.original = { skin = skin, comps = S.original.comps }
+        endBarber(true)
+        -- refresh MULTIcore's cached look and put the saved version on (clothes as they were)
         MC:ReloadLook()
         finish(true)
     end)

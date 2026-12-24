@@ -2,7 +2,35 @@
 
 *MULTIcore was founded and created by RINGO (RINGOscripting).*
 
-## 2026-12-17c (latest: injured walks show)
+## 2026-12-24 (latest: look editor, dropped items show what they are, fixes)
+
+**Checked on our test server: everything starts without errors. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
+
+### Added
+- **Edit a character's look (MULTIcreator 0.2.0, MULTIadmin 0.2.0, MULTIappearance 0.1.1).** A new look editor changes the body, face, hair and make-up of the character a player is playing, where they stand, for free. Name, sex and clothes stay as they are. Two ways to open it:
+  - MULTIadmin: the new **Edit look** button on a player (admin level, `editlook` in `Config.ActionLevel`).
+  - An RSG admin menu's **send to character creation**. Before, this did nothing on MULTIcore; it now opens the look editor.
+- **Dropped items show what they are (MULTIinventory 1.5.0).** An item dropped on the ground on its own now shows the item instead of a bag: a weapon shows that weapon, and a bottle or food from MULTIconsumables shows its bottle or food. A pile of several items still shows the bag.
+
+### Fixed
+- **The clock stopped at a set time with real time on (MULTIweather 1.2.2).** Setting the time while the server follows the real clock stopped the clock, and it stayed stopped after a restart. The real clock now always runs again when the server starts, and the server console says who stopped it and how to start it again (`/freezetime`, the admin menu's time reset, or a restart). A script that tries to set the time while real time is on is now ignored, and the console names that script.
+- **MULTIconsumables with another HUD (MULTIconsumables 0.3.2).** Hunger, thirst and stress from food, drink, drunkenness and smoking always went to MULTIhud. Choose another HUD in `Config.Hud` in `MULTIconsumables/config.lua` (for example `Resource = 'codex-hudv2'`), and give its export names there if they are not `AddNeed` and `GetNeed`. If the HUD isn't running, the scripts carry on, and the console says so once.
+- **Clothing store names in the player's language (MULTItailor 1.4.1).** The clothing types (hat, shirt, boots …), the groups and the camera buttons were always in English. They are now in all 32 languages, and so is the name of a bought piece in the inventory ("Hut, Modell 12").
+- **Older VORP scripts (MULTIcore 0.2.3).** Scripts that still use VORP's old `Core.addRpcCallback` (server) or `Core.RpcCall` (client), such as dnl-pedmenu, stopped with "attempt to call a nil value (field 'addRpcCallback')". Both work now.
+
+### Good to know
+- **codex_core says "No such export vorp_inventoryApi":** `ensure codex_core` must come after `ensure MULTIinventory` in your server.cfg. The export is there; codex_core just looked for it too early.
+- **Colour arrows greyed out in the clothing store:** some clothes in the game's data have no name, so their colours can't be grouped. Each colour of those shows as its own style instead, with the arrows for colour greyed out. Step through the styles to see the other colours.
+- Set your own ground props in `MULTIinventory/config.lua`: `Config.Drop.propByItem = { item_name = 'p_model' }`, or give an item a `prop` field in `items_custom.lua`. `Config.Drop.itemProps = false` shows the bag for everything, as before.
+- A model the game doesn't know falls back to the bag.
+
+### Update
+1. Copy `MULTIcore`, `MULTIinventory`, `MULTIcreator`, `MULTIadmin`, `MULTIappearance` and `MULTIweather` from `resources/[multicore]`, and `MULTIconsumables` and `MULTItailor` from `resources/[multicore-resources]`, or download their zips from the release.
+2. If you keep your own `MULTIadmin/config.lua`, add `editlook = 'admin',` to `Config.ActionLevel`, or the Edit look button stays hidden.
+   If you keep your own `MULTIconsumables/config.lua` and use another HUD, add the `Config.Hud` block from the new one and put your HUD in it.
+3. Restart the server. No server.cfg changes.
+
+## 2026-12-17c (injured walks show)
 
 **Checked on our test server: MULTIemotes and MULTIconsumables start without errors. Nothing has been tried in game yet. Please report anything that is off in the bug channel or a ticket.**
 

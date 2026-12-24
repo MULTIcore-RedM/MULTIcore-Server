@@ -46,7 +46,7 @@ Needs: `oxmysql`, `ox_lib`, `MULTIcore` (client: `GetLook`, `ApplyLook`, `ApplyC
 | `rsg-appearance:client:ApplyClothes (clothes, ped?)` | Translates the clothes and puts them on with `ApplyComps(ped, comps, true)`. It adds pieces and does not take others off, like RSG. MULTIcore `{ index }` pieces are accepted too. A ped handle is used only when the event is fired locally |
 | `rsg-appearance:client:ApplySkin` | Loads the saved MULTIcore look. The RSG data sent with the event is ignored |
 | `rsg-appearance:client:outfits` | Opens MULTItailor's outfit list (only while MULTItailor is running) |
-| `rsg-appearance:client:OpenCreator` | Ignored. MULTIcharacter and MULTIcreator handle character creation |
+| `rsg-appearance:client:OpenCreator` | Opens MULTIcreator's look editor for the current character (body, face, hair, make-up). New characters are still made in MULTIcharacter and MULTIcreator |
 
 ### Server events and callbacks
 

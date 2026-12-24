@@ -4,6 +4,7 @@ Character creator and barber for **MULTIcore** (free, GPL v3).
 
 - **Creator** (`Open('create', cb)`): sex, skin tone, head, eye colour, teeth, body build, waist, torso and legs, height, body proportion sliders (arms, forearms, shoulders, back, chest, waist, hips, thighs, calves, neck; chest height and seat for women), every face slider (grouped: head, eyes, brows, ears, cheeks, jaw and chin, nose, mouth and lips), hair and beard with colours, skin overlays and make-up (pattern, variant, strength, palette and three tints), starting clothes with palette and tints, a Randomise button, and the identity form (first and last name, nickname, birth date, age, nationality, description).
 - **Barber** (`Open('barber', cb)`): hair, beard, eyebrows, stubble and make-up only. The player pays cash, then the new look is saved.
+- **Look editor** (`Open('edit', cb)`): body, face, hair and make-up of the character the player is playing, where they stand, free. Name, sex and clothes stay. Opened by MULTIadmin's **Edit look** button or by an RSG admin menu's "send to character creation" (through MULTIappearance).
 - Camera per section (face / body / legs buttons), mouse wheel zoom, turn the character with A / D (or Q / E) or by dragging the mouse.
 - A lit creator room and three barber shops with blips, a barber NPC and MULTItarget on the barber and his spot (hold Left Alt), or a hold-key prompt when MULTItarget is not running. `/mcinteract` (MULTIcore) prints what was placed to the server console.
 
@@ -46,6 +47,10 @@ exports.MULTIcreator:Open('create', function(look, info) end)
 -- Barber. cb(true) when paid and saved, cb(false) on cancel or failure.
 -- Optional third argument: a shop entry from Config.BarberShops (light, seat).
 exports.MULTIcreator:Open('barber', function(saved) end)
+
+-- Look editor for the current character. cb(true) when saved, cb(false) on cancel or failure.
+-- An admin opens it on a player with TriggerClientEvent('MULTIcreator:client:openEdit', src).
+exports.MULTIcreator:Open('edit', function(saved) end)
 
 exports.MULTIcreator:IsOpen() -- true while the page is open
 ```

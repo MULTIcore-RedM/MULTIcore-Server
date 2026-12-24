@@ -54,6 +54,7 @@ Config.ActionLevel = {
     heal = 'mod', revive = 'mod', kill = 'admin',
     kick = 'mod', ban = 'admin', warn = 'mod',
     money = 'admin', job = 'admin', group = 'admin', charmenu = 'admin',
+    editlook = 'admin',                      -- open the look editor (MULTIcreator) on a player's screen
     item = 'admin', kit = 'admin',           -- give / take items, give an item kit (Config.ItemKits)
     notify = 'mod',                          -- send a notification to one player or everyone
     -- self tab

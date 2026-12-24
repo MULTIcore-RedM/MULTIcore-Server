@@ -227,7 +227,9 @@
         overlays: { cam: 'face', draw: drawOverlays },
         clothes: { cam: 'body', draw: drawClothes },
     };
-    const tabsFor = () => mode === 'barber' ? ['hair', 'overlays'] : ['identity', 'body', 'face', 'features', 'hair', 'overlays', 'clothes'];
+    const tabsFor = () => mode === 'barber' ? ['hair', 'overlays']
+        : mode === 'edit' ? ['body', 'face', 'features', 'hair', 'overlays']   // no identity, sex or clothes
+        : ['identity', 'body', 'face', 'features', 'hair', 'overlays', 'clothes'];
 
     function drawTabs() {
         const nav = $('tabs'); nav.innerHTML = '';
@@ -513,6 +515,11 @@
             post('barberSave', { look: look });
             return;
         }
+        if (mode === 'edit') {
+            busy = true; $('btn-finish').disabled = true;
+            post('editSave', { look: look });
+            return;
+        }
         const err = validate();
         if (err) { $('error').textContent = err; openTab('identity'); return; }
         busy = true;
@@ -585,19 +592,19 @@
     // ---------------------------------------------------------------
 
     function labels() {
-        $('title').textContent = mode === 'barber' ? t('title_barber') : t('title_create');
-        $('subtitle').textContent = mode === 'barber' ? t('subtitle_barber') : t('subtitle_create');
+        $('title').textContent = t('title_' + mode);
+        $('subtitle').textContent = t('subtitle_' + mode);
         $('btn-random').textContent = t('randomise');
         $('btn-cancel').textContent = t('cancel');
         $('btn-finish').textContent = mode === 'barber'
             ? (C.price > 0 ? t('pay_save', C.price) : t('save'))
-            : t('finish');
+            : mode === 'edit' ? t('save') : t('finish');
     }
 
     function open(msg) {
         undressed = false; undressBtn = null;
         L = msg.locale || {};
-        D = msg.data; C = msg.config || {}; mode = msg.mode === 'barber' ? 'barber' : 'create';
+        D = msg.data; C = msg.config || {}; mode = (msg.mode === 'barber' || msg.mode === 'edit') ? msg.mode : 'create';
         document.getElementById('app').classList.toggle('mc-cyrillic', /^(ru|uk|bg|el|zh|ja|ko|ar|th|vi)$/.test(msg.lang));
         busy = false; cancelArmed = false; ovSel = null; $('error').textContent = '';
         $('btn-finish').disabled = false;
