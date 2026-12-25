@@ -250,6 +250,11 @@ local function spawnAt(coords, sex, isNew)
     -- model, then the stored look of the logged-in character
     exports.MULTIcore:SetPlayerModel(sex)
     exports.MULTIcore:ReloadLook()
+    -- leave the private select world (NPCs off) BEFORE the spawn area streams in: loading a town
+    -- while still in it makes the server delete every NPC the game spawns, over and over, which
+    -- crashes the game (RDR2_b1491.exe+B4F2C7) a few seconds after spawning
+    TriggerServerEvent('MULTIcharacter:server:privateScene', false)
+    Wait(500)
     local ped = PlayerPedId()
     SetFocusPosAndVel(coords.x, coords.y, coords.z, 0.0, 0.0, 0.0)
     SetEntityCoords(ped, coords.x, coords.y, coords.z, false, false, false, false)
